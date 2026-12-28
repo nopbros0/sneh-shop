@@ -2,120 +2,304 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ឡេទឹកអប់ស្នេហ៍ — SNEH PERFUME LOTION</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ឡេទឹកអប់ស្នេហ៍ — SNEH PERFUME LOTION | Winter Edition</title>
+  <meta name="description" content="ឡេទឹកអប់ស្នេហ៍ Rosy Violet និង Black Vanilla — ១ ប្រអប់ $15, ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃទូទាំងប្រទេស។" />
+  <meta name="theme-color" content="#1b0d22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #130b16;
-      --header-bg: #1b0d22;
+      --bg-dark: #130b16;
+      --bg-deep: #0c0610;
+      --header-bg: rgba(27, 13, 34, 0.94);
       --card-bg: #221329;
-      --card-border: rgba(244, 114, 182, 0.22);
-      --text: #f9f4fc;
-      --muted: #cbb8d6;
+      --card-bg-alt: #1b0f22;
+      --card-border: rgba(244, 114, 182, 0.24);
+      --card-border-soft: rgba(255, 255, 255, 0.1);
+      --text-main: #f9f4fc;
+      --text-muted: #cbb8d6;
+      --text-dim: #9a85a8;
       --pink: #e11d74;
+      --pink-soft: #f472b6;
       --purple: #9333ea;
+      --purple-soft: #c084fc;
       --gold: #f5d08a;
+      --gold-soft: rgba(245, 208, 138, 0.16);
       --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --danger: #fb7185;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.38);
+      --shadow-glow: 0 0 24px rgba(225, 29, 116, 0.22);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+      font-family: 'Kantumruy Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 45%),
-        var(--bg);
-      color: var(--text);
+        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.18), transparent 44%),
+        radial-gradient(circle at 82% 8%, rgba(225, 29, 116, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(245, 208, 138, 0.08), transparent 50%),
+        var(--bg-dark);
+      color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 96px;
-      line-height: 1.6;
+      padding-bottom: 112px;
+      line-height: 1.62;
+      overflow-x: hidden;
     }
 
-    /* Sticky Header matching original */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    /* =========================================
+       WINTER & YEAR-END AMBIENT OVERLAY
+       ========================================= */
+    .sneh-winter-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.09), transparent 52%),
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.05), transparent 36%);
+    }
+
+    .sneh-flake {
+      position: absolute;
+      top: -14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+      animation-name: snehSnowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+
+    .sneh-flake.is-sparkle {
+      background: rgba(245, 208, 138, 0.85);
+      box-shadow: 0 0 8px rgba(245, 208, 138, 0.65);
+    }
+
+    @keyframes snehSnowFall {
+      0% {
+        transform: translate3d(0, -12px, 0) scale(0.85);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate3d(16px, 52vh, 0) scale(1);
+      }
+      85% {
+        opacity: 0.48;
+      }
+      100% {
+        transform: translate3d(-12px, 106vh, 0) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sneh-winter-layer {
+        display: none !important;
+      }
+    }
+
+    /* =========================================
+       STICKY HEADER
+       ========================================= */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(27, 13, 34, 0.94);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 560px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
+    .brand-group {
+      min-width: 0;
+    }
+
     .brand-title {
       font-size: 20px;
       font-weight: 700;
-      color: #f472b6;
+      color: var(--pink-soft);
       line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 2px;
-      color: var(--muted);
+      color: var(--text-muted);
       text-transform: uppercase;
+      margin-top: 2px;
     }
 
     .call-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      text-decoration: none;
       color: #fff;
       font-weight: 700;
       font-size: 13px;
       padding: 8px 14px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--purple), var(--pink));
+      box-shadow: 0 4px 16px rgba(225, 29, 116, 0.35);
       white-space: nowrap;
+      transition: transform 0.15s ease;
     }
 
+    .call-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================
+       LAYOUT CONTAINER
+       ========================================= */
     .wrap {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 16px 14px;
+      padding: 14px 14px 20px;
       position: relative;
       z-index: 10;
     }
 
+    /* =========================================
+       WINTER PROMO BANNER
+       ========================================= */
+    .winter-banner {
+      background:
+        linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(225, 29, 116, 0.22)),
+        var(--card-bg);
+      border: 1px solid rgba(245, 208, 138, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .winter-banner-text {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .winter-banner-text strong {
+      color: var(--gold);
+    }
+
+    .winter-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #16101f;
+      background: linear-gradient(90deg, var(--gold), #fde68a);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       PRODUCT CARDS (ORIGINAL VERTICAL STYLE)
+       ========================================= */
     .product-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 22px;
+      border-radius: var(--radius-xl);
       overflow: hidden;
       margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .product-card.is-selected {
+      border-color: rgba(244, 114, 182, 0.65);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
     }
 
     .img-wrap {
       position: relative;
-      background: #180e1d;
+      background: #170d1d;
+      overflow: hidden;
     }
 
     .img-wrap img {
       width: 100%;
       display: block;
       object-fit: cover;
+      aspect-ratio: 1 / 1;
     }
 
     .badge-tag {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(18, 12, 24, 0.82);
+      background: rgba(18, 12, 24, 0.86);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge-price {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(27, 13, 34, 0.9);
+      color: var(--gold);
+      border: 1px solid rgba(245, 208, 138, 0.42);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .product-body {
@@ -126,29 +310,72 @@
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 4px;
+      color: var(--text-main);
     }
 
     .product-tagline {
       font-size: 14px;
-      color: #f472b6;
+      color: var(--pink-soft);
       font-style: italic;
       margin-bottom: 12px;
     }
 
     .features {
       list-style: none;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .features li {
       font-size: 14px;
-      color: var(--muted);
+      color: var(--text-muted);
       margin-bottom: 6px;
+      padding-left: 2px;
+    }
+
+    /* Expandable info tabs inside card */
+    .detail-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 1px solid var(--card-border-soft);
+      background: rgba(15, 8, 20, 0.52);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(225, 29, 116, 0.2);
+      border-color: rgba(244, 114, 182, 0.5);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(14, 7, 19, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     .qty-bar {
-      background: rgba(15, 8, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 8, 20, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       padding: 10px 14px;
       display: flex;
@@ -160,6 +387,7 @@
     .qty-label {
       font-size: 14px;
       font-weight: 600;
+      color: var(--text-main);
     }
 
     .qty-actions {
@@ -180,61 +408,129 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .btn-minus { background: #be185d; }
-    .btn-plus { background: rgba(255, 255, 255, 0.14); }
+    .btn-circle:active {
+      transform: scale(0.92);
+    }
+
+    .btn-minus {
+      background: #be185d;
+    }
+
+    .btn-plus {
+      background: rgba(255, 255, 255, 0.16);
+    }
 
     .qty-num {
-      min-width: 20px;
+      min-width: 22px;
       text-align: center;
       font-size: 17px;
       font-weight: 700;
     }
 
+    /* =========================================
+       SECTION BOXES (FORM, SUMMARY, HISTORY)
+       ========================================= */
     .section-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 16px;
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
       margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
     }
 
     .section-title {
       font-size: 17px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .promo-chip {
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--gold);
-      background: rgba(245, 208, 138, 0.14);
-      border: 1px solid rgba(245, 208, 138, 0.35);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 208, 138, 0.36);
       padding: 3px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .field { margin-bottom: 12px; }
+    .quick-bundles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .bundle-btn {
+      border: 1px solid var(--card-border-soft);
+      background: rgba(15, 8, 20, 0.6);
+      color: var(--text-main);
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .bundle-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .bundle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
     .field label {
       display: block;
       font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
     }
 
-    .field input, .field textarea, .field select {
+    .field input,
+    .field textarea,
+    .field select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(14, 7, 19, 0.78);
+      background: rgba(14, 7, 19, 0.8);
       color: #fff;
-      font-family: inherit;
       font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--pink-soft);
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.18);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
     .map-actions {
@@ -246,157 +542,293 @@
     }
 
     .btn-map {
-      border: 1px solid rgba(244, 114, 182, 0.4);
+      border: 1px solid rgba(244, 114, 182, 0.45);
       background: rgba(244, 114, 182, 0.14);
       color: #fff;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-family: inherit;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
+    .btn-map:active {
+      transform: scale(0.96);
+    }
+
+    .loc-status {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .loc-status.ok {
+      color: var(--green);
+    }
+
+    /* Payment QR Card */
+    .qr-wrapper {
+      margin-top: 12px;
+      background: rgba(14, 7, 19, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
     .qr-card {
-      margin-top: 10px;
       background: #fff;
       border-radius: 14px;
       padding: 10px;
       max-width: 260px;
-      margin-inline: auto;
+      margin: 0 auto 10px;
     }
 
-    .qr-card img { width: 100%; display: block; border-radius: 8px; }
+    .qr-card img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
 
+    .qr-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .copy-row {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-copy {
+      border: 1px solid rgba(245, 208, 138, 0.4);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Summary */
     .sum-row {
       display: flex;
       justify-content: space-between;
       font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 6px;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .sum-row.discount {
+      color: var(--green);
+      font-weight: 600;
     }
 
     .sum-total {
       display: flex;
       justify-content: space-between;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--gold);
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 10px;
-      margin-top: 8px;
+      padding-top: 11px;
+      margin-top: 9px;
     }
 
     .btn-order {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 14px;
       border: none;
       border-radius: 14px;
-      padding: 14px;
-      font-family: inherit;
+      padding: 15px;
       font-size: 16px;
       font-weight: 700;
       color: #fff;
       background: linear-gradient(90deg, var(--purple), var(--pink));
+      box-shadow: 0 8px 22px rgba(225, 29, 116, 0.35);
       cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn-order:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
+    .btn-order:active {
+      transform: scale(0.98);
     }
 
-    .modal-bg.open { display: flex; }
-
-    .modal-box {
-      background: #221329;
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      max-width: 400px;
-      width: 100%;
-      padding: 22px;
-      text-align: center;
+    .btn-order:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
-    .modal-box h3 { color: var(--green); margin-bottom: 8px; }
-    .modal-box p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-    .inv-badge {
-      display: inline-block;
-      background: rgba(245, 208, 138, 0.16);
+    /* Last Order History */
+    .history-card {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(14, 7, 19, 0.6);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .history-card strong {
       color: var(--gold);
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
     }
 
-    /* Added: Subtle Winter / Year-End overlay & SFX toggle */
-    .sneh-winter-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.08), transparent 55%);
-    }
-
-    .sneh-flake {
-      position: absolute;
-      top: -12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.6);
-      filter: blur(0.35px);
-      animation: snehFall linear infinite;
-    }
-
-    @keyframes snehFall {
-      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.45; }
-      100% { transform: translate3d(20px, 105vh, 0); opacity: 0; }
-    }
-
+    /* Floating SFX Button */
     .sneh-sound-btn {
       position: fixed;
       right: 14px;
       bottom: 14px;
-      z-index: 40;
+      z-index: 45;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(27, 13, 34, 0.86);
+      background: rgba(27, 13, 34, 0.9);
       color: #fff;
-      backdrop-filter: blur(8px);
-      padding: 8px 13px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 9px 14px;
       border-radius: 999px;
-      font-family: inherit;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .sneh-winter-layer { display: none; }
+    .sneh-sound-btn.is-on {
+      border-color: rgba(245, 208, 138, 0.55);
+      color: var(--gold);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 12, 26, 0.94);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .modal-box h3 {
+      color: var(--green);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .inv-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 208, 138, 0.4);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 6px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-summary {
+      text-align: left;
+      background: rgba(14, 7, 19, 0.65);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      padding: 14px 10px 24px;
     }
   </style>
 </head>
 <body>
+  <!-- Winter & Year-End ambient snow overlay -->
+  <div class="sneh-winter-layer" id="snehWinterLayer" aria-hidden="true"></div>
+
+  <!-- Sticky Header matching original layout -->
   <header class="topbar">
-    <div>
-      <div class="brand-title">ឡេទឹកអប់ស្នេហ៍</div>
-      <div class="brand-sub">SNEH PERFUME LOTION • WINTER EDITION</div>
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-title">ឡេទឹកអប់ស្នេហ៍</div>
+        <div class="brand-sub">SNEH PERFUME LOTION</div>
+      </div>
+      <a class="call-pill" href="tel:060684864">📞 060 684 864</a>
     </div>
-    <a class="call-pill" href="tel:060684864">📞 060 684 864</a>
   </header>
 
   <main class="wrap">
-    <article class="product-card">
+    <!-- Year-End Winter Promo Strip -->
+    <div class="winter-banner">
+      <div class="winter-banner-text">
+        ❄️ <strong>Winter &amp; Year-End Promo</strong><br />
+        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 (ដឹកឥតគិតថ្លៃ)
+      </div>
+      <span class="winter-pill">Save $5</span>
+    </div>
+
+    <!-- Product 1: Rosy Violet -->
+    <article class="product-card is-selected" id="card-rosy">
       <div class="img-wrap">
-        <img src="rosy-violet.jpg.JPEG" alt="ឡេទឹកអប់ស្នេហ៍ — Rosy Violet" />
+        <img src="rosy-violet.jpg.JPEG" alt="ឡេទឹកអប់ស្នេហ៍ — Rosy Violet" loading="eager" />
+        <span class="badge-price">$15 / ប្រអប់</span>
       </div>
       <div class="product-body">
         <h2 class="product-name">ឡេទឹកអប់ស្នេហ៍ — Rosy Violet</h2>
@@ -407,21 +839,39 @@
           <li>✦ សាច់ឡេស្រាល ឆាប់ជ្រាបចូលស្បែក មិនប្រតាក មិនស្អិត</li>
           <li>✦ ក្នុង ១ ប្រអប់មានដបធំ + ដបតូចងាយស្រួលដាក់តាមកាបូប</li>
         </ul>
+
+        <div class="detail-tabs">
+          <button class="tab-btn active" type="button" onclick="switchTab('rosy', 'info', this)">អត្ថប្រយោជន៍</button>
+          <button class="tab-btn" type="button" onclick="switchTab('rosy', 'use', this)">របៀបប្រើ</button>
+          <button class="tab-btn" type="button" onclick="switchTab('rosy', 'store', this)">ការរក្សាទុក</button>
+        </div>
+        <div class="tab-panel active" id="tab-rosy-info">
+          ក្លិនផ្កា Rosy Violet ស័ក្តិសមសម្រាប់ប្រើប្រចាំថ្ងៃ ផ្ដល់សំណើម និងធ្វើឱ្យស្បែកមានក្លិនក្រអូបស្រទន់ជាប់បានយូរ។
+        </div>
+        <div class="tab-panel" id="tab-rosy-use">
+          លាបលើស្បែកដងខ្លួនបន្ទាប់ពីងូតទឹករួច ព្រឹក និងល្ងាច ឬមុនពេលចេញក្រៅដើម្បីរក្សាក្លិនក្រអូបពេញមួយថ្ងៃ។
+        </div>
+        <div class="tab-panel" id="tab-rosy-store">
+          រក្សាទុកនៅកន្លែងត្រជាក់ ស្ងួត និងជៀសវាងពន្លឺព្រះអាទិត្យផ្ទាល់។
+        </div>
+
         <div class="qty-bar">
           <span class="qty-label">ចំនួនប្រអប់ (Rosy Violet)</span>
           <div class="qty-actions">
-            <button class="btn-circle btn-minus" type="button" onclick="changeQty('rosy', -1)">−</button>
+            <button class="btn-circle btn-minus" type="button" aria-label="ដក Rosy Violet" onclick="changeQty('rosy', -1)">−</button>
             <span class="qty-num" id="qty-rosy">1</span>
-            <button class="btn-circle btn-plus" type="button" onclick="changeQty('rosy', 1)">+</button>
+            <button class="btn-circle btn-plus" type="button" aria-label="បន្ថែម Rosy Violet" onclick="changeQty('rosy', 1)">+</button>
           </div>
         </div>
       </div>
     </article>
 
-    <article class="product-card">
+    <!-- Product 2: Black Vanilla -->
+    <article class="product-card" id="card-vanilla">
       <div class="img-wrap">
         <span class="badge-tag">ក្លិនប្រណិត ទាក់ទាញ</span>
-        <img src="black-vanilla.jpg.JPEG" alt="ឡេទឹកអប់ស្នេហ៍ — Black Vanilla" />
+        <img src="black-vanilla.jpg.JPEG" alt="ឡេទឹកអប់ស្នេហ៍ — Black Vanilla" loading="lazy" />
+        <span class="badge-price">$15 / ប្រអប់</span>
       </div>
       <div class="product-body">
         <h2 class="product-name">ឡេទឹកអប់ស្នេហ៍ — Black Vanilla</h2>
@@ -432,58 +882,140 @@
           <li>✦ ជាប់ក្លិនបានយូរ ប្រើបានទាំងពេលថ្ងៃ និងពេលយប់</li>
           <li>✦ ប្រូម៉ូសិន៖ ១ ប្រអប់ $15 • ២ ប្រអប់ $25 (ដឹកឥតគិតថ្លៃ)</li>
         </ul>
+
+        <div class="detail-tabs">
+          <button class="tab-btn active" type="button" onclick="switchTab('vanilla', 'info', this)">អត្ថប្រយោជន៍</button>
+          <button class="tab-btn" type="button" onclick="switchTab('vanilla', 'use', this)">របៀបប្រើ</button>
+          <button class="tab-btn" type="button" onclick="switchTab('vanilla', 'store', this)">ការរក្សាទុក</button>
+        </div>
+        <div class="tab-panel active" id="tab-vanilla-info">
+          ក្លិន Black Vanilla កក់ក្ដៅ បែបប្រណិត ស័ក្តិសមណាស់សម្រាប់រដូវរងា និងកម្មវិធីពេលល្ងាច។
+        </div>
+        <div class="tab-panel" id="tab-vanilla-use">
+          លាបថ្នមៗលើដៃ ជើង និងក ក្រោយងូតទឹក។ អាចយកដបតូចដាក់តាមកាបូបសម្រាប់លាបបន្ថែម។
+        </div>
+        <div class="tab-panel" id="tab-vanilla-store">
+          បិទគម្របឱ្យជិតក្រោយប្រើរួច និងទុកឱ្យឆ្ងាយពីកន្លែងក្ដៅខ្លាំង។
+        </div>
+
         <div class="qty-bar">
           <span class="qty-label">ចំនួនប្រអប់ (Black Vanilla)</span>
           <div class="qty-actions">
-            <button class="btn-circle btn-minus" type="button" onclick="changeQty('vanilla', -1)">−</button>
+            <button class="btn-circle btn-minus" type="button" aria-label="ដក Black Vanilla" onclick="changeQty('vanilla', -1)">−</button>
             <span class="qty-num" id="qty-vanilla">0</span>
-            <button class="btn-circle btn-plus" type="button" onclick="changeQty('vanilla', 1)">+</button>
+            <button class="btn-circle btn-plus" type="button" aria-label="បន្ថែម Black Vanilla" onclick="changeQty('vanilla', 1)">+</button>
           </div>
         </div>
       </div>
     </article>
 
-    <section class="section-box">
+    <!-- Order Form Section -->
+    <section class="section-box" id="orderSection">
       <div class="section-title">
         <span>ព័ត៌មានកម្ម៉ង់ទិញ</span>
         <span class="promo-chip">Free Delivery</span>
       </div>
+
+      <div class="quick-bundles">
+        <button class="bundle-btn" type="button" onclick="applyBundle(1, 0)">
+          Rosy ×1
+          <span>$15</span>
+        </button>
+        <button class="bundle-btn" type="button" onclick="applyBundle(1, 1)">
+          1 Rosy + 1 Vanilla
+          <span>$25 (ចំណេញ $5)</span>
+        </button>
+        <button class="bundle-btn" type="button" onclick="applyBundle(0, 2)">
+          Vanilla ×2
+          <span>$25 (ចំណេញ $5)</span>
+        </button>
+      </div>
+
       <div class="field">
         <label for="custName">ឈ្មោះអ្នកទិញ *</label>
-        <input id="custName" type="text" placeholder="ឧ. សុខា" />
+        <input id="custName" type="text" placeholder="ឧ. សុខា" autocomplete="name" />
       </div>
+
       <div class="field">
         <label for="custPhone">លេខទូរសព្ទ *</label>
-        <input id="custPhone" type="tel" placeholder="ឧ. 060 684 864" />
+        <input id="custPhone" type="tel" placeholder="ឧ. 060 684 864" autocomplete="tel" />
       </div>
+
       <div class="field">
-        <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
-        <textarea id="custAddress" placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់/ខណ្ឌ, រាជធានី/ខេត្ត"></textarea>
-        <div class="map-actions">
-          <button class="btn-map" type="button" onclick="shareLocation()">Choose Map 🗺️</button>
-          <span id="locStatus" style="font-size:12px;color:var(--muted);"></span>
-        </div>
-      </div>
-      <div class="field">
-        <label for="payMethod">វិធីទូទាត់</label>
-        <select id="payMethod" onchange="toggleQR()">
-          <option value="ABA KHQR">ABA KHQR</option>
-          <option value="COD">Cash on Delivery</option>
+        <label for="custProvince">រាជធានី / ខេត្ត</label>
+        <select id="custProvince">
+          <option value="ភ្នំពេញ">ភ្នំពេញ (ដឹកដល់ទីតាំង)</option>
+          <option value="សៀមរាប">សៀមរាប</option>
+          <option value="បាត់ដំបង">បាត់ដំបង</option>
+          <option value="ព្រះសីហនុ">ព្រះសីហនុ</option>
+          <option value="កណ្ដាល">កណ្ដាល</option>
+          <option value="កំពង់ចាម">កំពង់ចាម</option>
+          <option value="កំពង់ស្ពឺ">កំពង់ស្ពឺ</option>
+          <option value="តាកែវ">តាកែវ</option>
+          <option value="កំពត">កំពត</option>
+          <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
         </select>
       </div>
-      <div class="qr-card" id="qrBox">
-        <img src="aba-qr.png.JPEG" alt="ABA KHQR" />
+
+      <div class="field">
+        <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
+        <textarea id="custAddress" placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់/ខណ្ឌ, ចំណាំក្បែរផ្ទះ..."></textarea>
+        <div class="map-actions">
+          <button class="btn-map" type="button" onclick="shareLocation()">Choose Map 🗺️</button>
+          <span class="loc-status" id="locStatus">អាចភ្ជាប់ទីតាំង GPS ដើម្បីឱ្យដឹកបានលឿន</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="custNote">ចំណាំបន្ថែម (ស្រេចចិត្ត)</label>
+        <input id="custNote" type="text" placeholder="ឧ. ទាក់ទងមុនដឹក ១៥ នាទី..." />
+      </div>
+
+      <div class="field">
+        <label for="payMethod">វិធីទូទាត់ប្រាក់</label>
+        <select id="payMethod" onchange="toggleQR()">
+          <option value="ABA KHQR">ABA KHQR (បង់ប្រាក់តាម QR)</option>
+          <option value="COD">Cash on Delivery (បង់ពេលទទួលទំនិញ)</option>
+        </select>
+      </div>
+
+      <div class="qr-wrapper" id="qrBox">
+        <div class="qr-card">
+          <img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" />
+        </div>
+        <div class="qr-hint">ស្កេន KHQR ខាងលើ (BROS NOP) រួចចុចបញ្ជាក់ការកម្ម៉ង់ទិញ</div>
+        <div class="copy-row">
+          <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លងលេខទូរសព្ទ 060 684 864')">
+            Copy លេខទាក់ទង 060 684 864
+          </button>
+        </div>
       </div>
     </section>
 
+    <!-- Summary & Submit Section -->
     <section class="section-box">
+      <div class="section-title">
+        <span>សង្ខេបការបញ្ជាទិញ</span>
+      </div>
+      <div class="sum-row">
+        <span>Rosy Violet</span>
+        <span id="sumRosy">1 ប្រអប់</span>
+      </div>
+      <div class="sum-row">
+        <span>Black Vanilla</span>
+        <span id="sumVanilla">0 ប្រអប់</span>
+      </div>
       <div class="sum-row">
         <span>ចំនួនប្រអប់សរុប</span>
         <span id="sumQty">1 ប្រអប់</span>
       </div>
+      <div class="sum-row discount" id="discountRow" style="display: none;">
+        <span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span>
+        <span id="sumDiscount">-$5</span>
+      </div>
       <div class="sum-row">
         <span>ថ្លៃដឹកជញ្ជូន</span>
-        <span style="color:var(--green);">ឥតគិតថ្លៃ ($0)</span>
+        <span style="color: var(--green); font-weight: 600;">ឥតគិតថ្លៃ ($0)</span>
       </div>
       <div class="sum-total">
         <span>សរុបត្រូវបង់</span>
@@ -493,17 +1025,36 @@
         បញ្ជាក់ការកម្ម៉ង់ទិញ
       </button>
     </section>
+
+    <!-- Last Order History (Saved in Browser) -->
+    <section class="section-box" id="historySection" style="display: none;">
+      <div class="section-title">
+        <span>ការកម្ម៉ង់ចុងក្រោយរបស់អ្នក</span>
+      </div>
+      <div class="history-card" id="historyContent"></div>
+    </section>
+
+    <footer>
+      © 2026 ឡេទឹកអប់ស្នេហ៍ (SNEH PERFUME LOTION) • ទាក់ទង 060 684 864
+    </footer>
   </main>
 
-  <div class="sneh-winter-layer" id="snehWinterLayer" aria-hidden="true"></div>
-  <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">🔇 SFX: Off</button>
+  <!-- Soft SFX Floating Button -->
+  <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">
+    🔇 SFX: Off
+  </button>
 
-  <div class="modal-bg" id="thankModal">
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Thank You Modal -->
+  <div class="modal-bg" id="thankModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <h3>អរគុណសម្រាប់ការកម្ម៉ង់!</h3>
-      <p>យើងបានទទួលការកម្ម៉ង់របស់អ្នករួចរាល់ហើយ។</p>
+      <div class="modal-icon">🎉</div>
+      <h3 id="modalTitle">អរគុណសម្រាប់ការកម្ម៉ង់!</h3>
+      <p>យើងបានទទួលព័ត៌មានបញ្ជាទិញរបស់អ្នករួចរាល់ហើយ។ ក្រុមការងារនឹងទាក់ទងទៅអ្នកក្នុងពេលឆាប់ៗ។</p>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
-      <br />
+      <div class="modal-summary" id="modalSummary"></div>
       <button class="btn-order" type="button" onclick="closeModal()">បិទ</button>
     </div>
   </div>
@@ -511,148 +1062,339 @@
   <script>
     const BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
     const GROUP_ID = "-5370509492";
+    const STORAGE_KEY = "sneh_last_order_v1";
 
-    const state = { rosy: 1, vanilla: 0, mapLink: "" };
+    const state = {
+      rosy: 1,
+      vanilla: 0,
+      mapLink: ""
+    };
 
-    // Soft SFX via Web Audio API (muted by default)
-    let audioCtx = null, sfxEnabled = false;
-    const soundBtn = document.getElementById('snehSoundBtn');
+    /* -----------------------------------------
+       SOFT SFX ENGINE (WEB AUDIO API)
+       ----------------------------------------- */
+    let audioCtx = null;
+    let sfxEnabled = false;
+    const soundBtn = document.getElementById("snehSoundBtn");
 
-    function playTone(freq, dur = 0.12, peak = 0.028, type = 'sine') {
-      if (!sfxEnabled) return;
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g);
-      g.connect(audioCtx.destination);
-      o.start(t);
-      o.stop(t + dur + 0.02);
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) audioCtx = new AudioClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
     }
 
-    soundBtn?.addEventListener('click', () => {
+    function playTone(freq, duration = 0.12, peak = 0.026, type = "sine") {
+      if (!sfxEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playOrderChime() {
+      playTone(587.33, 0.14, 0.028, "triangle");
+      setTimeout(() => playTone(783.99, 0.16, 0.024, "sine"), 95);
+      setTimeout(() => playTone(987.77, 0.28, 0.022, "sine"), 190);
+    }
+
+    soundBtn?.addEventListener("click", () => {
       sfxEnabled = !sfxEnabled;
-      soundBtn.setAttribute('aria-pressed', String(sfxEnabled));
-      soundBtn.textContent = sfxEnabled ? '🔔 SFX: Soft' : '🔇 SFX: Off';
+      soundBtn.setAttribute("aria-pressed", String(sfxEnabled));
+      soundBtn.classList.toggle("is-on", sfxEnabled);
+      soundBtn.textContent = sfxEnabled ? "🔔 SFX: Soft" : "🔇 SFX: Off";
       if (sfxEnabled) {
-        playTone(660, 0.15, 0.024, 'triangle');
-        setTimeout(() => playTone(880, 0.2, 0.02, 'sine'), 90);
+        playTone(660, 0.15, 0.024, "triangle");
+        setTimeout(() => playTone(880, 0.2, 0.02, "sine"), 90);
       }
     });
 
-    // Subtle Winter snowflakes
+    /* -----------------------------------------
+       WINTER & YEAR-END SNOW GENERATOR
+       ----------------------------------------- */
     (function initSnow() {
-      const layer = document.getElementById('snehWinterLayer');
+      const layer = document.getElementById("snehWinterLayer");
       if (!layer) return;
-      const count = window.matchMedia('(max-width: 640px)').matches ? 11 : 20;
-      for (let i = 0; i < count; i++) {
-        const f = document.createElement('span');
-        f.className = 'sneh-flake';
-        const s = 2 + Math.random() * 3.2;
-        f.style.width = s + 'px';
-        f.style.height = s + 'px';
-        f.style.left = (Math.random() * 100) + '%';
-        f.style.animationDuration = (9 + Math.random() * 10) + 's';
-        f.style.animationDelay = (-Math.random() * 12) + 's';
-        f.style.opacity = (0.22 + Math.random() * 0.42).toFixed(2);
-        layer.appendChild(f);
+      const isMobile = window.matchMedia("(max-width: 640px)").matches;
+      const total = isMobile ? 13 : 22;
+
+      for (let i = 0; i < total; i++) {
+        const flake = document.createElement("span");
+        const isSparkle = i % 5 === 0;
+        flake.className = "sneh-flake" + (isSparkle ? " is-sparkle" : "");
+        const size = isSparkle ? 2 + Math.random() * 2 : 2 + Math.random() * 3.4;
+        flake.style.width = size + "px";
+        flake.style.height = size + "px";
+        flake.style.left = (Math.random() * 100).toFixed(2) + "%";
+        flake.style.animationDuration = (9 + Math.random() * 11).toFixed(2) + "s";
+        flake.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
+        flake.style.opacity = (0.22 + Math.random() * 0.45).toFixed(2);
+        layer.appendChild(flake);
       }
     })();
 
-    function calcPrice(totalQty) {
-      return Math.floor(totalQty / 2) * 25 + (totalQty % 2) * 15;
+    /* -----------------------------------------
+       TOAST & COPY HELPERS
+       ----------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+        playTone(640, 0.08, 0.02, "sine");
+      } catch {
+        showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ។");
+      }
+    }
+
+    /* -----------------------------------------
+       PRODUCT TABS
+       ----------------------------------------- */
+    function switchTab(product, tabName, btnEl) {
+      const card = document.getElementById("card-" + product);
+      if (!card) return;
+      card.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      card.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btnEl.classList.add("active");
+      const panel = document.getElementById(`tab-${product}-${tabName}`);
+      if (panel) panel.classList.add("active");
+      playTone(500, 0.06, 0.015, "sine");
+    }
+
+    /* -----------------------------------------
+       PRICING & CART LOGIC
+       ----------------------------------------- */
+    function calcPricing(totalQty) {
+      const pairs = Math.floor(totalQty / 2);
+      const rem = totalQty % 2;
+      const total = pairs * 25 + rem * 15;
+      const regular = totalQty * 15;
+      const discount = regular - total;
+      return { total, discount };
     }
 
     function updateSummary() {
       const totalQty = state.rosy + state.vanilla;
-      document.getElementById('sumQty').textContent = totalQty + ' ប្រអប់';
-      document.getElementById('sumTotal').textContent = '$' + calcPrice(totalQty);
+      const { total, discount } = calcPricing(totalQty);
+
+      document.getElementById("qty-rosy").textContent = state.rosy;
+      document.getElementById("qty-vanilla").textContent = state.vanilla;
+      document.getElementById("sumRosy").textContent = state.rosy + " ប្រអប់";
+      document.getElementById("sumVanilla").textContent = state.vanilla + " ប្រអប់";
+      document.getElementById("sumQty").textContent = totalQty + " ប្រអប់";
+      document.getElementById("sumTotal").textContent = "$" + total;
+
+      const discountRow = document.getElementById("discountRow");
+      if (discount > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("sumDiscount").textContent = "-$" + discount;
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      document.getElementById("card-rosy").classList.toggle("is-selected", state.rosy > 0);
+      document.getElementById("card-vanilla").classList.toggle("is-selected", state.vanilla > 0);
     }
 
     function changeQty(key, delta) {
-      state[key] = Math.max(0, state[key] + delta);
-      document.getElementById('qty-' + key).textContent = state[key];
+      const next = Math.max(0, state[key] + delta);
+      if (next === state[key]) return;
+      state[key] = next;
       updateSummary();
-      playTone(delta > 0 ? 580 : 420, 0.07, 0.018, 'sine');
+      playTone(delta > 0 ? 580 : 420, 0.07, 0.018, "sine");
+    }
+
+    function applyBundle(rosyQty, vanillaQty) {
+      state.rosy = rosyQty;
+      state.vanilla = vanillaQty;
+      updateSummary();
+      showToast("បានជ្រើសរើសកញ្ចប់ប្រូម៉ូសិន ✓");
+      playTone(660, 0.1, 0.022, "triangle");
     }
 
     function toggleQR() {
-      const pay = document.getElementById('payMethod').value;
-      document.getElementById('qrBox').style.display = pay === 'ABA KHQR' ? 'block' : 'none';
-      playTone(520, 0.06, 0.015, 'sine');
+      const pay = document.getElementById("payMethod").value;
+      document.getElementById("qrBox").style.display = pay === "ABA KHQR" ? "block" : "none";
+      playTone(520, 0.06, 0.015, "sine");
     }
 
+    /* -----------------------------------------
+       GEOLOCATION / MAP SHARE
+       ----------------------------------------- */
     function shareLocation() {
-      const status = document.getElementById('locStatus');
+      const status = document.getElementById("locStatus");
       if (!navigator.geolocation) {
-        status.textContent = 'Browser មិនគាំទ្រ GPS';
+        status.textContent = "Browser មិនគាំទ្រ GPS ទេ";
         return;
       }
-      status.textContent = 'កំពុងយកទីតាំង...';
+      status.classList.remove("ok");
+      status.textContent = "កំពុងទាញយកទីតាំង...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          state.mapLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-          status.textContent = 'ភ្ជាប់ទីតាំងរួច ✓';
-          playTone(720, 0.12, 0.022, 'triangle');
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          state.mapLink = `https://maps.google.com/?q=${lat},${lng}`;
+          status.textContent = "ភ្ជាប់ទីតាំងរួចរាល់ ✓";
+          status.classList.add("ok");
+          playTone(720, 0.12, 0.022, "triangle");
         },
-        () => { status.textContent = 'មិនអាចយកទីតាំងបាន'; }
+        () => {
+          status.textContent = "មិនអាចទាញទីតាំងបានទេ សូមបើក GPS";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
       );
     }
 
+    /* -----------------------------------------
+       ORDER HISTORY (LOCALSTORAGE)
+       ----------------------------------------- */
+    function loadLastOrder() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        const sec = document.getElementById("historySection");
+        const box = document.getElementById("historyContent");
+        sec.style.display = "block";
+        box.innerHTML =
+          `លេខវិក្កយបត្រ: <strong>${data.code}</strong><br />` +
+          `Rosy Violet: ${data.rosy} | Black Vanilla: ${data.vanilla}<br />` +
+          `សរុប: <strong>$${data.total}</strong> (${data.pay})`;
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    /* -----------------------------------------
+       SUBMIT ORDER TO TELEGRAM
+       ----------------------------------------- */
     async function submitOrder() {
       const totalQty = state.rosy + state.vanilla;
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const address = document.getElementById('custAddress').value.trim();
-      const pay = document.getElementById('payMethod').value;
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const province = document.getElementById("custProvince").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+      const pay = document.getElementById("payMethod").value;
 
-      if (totalQty === 0) return alert('សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១។');
-      if (!name || !phone || !address) return alert('សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន។');
+      if (totalQty === 0) {
+        showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
+        return;
+      }
+      if (!name || !phone || !address) {
+        showToast("សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន");
+        return;
+      }
 
-      const btn = document.getElementById('submitBtn');
+      const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = 'កំពុងផ្ញើកម្ម៉ង់...';
+      btn.textContent = "កំពុងផ្ញើកម្ម៉ង់...";
 
-      const code = '#SN-' + Math.floor(100 + Math.random() * 900);
-      const total = calcPrice(totalQty);
-      const text =
+      const code = "#SN-" + Math.floor(100 + Math.random() * 900);
+      const { total, discount } = calcPricing(totalQty);
+      const timestamp = new Date().toLocaleString("km-KH", {
+        hour12: true
+      });
+
+      const messageText =
         `🛍️ *ការកម្ម៉ង់ថ្មី ${code}*\n` +
+        `🕒 ${timestamp}\n` +
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 លេខទូរសព្ទ: ${phone}\n` +
+        `🏙️ ខេត្ត/ក្រុង: ${province}\n` +
         `📍 អាសយដ្ឋាន: ${address}\n` +
-        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : '') +
+        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
+        (note ? `📝 ចំណាំ: ${note}\n` : "") +
         `━━━━━━━━━━━━━━\n` +
         `• Rosy Violet: ${state.rosy} ប្រអប់\n` +
         `• Black Vanilla: ${state.vanilla} ប្រអប់\n` +
+        (discount > 0 ? `🎁 បញ្ចុះតម្លៃ: -$${discount}\n` : "") +
         `💳 ទូទាត់: ${pay}\n` +
         `💰 *សរុប: $${total}* (ដឹកឥតគិតថ្លៃ)`;
 
       try {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: GROUP_ID, text, parse_mode: 'Markdown' })
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: GROUP_ID,
+            text: messageText,
+            parse_mode: "Markdown"
+          })
         });
-        document.getElementById('modalInvoice').textContent = code;
-        document.getElementById('thankModal').classList.add('open');
-        playTone(587.33, 0.14, 0.03, 'triangle');
-        setTimeout(() => playTone(880, 0.24, 0.025, 'sine'), 110);
-      } catch {
-        alert('មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមសាកម្ដងទៀត។');
+
+        if (!res.ok) throw new Error("Telegram API error");
+
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              code,
+              rosy: state.rosy,
+              vanilla: state.vanilla,
+              total,
+              pay
+            })
+          );
+        } catch {
+          // Ignore storage error
+        }
+
+        document.getElementById("modalInvoice").textContent = code;
+        document.getElementById("modalSummary").textContent =
+          `Rosy Violet: ${state.rosy} ប្រអប់\n` +
+          `Black Vanilla: ${state.vanilla} ប្រអប់\n` +
+          `ទូទាត់: ${pay}\n` +
+          `សរុបត្រូវបង់: $${total} (ដឹកឥតគិតថ្លៃ)`;
+
+        document.getElementById("thankModal").classList.add("open");
+        loadLastOrder();
+        playOrderChime();
+      } catch (err) {
+        alert("មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមសាកល្បងម្ដងទៀត ឬទាក់ទង 060 684 864។");
       } finally {
         btn.disabled = false;
-        btn.textContent = 'បញ្ជាក់ការកម្ម៉ង់ទិញ';
+        btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ";
       }
     }
 
     function closeModal() {
-      document.getElementById('thankModal').classList.remove('open');
-      playTone(460, 0.07, 0.015, 'sine');
+      document.getElementById("thankModal").classList.remove("open");
+      playTone(460, 0.07, 0.015, "sine");
     }
+
+    // Close modal when clicking backdrop
+    document.getElementById("thankModal").addEventListener("click", (e) => {
+      if (e.target.id === "thankModal") closeModal();
+    });
+
+    // Initial render
+    updateSummary();
+    loadLastOrder();
   </script>
 </body>
 </html>
