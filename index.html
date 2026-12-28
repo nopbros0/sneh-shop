@@ -34,36 +34,6 @@
       line-height: 1.55;
     }
 
-    /* Winter & Year-End soft glow + subtle snow */
-    .sneh-winter-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.10), transparent 55%);
-    }
-
-    .sneh-flake {
-      position: absolute;
-      top: -12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      filter: blur(0.35px);
-      animation: snehFall linear infinite;
-    }
-
-    @keyframes snehFall {
-      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.55; }
-      100% { transform: translate3d(24px, 105vh, 0); opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sneh-winter-layer { display: none; }
-    }
-
     .container {
       max-width: 720px;
       margin: 0 auto;
@@ -309,23 +279,6 @@
       cursor: not-allowed;
     }
 
-    .sneh-sound-btn {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 40;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(20, 20, 28, 0.78);
-      color: #fff;
-      backdrop-filter: blur(8px);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Thank You Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -371,11 +324,55 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
+
+    /* Added: Winter & Year-End soft snow + SFX toggle */
+    .sneh-winter-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.10), transparent 55%);
+    }
+
+    .sneh-flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      filter: blur(0.35px);
+      animation: snehFall linear infinite;
+    }
+
+    @keyframes snehFall {
+      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.55; }
+      100% { transform: translate3d(24px, 105vh, 0); opacity: 0; }
+    }
+
+    .sneh-sound-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 40;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(20, 20, 28, 0.78);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sneh-winter-layer { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="sneh-winter-layer" id="snehWinterLayer" aria-hidden="true"></div>
-
   <div class="container">
     <header>
       <div class="winter-badge">❄️ Winter & Year-End Edition • Free Delivery</div>
@@ -467,10 +464,6 @@
     </div>
   </div>
 
-  <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">
-    🔇 SFX: Off
-  </button>
-
   <div class="modal-backdrop" id="thankModal">
     <div class="modal">
       <h3>អរគុណសម្រាប់ការកម្ម៉ង់!</h3>
@@ -480,6 +473,12 @@
       <button class="btn-primary" type="button" onclick="closeModal()">បិទ</button>
     </div>
   </div>
+
+  <!-- Added: Winter & Year-End overlay + Soft SFX toggle -->
+  <div class="sneh-winter-layer" id="snehWinterLayer" aria-hidden="true"></div>
+  <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">
+    🔇 SFX: Off
+  </button>
 
   <script>
     const BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
@@ -491,31 +490,12 @@
       mapLink: ""
     };
 
-    // Winter Snowflakes
-    (function initSnow() {
-      const layer = document.getElementById('snehWinterLayer');
-      const isMobile = window.matchMedia('(max-width: 640px)').matches;
-      const count = isMobile ? 12 : 22;
-      for (let i = 0; i < count; i++) {
-        const f = document.createElement('span');
-        f.className = 'sneh-flake';
-        const size = 2 + Math.random() * 3.5;
-        f.style.width = size + 'px';
-        f.style.height = size + 'px';
-        f.style.left = (Math.random() * 100) + '%';
-        f.style.animationDuration = (9 + Math.random() * 10) + 's';
-        f.style.animationDelay = (-Math.random() * 12) + 's';
-        f.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
-        layer.appendChild(f);
-      }
-    })();
-
-    // Soft SFX via Web Audio API
+    // Added: Soft SFX via Web Audio API (muted by default)
     let audioCtx = null;
     let sfxEnabled = false;
     const soundBtn = document.getElementById('snehSoundBtn');
 
-    function playTone(freq, duration = 0.12, gainPeak = 0.035, type = 'sine') {
+    function playTone(freq, duration = 0.12, gainPeak = 0.03, type = 'sine') {
       if (!sfxEnabled) return;
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -533,15 +513,35 @@
       osc.stop(now + duration + 0.02);
     }
 
-    soundBtn.addEventListener('click', () => {
+    soundBtn?.addEventListener('click', () => {
       sfxEnabled = !sfxEnabled;
       soundBtn.setAttribute('aria-pressed', String(sfxEnabled));
       soundBtn.textContent = sfxEnabled ? '🔔 SFX: Soft' : '🔇 SFX: Off';
       if (sfxEnabled) {
-        playTone(660, 0.16, 0.03, 'triangle');
-        setTimeout(() => playTone(880, 0.22, 0.025, 'sine'), 90);
+        playTone(660, 0.16, 0.025, 'triangle');
+        setTimeout(() => playTone(880, 0.22, 0.02, 'sine'), 90);
       }
     });
+
+    // Added: Subtle Winter snowflakes
+    (function initSnow() {
+      const layer = document.getElementById('snehWinterLayer');
+      if (!layer) return;
+      const isMobile = window.matchMedia('(max-width: 640px)').matches;
+      const count = isMobile ? 12 : 22;
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement('span');
+        f.className = 'sneh-flake';
+        const size = 2 + Math.random() * 3.5;
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.left = (Math.random() * 100) + '%';
+        f.style.animationDuration = (9 + Math.random() * 10) + 's';
+        f.style.animationDelay = (-Math.random() * 12) + 's';
+        f.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+        layer.appendChild(f);
+      }
+    })();
 
     function calcPrice(totalQty) {
       const pairs = Math.floor(totalQty / 2);
@@ -555,12 +555,13 @@
       const totalQty = state.rosy + state.vanilla;
       document.getElementById('sumQty').textContent = totalQty + ' ប្រអប់';
       document.getElementById('sumTotal').textContent = '$' + calcPrice(totalQty);
-      playTone(delta > 0 ? 580 : 420, 0.07, 0.02, 'sine');
+      playTone(delta > 0 ? 580 : 420, 0.07, 0.018, 'sine');
     }
 
     function toggleQR() {
       const pay = document.getElementById('payMethod').value;
       document.getElementById('qrBox').style.display = pay === 'ABA KHQR' ? 'block' : 'none';
+      playTone(520, 0.06, 0.015, 'sine');
     }
 
     function shareLocation() {
@@ -576,7 +577,7 @@
           const lng = pos.coords.longitude.toFixed(6);
           state.mapLink = `https://maps.google.com/?q=${lat},${lng}`;
           status.textContent = 'ភ្ជាប់ទីតាំងរួចរាល់ ✓';
-          playTone(720, 0.12, 0.025, 'triangle');
+          playTone(720, 0.12, 0.022, 'triangle');
         },
         () => {
           status.textContent = 'មិនអាចទាញទីតាំងបានទេ';
@@ -630,8 +631,8 @@
         });
         document.getElementById('modalInvoice').textContent = code;
         document.getElementById('thankModal').classList.add('open');
-        playTone(587.33, 0.14, 0.035, 'triangle');
-        setTimeout(() => playTone(880, 0.26, 0.03, 'sine'), 110);
+        playTone(587.33, 0.14, 0.03, 'triangle');
+        setTimeout(() => playTone(880, 0.24, 0.025, 'sine'), 110);
       } catch (err) {
         alert('មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមសាកល្បងម្ដងទៀត។');
       } finally {
@@ -642,6 +643,7 @@
 
     function closeModal() {
       document.getElementById('thankModal').classList.remove('open');
+      playTone(460, 0.07, 0.015, 'sine');
     }
   </script>
 </body>
