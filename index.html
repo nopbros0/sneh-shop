@@ -18,6 +18,7 @@
       --gold: #e6c27a;
       --text: #f8f5fa;
       --muted: #c8bfd0;
+      --green: #69f0ae;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,6 +148,33 @@
     }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(230, 194, 122, 0.4); }
 
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(105, 240, 174, 0.5);
+      background: rgba(105, 240, 174, 0.12);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-map:hover { background: rgba(105, 240, 174, 0.22); transform: translateY(-1px); }
+
+    .map-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      word-break: break-all;
+    }
+    .map-status a { color: var(--gold); text-decoration: underline; }
+
     .hero-visual { perspective: 1000px; }
     .hero-card-3d {
       border-radius: 24px;
@@ -233,12 +261,20 @@
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--muted); }
-    .form-group input, .form-group textarea {
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border); background: rgba(15, 11, 18, 0.85);
       color: #fff; font-family: inherit; font-size: 0.95rem; outline: none;
     }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+
+    .phnom-penh-map-box {
+      background: rgba(105, 240, 174, 0.06);
+      border: 1px dashed rgba(105, 240, 174, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
 
     .summary-box {
       background: rgba(230, 194, 122, 0.08); border: 1px solid rgba(230, 194, 122, 0.3);
@@ -249,7 +285,7 @@
       border-top: 1px dashed rgba(230, 194, 122, 0.4);
       padding-top: 10px; margin-top: 10px; font-size: 1.2rem; font-weight: 700; color: var(--gold);
     }
-    .free-ship { color: #69f0ae; font-weight: 600; }
+    .free-ship { color: var(--green); font-weight: 600; }
 
     .qr-card { text-align: center; }
     .qr-img-frame {
@@ -278,6 +314,97 @@
     .status-msg.success {
       display: block; background: rgba(105, 240, 174, 0.14);
       border: 1px solid rgba(105, 240, 174, 0.5); color: #b9f6ca;
+    }
+
+    /* Thank You Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 7, 12, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+
+    .modal-card {
+      background: linear-gradient(160deg, #241526 0%, #140f1b 100%);
+      border: 1px solid rgba(230, 194, 122, 0.5);
+      border-radius: 26px;
+      padding: 32px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+      animation: popIn 0.3s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(105, 240, 174, 0.2), rgba(230, 194, 122, 0.2));
+      border: 2px solid var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .modal-card h3 {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .modal-invoice-pill {
+      display: inline-block;
+      margin: 8px 0 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(244, 143, 177, 0.16);
+      border: 1px solid rgba(244, 143, 177, 0.45);
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .modal-trust {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 14px 0 20px;
+    }
+    .modal-trust div { margin-bottom: 6px; }
+    .modal-trust div:last-child { margin-bottom: 0; }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
     }
 
     footer {
@@ -421,8 +548,27 @@
           </div>
 
           <div class="form-group">
+            <label for="deliveryService">🚚 ជ្រើសរើសសេវាកម្មដឹកជញ្ជូន (ទូទាំងប្រទេសកម្ពុជា) *</label>
+            <select id="deliveryService" onchange="toggleMapBox()" required>
+              <option value="ដឹកជញ្ជូនក្នុងភ្នំពេញ (Rider / Grab / PassApp)">📍 ភ្នំពេញ — ដឹកដល់ទីតាំង (Rider / Grab / PassApp)</option>
+              <option value="J&T Express">📦 ខេត្ត/ក្រុង — J&T Express</option>
+              <option value="វីរៈប៊ុនថាំ (VET Express)">🚚 ខេត្ត/ក្រុង — វីរៈប៊ុនថាំ (VET Express)</option>
+              <option value="កាពីតូល / ឡានក្រុងតាមខេត្ត">🚌 ខេត្ត/ក្រុង — កាពីតូល / ឡានក្រុងតាមខេត្ត</option>
+            </select>
+          </div>
+
+          <div class="phnom-penh-map-box" id="phnomPenhMapBox">
+            <button type="button" class="btn-map" onclick="chooseLocationMap()">
+              <span>🗺️</span>
+              <span>Choose Map — ចែករំលែកទីតាំង GPS (ភ្នំពេញ)</span>
+            </button>
+            <div class="map-status" id="mapStatus">ចុចប៊ូតុងខាងលើ ដើម្បីទាញយក Link Google Maps ងាយស្រួលឱ្យអ្នកដឹករកផ្ទះឃើញលឿន។</div>
+            <input type="url" id="mapLink" placeholder="ឬបិទភ្ជាប់ Link Google Maps នៅទីនេះ (បើមាន)" style="margin-top:8px; width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(0,0,0,0.4); color:#fff; font-family:inherit; font-size:0.86rem;" />
+          </div>
+
+          <div class="form-group">
             <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
-            <textarea id="custAddress" rows="3" required placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់ ខណ្ឌ ឬខេត្ត..."></textarea>
+            <textarea id="custAddress" rows="3" required placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់ ខណ្ឌ ឬសាខាដឹកជញ្ជូន/ខេត្ត..."></textarea>
           </div>
 
           <div class="form-group">
@@ -454,7 +600,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary" style="width: 100%;">បញ្ជាក់ការកម្ម៉ង់ទិញឥឡូវនេះ</button>
+          <button type="submit" class="btn-primary" style="width: 100%;">✅ បញ្ជាក់ការកម្ម៉ង់ទិញឥឡូវនេះ</button>
           <div id="orderStatus" class="status-msg"></div>
         </form>
 
@@ -497,6 +643,34 @@
     </section>
   </main>
 
+  <!-- Thank You Confirmation Modal -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h3>សូមអរគុណសម្រាប់ការគាំទ្រ!</h3>
+      <p style="font-size: 0.92rem; color: var(--muted);">
+        ការកម្ម៉ង់របស់បងត្រូវបានទទួល និងផ្ញើទៅកាន់ហាងរួចរាល់ហើយ 💖
+      </p>
+      <div class="modal-invoice-pill" id="modalInvoiceCode">INVOICE #SN-000000</div>
+
+      <div class="modal-trust">
+        <div>🛡️ <strong>ទំនុកចិត្ត 100%:</strong> ផលិតផលសុទ្ធពីប្រេនស្នេហ៍ ម្ចាស់ហាង ចន្រ្ទា</div>
+        <div>📦 <strong>រៀបចំវេចខ្ចប់រហ័ស:</strong> ក្រុមការងារនឹងខលបញ្ជាក់ និងដឹកជូនភ្លាមៗ</div>
+        <div>🚚 <strong>ដឹកជញ្ជូនហ្វ្រី:</strong> ទូទាំងប្រទេសកម្ពុជា (<span id="modalDeliveryName">ភ្នំពេញ</span>)</div>
+        <div>💰 <strong>សរុបការកម្ម៉ង់:</strong> <span id="modalTotal" style="color: var(--gold); font-weight:700;">$25</span></div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="tel:060684864" class="btn-primary" style="width:100%; background: linear-gradient(135deg, #c2185b, #8e24aa); color:#fff;">
+          📞 ទំនាក់ទំនងបន្ទាន់: 060 684 864
+        </a>
+        <button type="button" class="btn-ghost" onclick="closeThankYouModal()">
+          ✨ បិទ និងបន្តមើលទំនិញ
+        </button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <p><strong>ឡេទឹកអប់ស្នេហ៍ (Sneh Perfume Lotion)</strong> — ម្ចាស់ប្រេន: <strong>ចន្រ្ទា</strong> | ទូរសព្ទ: <strong>060 684 864</strong></p>
     <p style="margin-top: 6px; font-size: 0.82rem;">1 ប្រអប់ $15 (ហ្វ្រីដឹក) • 2 ប្រអប់ $25 (ហ្វ្រីដឹក ទោះលាយក្លិនក៏ដោយ)</p>
@@ -536,6 +710,48 @@
       }
     }
 
+    function toggleMapBox() {
+      const service = document.getElementById('deliveryService').value;
+      const mapBox = document.getElementById('phnomPenhMapBox');
+      mapBox.style.display = service.includes('ភ្នំពេញ') ? 'block' : 'none';
+    }
+
+    function chooseLocationMap() {
+      const status = document.getElementById('mapStatus');
+      const mapInput = document.getElementById('mapLink');
+
+      if (!navigator.geolocation) {
+        status.innerHTML = '⚠️ ទូរសព្ទមិនគាំទ្រ GPS ទេ — សូមបិទភ្ជាប់ Link Google Maps ដោយដៃខាងក្រោម។';
+        return;
+      }
+
+      status.innerHTML = '⏳ កំពុងស្វែងរកទីតាំង GPS របស់បង...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const gmapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          mapInput.value = gmapsUrl;
+          status.innerHTML = `✅ ទទួលបានទីតាំងហើយ៖ <a href="${gmapsUrl}" target="_blank">🗺️ បើកមើលលើ Google Maps</a>`;
+        },
+        () => {
+          status.innerHTML = '⚠️ សូមអនុញ្ញាត Location (Allow) ឬបិទភ្ជាប់ Link Google Maps ដោយដៃខាងក្រោម។';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function openThankYouModal(invoiceCode, delivery, total) {
+      document.getElementById('modalInvoiceCode').textContent = `INVOICE #${invoiceCode}`;
+      document.getElementById('modalDeliveryName').textContent = delivery;
+      document.getElementById('modalTotal').textContent = total;
+      document.getElementById('thankYouModal').classList.add('show');
+    }
+
+    function closeThankYouModal() {
+      document.getElementById('thankYouModal').classList.remove('show');
+    }
+
     function copyText(text, btn) {
       navigator.clipboard.writeText(text).then(() => {
         const old = btn.textContent;
@@ -566,19 +782,23 @@
       const invoiceCode = "SN-" + Date.now().toString().slice(-6);
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
+      const delivery = document.getElementById('deliveryService').value;
+      const mapLink = document.getElementById('mapLink').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const total = document.getElementById('sum-total').textContent;
       const receiptFile = document.getElementById('receiptFile').files[0];
+
+      const mapLine = mapLink ? `\n🗺️ ទីតាំង Map: ${mapLink}` : '';
 
       const caption =
         `🧾 <b>INVOICE #${invoiceCode}</b>\n` +
         `🌸 Rosy Violet: <b>${cart.rosy} ប្រអប់</b>\n` +
         `🖤 Black Vanilla: <b>${cart.vanilla} ប្រអប់</b>\n` +
-        `🚚 ដឹកជញ្ជូន: ហ្វ្រី ($0)\n` +
+        `🚚 សេវាដឹកជញ្ជូន: <b>${delivery}</b> (ហ្វ្រី $0)\n` +
         `💰 សរុប: <b>${total}</b>\n` +
         `👤 អ្នកទទួល: ${name}\n` +
         `📞 ទូរសព្ទ: ${phone}\n` +
-        `📍 អាសយដ្ឋាន: ${address}\n` +
+        `📍 អាសយដ្ឋាន: ${address}${mapLine}\n` +
         `💳 ABA: BROS NOP (USD 500 225 239 | KHR 008 160 272)\n` +
         `👑 ម្ចាស់ហាង: ចន្រ្ទា (060 684 864)`;
 
@@ -613,8 +833,11 @@
         if (!res.ok) throw new Error('Send failed');
 
         status.innerHTML = `✅ ផ្ញើ Invoice <b>#${invoiceCode}</b> ចូល Telegram រួចរាល់!`;
+        openThankYouModal(invoiceCode, delivery, total);
         document.getElementById('orderForm').reset();
         document.getElementById('receiptPreview').style.display = 'none';
+        document.getElementById('mapStatus').innerHTML = 'ចុចប៊ូតុងខាងលើ ដើម្បីទាញយក Link Google Maps ងាយស្រួលឱ្យអ្នកដឹករកផ្ទះឃើញលឿន។';
+        toggleMapBox();
         cart.rosy = 1;
         cart.vanilla = 1;
         updateSummary();
@@ -624,6 +847,7 @@
     }
 
     updateSummary();
+    toggleMapBox();
 
     function addTilt(el) {
       if (!el) return;
