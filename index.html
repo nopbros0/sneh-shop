@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ស្នេហ៍ Perfume Lotion | ឡេទឹកអប់ស្នេហ៍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0b12;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --rose: #f48fb1;
+      --rose-deep: #c2185b;
+      --gold: #e6c27a;
+      --text: #f8f5fa;
+      --muted: #c8bfd0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: radial-gradient(circle at top right, #2a1426 0%, #120d17 45%, #09070c 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 11, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .call-pill {
+      background: linear-gradient(135deg, var(--rose-deep), #8e24aa);
+      color: #fff !important;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 16px rgba(194, 24, 91, 0.35);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      padding-top: 30px;
+      padding-bottom: 50px;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(230, 194, 122, 0.14);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .price-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .price-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .price-box.hot {
+      border-color: rgba(244, 143, 177, 0.6);
+      background: linear-gradient(135deg, rgba(194, 24, 91, 0.22), rgba(230, 194, 122, 0.1));
+    }
+
+    .price-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    .price-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #d49b4b);
+      color: #1a1208;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 26px rgba(230, 194, 122, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(230, 194, 122, 0.4);
+    }
+
+    .hero-visual {
+      perspective: 1000px;
+    }
+
+    .hero-card-3d {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      background: #1a1320;
+    }
+
+    .hero-card-3d img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section Title */
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: auto;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      transform-style: preserve-3d;
+    }
+
+    .product-card:hover {
+      border-color: rgba(230, 194, 122, 0.55);
+    }
+
+    .product-img-wrap {
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+      background: #18121f;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    /* Crop left/right from single combined photo */
+    .img-black-vanilla { object-position: 18% center; }
+    .img-rosy-violet { object-position: 82% center; }
+
+    .scent-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(15, 11, 18, 0.78);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    .product-body {
+      padding: 22px;
+    }
+
+    .product-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .product-body .en-name {
+      font-family: 'Playfair Display', serif;
+      color: var(--rose);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "✦";
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover { background: var(--rose-deep); border-color: var(--rose); }
+
+    .qty-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Checkout Section */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .glass-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      backdrop-filter: blur(14px);
+    }
+
+    .glass-panel h3 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--gold);
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .summary-box {
+      background: rgba(230, 194, 122, 0.08);
+      border: 1px solid rgba(230, 194, 122, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+
+    .summary-total {
+      border-top: 1px dashed rgba(230, 194, 122, 0.4);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .free-ship {
+      color: #69f0ae;
+      font-weight: 600;
+    }
+
+    /* ABA QR Box */
+    .qr-card {
+      text-align: center;
+    }
+
+    .qr-img-frame {
+      background: #fff;
+      padding: 12px;
+      border-radius: 18px;
+      max-width: 290px;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-img-frame img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .aba-info {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .aba-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .aba-row:last-child { border-bottom: none; }
+
+    .copy-mini {
+      background: rgba(230, 194, 122, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(230, 194, 122, 0.4);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .receipt-preview {
+      margin-top: 10px;
+      max-height: 180px;
+      border-radius: 12px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(105, 240, 174, 0.14);
+      border: 1px solid rgba(105, 240, 174, 0.5);
+      color: #b9f6ca;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 860px) {
+      .hero, .products-grid, .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.call-pill) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-title">ឡេទឹកអប់ស្នេហ៍</span>
+        <span class="brand-sub">SNEH PERFUME LOTION</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#products">ជ្រើសរើសក្លិន</a>
+        <a href="#order">បំពេញព័ត៌មានទិញ</a>
+        <a href="tel:060684864" class="call-pill">📞 060 684 864</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="promo-badge">✨ ប្រូម៉ូសិនពិសេស ហ្វ្រីដឹកជញ្ជូនគ្រប់ខេត្តក្រុង</div>
+        <h1>ឡេទឹកអប់ <span>ស្នេហ៍</span><br>ក្រអូបប្រណីត ជាប់ស្បែកយូរ</h1>
+        <p>
+          បំប៉នស្បែកឱ្យទន់រលោង មានសំណើម សាច់ឡេស្រាលឆាប់ជ្រាប មិនស្អិត និងផ្តល់ក្លិនក្រអូបទាក់ទាញដូចបាញ់ទឹកអប់ម៉ាកល្បី។ មាន ២ ក្លិនពិសេសសម្រាប់ជ្រើសរើស៖ <strong>Rosy Violet</strong> និង <strong>Black Vanilla</strong>។
+        </p>
+
+        <div class="price-highlights">
+          <div class="price-box">
+            <strong>1 ប្រអប់ = $15</strong>
+            <span>ហ្វ្រីដឹកជញ្ជូន (Free Delivery)</span>
+          </div>
+          <div class="price-box hot">
+            <strong>2 ប្រអប់ = $25</strong>
+            <span>ហ្វ្រីដឹក! ទោះលាយទាំង ២ ក្លិនក៏ $25 ដដែល</span>
+          </div>
+        </div>
+
+        <a href="#products" class="btn-primary">ជ្រើសរើសក្លិន និងកម្ម៉ង់ឥឡូវនេះ</a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-3d" id="heroCard3d">
+          <!-- រូបភាពផលិតផលរួមទាំង ២ ក្លិន -->
+          <img src="product.jpg" alt="ស្នេហ៍ Perfume Lotion - Rosy Violet & Black Vanilla" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" style="padding-top: 30px;">
+      <div class="section-head">
+        <h2>ជ្រើសរើសក្លិនដែលអ្នកពេញចិត្ត</h2>
+        <p>ចុចប៊ូតុង + ដើម្បីជ្រើសរើសចំនួនប្រអប់។ ប្រព័ន្ធនឹងគណនាប្រូម៉ូសិន 2 ប្រអប់ $25 ដោយស្វ័យប្រវត្តិ (ទោះជ្រើសលាយក្លិនក៏ដោយ)។</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Rosy Violet -->
+        <div class="product-card tilt-card">
+          <div class="product-img-wrap">
+            <span class="scent-tag">ក្លិនផ្កាក្រអូប ស៊ីវីល័យ</span>
+            <img src="product.jpg" class="img-rosy-violet" alt="Rosy Violet Perfume Lotion" />
+          </div>
+          <div class="product-body">
+            <h3>ឡេទឹកអប់ស្នេហ៍ — Rosy Violet</h3>
+            <span class="en-name">Sweet Floral & Romantic Elegance</span>
+            <ul class="feature-list">
+              <li>ក្លិនផ្កាក្រអូបស្រទន់ ផ្អែមល្ហែម ទាក់ទាញបែបនារីសម័យថ្មី</li>
+              <li>ជួយឱ្យស្បែកទន់ម៉ដ្ឋរលោង ភ្លឺថ្លា និងមានសំណើមពេញមួយថ្ងៃ</li>
+              <li>សាច់ឡេស្រាល ឆាប់ជ្រាបចូលស្បែក មិនប្រតាក មិនស្អិត</li>
+              <li>ក្នុង ១ ប្រអប់មានដបធំ + ដបតូចងាយស្រួលដាក់តាមកាបូប</li>
+            </ul>
+            <div class="qty-row">
+              <span>ចំនួនប្រអប់ (Rosy Violet)</span>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" onclick="changeQty('rosy', -1)">−</button>
+                <span class="qty-num" id="qty-rosy">1</span>
+                <button type="button" class="qty-btn" onclick="changeQty('rosy', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Black Vanilla -->
+        <div class="product-card tilt-card">
+          <div class="product-img-wrap">
+            <span class="scent-tag">ក្លិនប្រណីត ទាក់ទាញ</span>
+            <img src="product.jpg" class="img-black-vanilla" alt="Black Vanilla Perfume Lotion" />
+          </div>
+          <div class="product-body">
+            <h3>ឡេទឹកអប់ស្នេហ៍ — Black Vanilla</h3>
+            <span class="en-name">Luxury Warm Vanilla & Sensual</span>
+            <ul class="feature-list">
+              <li>ក្លិនវ៉ានីឡាប្រណីត ក្រអូបលេចធ្លោ ទាក់ទាញបែបអាថ៌កំបាំង</li>
+              <li>ក្លិនជាប់ស្បែកបានយូរ ស័ក្តិសមទាំងប្រើប្រចាំថ្ងៃ និងចូលរួមកម្មវិធី</li>
+              <li>ផ្តល់សំណើមជ្រៅដល់ស្បែកស្ងួត ឱ្យត្រឡប់មកទន់រលោងវិញ</li>
+              <li>ក្នុង ១ ប្រអប់មានដបធំ + ដបតូចងាយស្រួលយកតាមខ្លួន</li>
+            </ul>
+            <div class="qty-row">
+              <span>ចំនួនប្រអប់ (Black Vanilla)</span>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" onclick="changeQty('vanilla', -1)">−</button>
+                <span class="qty-num" id="qty-vanilla">1</span>
+                <button type="button" class="qty-btn" onclick="changeQty('vanilla', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order & ABA QR -->
+    <section id="order" style="padding-top: 60px;">
+      <div class="section-head">
+        <h2>បំពេញព័ត៌មានទិញ និងទូទាត់តាម ABA QR</h2>
+        <p>សូមបំពេញព័ត៌មានដឹកជញ្ជូន រួចស្កេន ABA KHQR ដើម្បីទូទាត់ប្រាក់។ ម្ចាស់ហាង <strong>ចន្រ្ទា (060 684 864)</strong> នឹងទាក់ទងបញ្ជាក់ការដឹកជញ្ជូនភ្លាមៗ។</p>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Form -->
+        <form class="glass-panel" id="orderForm" onsubmit="submitOrder(event)">
+          <h3>📝 ព័ត៌មានអ្នកទទួល</h3>
+
+          <div class="form-group">
+            <label for="custName">ឈ្មោះអ្នកទទួល *</label>
+            <input type="text" id="custName" required placeholder="ឧ. សុខ ស្រីនាង" />
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone">លេខទូរសព្ទទំនាក់ទំនង *</label>
+            <input type="tel" id="custPhone" required placeholder="ឧ. 012 345 678" />
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
+            <textarea id="custAddress" rows="3" required placeholder="ផ្ទះលេខ ផ្លូវ សង្កាត់ ខណ្ឌ ឬខេត្ត..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="receiptFile">ភ្ជាប់រូបវិក្កយបត្រ ABA (បើបានបង់ប្រាក់រួច)</label>
+            <input type="file" id="receiptFile" accept="image/*" onchange="previewReceipt(event)" />
+            <img id="receiptPreview" class="receipt-preview" alt="Receipt Preview" />
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-line">
+              <span>Rosy Violet:</span>
+              <strong id="sum-rosy">1 ប្រអប់</strong>
+            </div>
+            <div class="summary-line">
+              <span>Black Vanilla:</span>
+              <strong id="sum-vanilla">1 ប្រអប់</strong>
+            </div>
+            <div class="summary-line">
+              <span>សេវាដឹកជញ្ជូន:</span>
+              <span class="free-ship">ហ្វ្រីដឹកជញ្ជូន ($0)</span>
+            </div>
+            <div class="summary-line" id="promoNoteRow" style="color: #f48fb1; font-size: 0.85rem;">
+              <span>ប្រូម៉ូសិនពិសេស:</span>
+              <span id="promoNote">បានបញ្ចុះតម្លៃ 2 ប្រអប់ $25!</span>
+            </div>
+            <div class="summary-line summary-total">
+              <span>សរុបត្រូវទូទាត់:</span>
+              <span id="sum-total">$25</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">បញ្ជាក់ការកម្ម៉ង់ទិញឥឡូវនេះ</button>
+          <div id="orderStatus" class="status-msg"></div>
+        </form>
+
+        <!-- ABA Payment -->
+        <div class="glass-panel qr-card">
+          <h3>💳 ទូទាត់តាម ABA KHQR</h3>
+          <div class="qr-img-frame">
+            <!-- រូបភាព ABA QR Code ពិត -->
+            <img src="aba-qr.jpg" alt="ABA KHQR - BROS NOP" />
+          </div>
+
+          <div class="aba-info">
+            <div class="aba-row">
+              <span>ឈ្មោះគណនី:</span>
+              <strong>BROS NOP</strong>
+            </div>
+            <div class="aba-row">
+              <span>USD Account:</span>
+              <div>
+                <strong>500 225 239</strong>
+                <button type="button" class="copy-mini" onclick="copyText('500225239', this)">Copy</button>
+              </div>
+            </div>
+            <div class="aba-row">
+              <span>KHR Account:</span>
+              <div>
+                <strong>008 160 272</strong>
+                <button type="button" class="copy-mini" onclick="copyText('008160272', this)">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 14px;">
+            សូមស្កេន QR Code ខាងលើដើម្បីទូទាត់តាមចំនួនទឹកប្រាក់សរុប រួចភ្ជាប់វិក្កយបត្រ ឬផ្ញើមកលេខម្ចាស់ហាងផ្ទាល់។
+          </p>
+
+          <a href="tel:060684864" class="btn-primary" style="width: 100%; background: linear-gradient(135deg, #c2185b, #8e24aa); color: #fff;">
+            📞 ទាក់ទងម្ចាស់ប្រេន ចន្រ្ទា: 060 684 864
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ឡេទឹកអប់ស្នេហ៍ (Sneh Perfume Lotion)</strong> — ម្ចាស់ប្រេន: <strong>ចន្រ្ទា</strong> | ទូរសព្ទ: <strong>060 684 864</strong></p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">1 ប្រអប់ $15 (ហ្វ្រីដឹក) • 2 ប្រអប់ $25 (ហ្វ្រីដឹក ទោះលាយក្លិនក៏ដោយ)</p>
+  </footer>
+
+  <script>
+    // ====== 1. Cart & Auto-Promo Calculation ======
+    const cart = { rosy: 1, vanilla: 1 };
+
+    function changeQty(type, delta) {
+      cart[type] = Math.max(0, cart[type] + delta);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const totalBoxes = cart.rosy + cart.vanilla;
+      // 2 boxes = $25 (even mixed), 1 box = $15
+      const pairs = Math.floor(totalBoxes / 2);
+      const remainder = totalBoxes % 2;
+      const totalPrice = (pairs * 25) + (remainder * 15);
+      const saved = (totalBoxes * 15) - totalPrice;
+
+      document.getElementById('qty-rosy').textContent = cart.rosy;
+      document.getElementById('qty-vanilla').textContent = cart.vanilla;
+      document.getElementById('sum-rosy').textContent = cart.rosy + ' ប្រអប់';
+      document.getElementById('sum-vanilla').textContent = cart.vanilla + ' ប្រអប់';
+      document.getElementById('sum-total').textContent = '$' + totalPrice;
+
+      const promoRow = document.getElementById('promoNoteRow');
+      const promoNote = document.getElementById('promoNote');
+      if (saved > 0) {
+        promoRow.style.display = 'flex';
+        promoNote.textContent = `ចំណេញបាន $${saved} (ប្រូម៉ូសិន 2 ប្រអប់ $25)`;
+      } else {
+        promoRow.style.display = 'none';
+      }
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById('receiptPreview');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const totalBoxes = cart.rosy + cart.vanilla;
+      if (totalBoxes === 0) {
+        alert('សូមជ្រើសរើសយ៉ាងតិច ១ ប្រអប់សិន!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const total = document.getElementById('sum-total').textContent;
+
+      const orderText =
+        `📦 ការកម្ម៉ង់ឡេទឹកអប់ស្នេហ៍\n` +
+        `👤 ឈ្មោះ: ${name}\n` +
+        `📞 លេខទូរសព្ទ: ${phone}\n` +
+        `📍 អាសយដ្ឋាន: ${address}\n` +
+        `🌸 Rosy Violet: ${cart.rosy} ប្រអប់\n` +
+        `🖤 Black Vanilla: ${cart.vanilla} ប្រអប់\n` +
+        `💰 សរុប: ${total} (ហ្វ្រីដឹកជញ្ជូន)`;
+
+      navigator.clipboard?.writeText(orderText);
+
+      const status = document.getElementById('orderStatus');
+      status.className = 'status-msg success';
+      status.innerHTML =
+        `✅ <strong>ទទួលបានការកម្ម៉ង់ហើយ!</strong> ព័ត៌មានកម្ម៉ង់ត្រូវបានចម្លង (Copied) រួចរាល់។<br>` +
+        `សូមទាក់ទង ឬផ្ញើវិក្កយបត្រ ABA មកលេខម្ចាស់ហាង <strong>ចន្រ្ទា (060 684 864)</strong> ដើម្បីរៀបចំដឹកជញ្ជូនជូនភ្លាមៗ!`;
+    }
+
+    updateSummary();
+
+    // ====== 2. 3D Tilt Effect for Cards ======
+    function addTilt(el) {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+    addTilt(document.getElementById('heroCard3d'));
+    document.querySelectorAll('.tilt-card').forEach(addTilt);
+
+    // ====== 3. Three.js 3D Luxury Floating Particles ======
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 16;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const light1 = new THREE.PointLight(0xf48fb1, 2.2, 50);
+    light1.position.set(8, 8, 12);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0xe6c27a, 2, 50);
+    light2.position.set(-10, -6, 10);
+    scene.add(light2);
+
+    const geo = new THREE.IcosahedronGeometry(0.45, 1);
+    const spheres = [];
+
+    for (let i = 0; i < 36; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: i % 2 === 0 ? 0xe6c27a : 0xf48fb1,
+        metalness: 0.7,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.65
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        (Math.random() - 0.5) * 28,
+        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 14
+      );
+      const scale = Math.random() * 0.8 + 0.3;
+      mesh.scale.set(scale, scale, scale);
+      mesh.userData = {
+        speedY: Math.random() * 0.008 + 0.003,
+        rotSpeed: Math.random() * 0.015 + 0.005
+      };
+      group.add(mesh);
+      spheres.push(mesh);
+    }
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      spheres.forEach((s) => {
+        s.rotation.x += s.userData.rotSpeed;
+        s.rotation.y += s.userData.rotSpeed;
+        s.position.y += Math.sin(Date.now() * 0.001 + s.position.x) * 0.003;
+      });
+      group.rotation.y += (mouseX * 0.25 - group.rotation.y) * 0.03;
+      group.rotation.x += (mouseY * 0.15 - group.rotation.x) * 0.03;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
