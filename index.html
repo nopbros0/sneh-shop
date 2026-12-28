@@ -218,6 +218,12 @@
     .qty-btn:hover { background: var(--rose-deep); border-color: var(--rose); }
     .qty-num { font-size: 1.15rem; font-weight: 700; min-width: 24px; text-align: center; }
 
+    .card-order-btn {
+      width: 100%;
+      text-align: center;
+      margin-top: 12px;
+    }
+
     .checkout-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: start; }
     .glass-panel {
       background: var(--card); border: 1px solid var(--border);
@@ -328,7 +334,7 @@
 
       <div class="hero-visual">
         <div class="hero-card-3d" id="heroCard3d">
-          <img src="rosy-violet.jpg.JPEG" alt="ស្នេហ៍ Perfume Lotion - Rosy Violet" />
+          <img src="https://raw.githubusercontent.com/nopbros0/sneh-perfume-lotion/main/rosy-violet.jpg.JPEG" alt="ស្នេហ៍ Perfume Lotion - Rosy Violet" />
         </div>
       </div>
     </section>
@@ -343,7 +349,7 @@
         <div class="product-card tilt-card">
           <div class="product-img-wrap">
             <span class="scent-tag">ក្លិនផ្កាក្រអូប ស៊ីវីល័យ</span>
-            <img src="rosy-violet.jpg.JPEG" alt="Rosy Violet Perfume Lotion" />
+            <img src="https://raw.githubusercontent.com/nopbros0/sneh-perfume-lotion/main/rosy-violet.jpg.JPEG" alt="Rosy Violet Perfume Lotion" />
           </div>
           <div class="product-body">
             <h3>ឡេទឹកអប់ស្នេហ៍ — Rosy Violet</h3>
@@ -362,13 +368,14 @@
                 <button type="button" class="qty-btn" onclick="changeQty('rosy', 1)">+</button>
               </div>
             </div>
+            <a href="#order" class="btn-primary card-order-btn">បន្តទៅបំពេញព័ត៌មានទិញ</a>
           </div>
         </div>
 
         <div class="product-card tilt-card">
           <div class="product-img-wrap">
             <span class="scent-tag">ក្លិនប្រណីត ទាក់ទាញ</span>
-            <img src="black-vanilla.jpg.JPEG" alt="Black Vanilla Perfume Lotion" />
+            <img src="https://raw.githubusercontent.com/nopbros0/sneh-perfume-lotion/main/black-vanilla.jpg.JPEG" alt="Black Vanilla Perfume Lotion" />
           </div>
           <div class="product-body">
             <h3>ឡេទឹកអប់ស្នេហ៍ — Black Vanilla</h3>
@@ -387,6 +394,7 @@
                 <button type="button" class="qty-btn" onclick="changeQty('vanilla', 1)">+</button>
               </div>
             </div>
+            <a href="#order" class="btn-primary card-order-btn">បន្តទៅបំពេញព័ត៌មានទិញ</a>
           </div>
         </div>
       </div>
@@ -453,7 +461,7 @@
         <div class="glass-panel qr-card">
           <h3>💳 ទូទាត់តាម ABA KHQR</h3>
           <div class="qr-img-frame">
-            <img src="aba-qr.png.JPEG" alt="ABA KHQR - BROS NOP" />
+            <img src="https://raw.githubusercontent.com/nopbros0/sneh-perfume-lotion/main/aba-qr.png.JPEG" alt="ABA KHQR - BROS NOP" />
           </div>
 
           <div class="aba-info">
@@ -495,6 +503,9 @@
   </footer>
 
   <script>
+    const TELEGRAM_BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
+    const TELEGRAM_CHAT_ID = "-5370509492";
+
     const cart = { rosy: 1, vanilla: 1 };
 
     function changeQty(type, delta) {
@@ -506,8 +517,8 @@
       const totalBoxes = cart.rosy + cart.vanilla;
       const pairs = Math.floor(totalBoxes / 2);
       const remainder = totalBoxes % 2;
-      const totalPrice = (pairs * 25) + (remainder * 15);
-      const saved = (totalBoxes * 15) - totalPrice;
+      const totalPrice = totalBoxes === 0 ? 0 : (pairs * 25) + (remainder * 15);
+      const saved = Math.max(0, (totalBoxes * 15) - totalPrice);
 
       document.getElementById('qty-rosy').textContent = cart.rosy;
       document.getElementById('qty-vanilla').textContent = cart.vanilla;
@@ -544,78 +555,78 @@
       }
     }
 
-    function const TELEGRAM_BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
-const TELEGRAM_CHAT_ID = "-5370509492";
+    async function submitOrder(e) {
+      e.preventDefault();
+      const totalBoxes = cart.rosy + cart.vanilla;
+      if (totalBoxes === 0) {
+        alert('សូមជ្រើសរើសយ៉ាងតិច ១ ប្រអប់សិន!');
+        return;
+      }
 
-async function submitOrder(e) {
-  e.preventDefault();
-  const totalBoxes = cart.rosy + cart.vanilla;
-  if (totalBoxes === 0) {
-    alert("សូមជ្រើសរើសយ៉ាងតិច ១ ប្រអប់សិន!");
-    return;
-  }
+      const invoiceCode = "SN-" + Date.now().toString().slice(-6);
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const total = document.getElementById('sum-total').textContent;
+      const receiptFile = document.getElementById('receiptFile').files[0];
 
-  const invoiceCode = "SN-" + Date.now().toString().slice(-6);
-  const name = document.getElementById("custName").value.trim();
-  const phone = document.getElementById("custPhone").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  const total = document.getElementById("sum-total").textContent;
-  const receiptFile = document.getElementById("receiptFile").files[0];
+      const caption =
+        `🧾 <b>INVOICE #${invoiceCode}</b>\n` +
+        `🌸 Rosy Violet: <b>${cart.rosy} ប្រអប់</b>\n` +
+        `🖤 Black Vanilla: <b>${cart.vanilla} ប្រអប់</b>\n` +
+        `🚚 ដឹកជញ្ជូន: ហ្វ្រី ($0)\n` +
+        `💰 សរុប: <b>${total}</b>\n` +
+        `👤 អ្នកទទួល: ${name}\n` +
+        `📞 ទូរសព្ទ: ${phone}\n` +
+        `📍 អាសយដ្ឋាន: ${address}\n` +
+        `💳 ABA: BROS NOP (USD 500 225 239 | KHR 008 160 272)\n` +
+        `👑 ម្ចាស់ហាង: ចន្រ្ទា (060 684 864)`;
 
-  const caption =
-    `🧾 <b>INVOICE #${invoiceCode}</b>\n` +
-    `🌸 Rosy Violet: <b>${cart.rosy} ប្រអប់</b>\n` +
-    `🖤 Black Vanilla: <b>${cart.vanilla} ប្រអប់</b>\n` +
-    `🚚 ដឹកជញ្ជូន: ហ្វ្រី ($0)\n` +
-    `💰 សរុប: <b>${total}</b>\n` +
-    `👤 អ្នកទទួល: ${name}\n` +
-    `📞 ទូរសព្ទ: ${phone}\n` +
-    `📍 អាសយដ្ឋាន: ${address}\n` +
-    `💳 ABA: BROS NOP (USD 500 225 239 | KHR 008 160 272)\n` +
-    `👑 ម្ចាស់ហាង: ចន្រ្ទា (060 684 864)`;
+      const status = document.getElementById('orderStatus');
+      status.className = 'status-msg success';
+      status.innerHTML = `⏳ កំពុងផ្ញើ Invoice <b>#${invoiceCode}</b> ទៅ Telegram...`;
 
-  const status = document.getElementById("orderStatus");
-  status.className = "status-msg success";
-  status.innerHTML = `⏳ កំពុងផ្ញើ Invoice <b>#${invoiceCode}</b> ទៅ Telegram...`;
+      try {
+        let res;
+        if (receiptFile) {
+          const fd = new FormData();
+          fd.append('chat_id', TELEGRAM_CHAT_ID);
+          fd.append('photo', receiptFile);
+          fd.append('caption', caption);
+          fd.append('parse_mode', 'HTML');
+          res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+            method: 'POST',
+            body: fd
+          });
+        } else {
+          res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: caption,
+              parse_mode: 'HTML'
+            })
+          });
+        }
 
-  try {
-    let res;
-    if (receiptFile) {
-      const fd = new FormData();
-      fd.append("chat_id", TELEGRAM_CHAT_ID);
-      fd.append("photo", receiptFile);
-      fd.append("caption", caption);
-      fd.append("parse_mode", "HTML");
-      res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-        method: "POST",
-        body: fd
-      });
-    } else {
-      res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: caption,
-          parse_mode: "HTML"
-        })
-      });
+        if (!res.ok) throw new Error('Send failed');
+
+        status.innerHTML = `✅ ផ្ញើ Invoice <b>#${invoiceCode}</b> ចូល Telegram រួចរាល់!`;
+        document.getElementById('orderForm').reset();
+        document.getElementById('receiptPreview').style.display = 'none';
+        cart.rosy = 1;
+        cart.vanilla = 1;
+        updateSummary();
+      } catch (err) {
+        status.innerHTML = `⚠️ ផ្ញើមិនបានសម្រេច (ពិនិត្យថា Bot នៅក្នុង Group និងមានសិទ្ធិផ្ញើសារ)។`;
+      }
     }
-
-    if (!res.ok) throw new Error("Send failed");
-
-    status.innerHTML = `✅ ផ្ញើ Invoice <b>#${invoiceCode}</b> ចូល Telegram រួចរាល់!`;
-    document.getElementById("orderForm").reset();
-    document.getElementById("receiptPreview").style.display = "none";
-    updateSummary();
-  } catch (err) {
-    status.innerHTML = `⚠️ ផ្ញើមិនបានសម្រេច (ពិនិត្យថា Bot នៅក្នុង Group និងមានសិទ្ធិផ្ញើសារ)។`;
-  }
-}
 
     updateSummary();
 
     function addTilt(el) {
+      if (!el) return;
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
