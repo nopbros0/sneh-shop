@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ឡេទឹកអប់ស្នេហ៍ — SNEH PERFUME LOTION | Winter Edition</title>
-  <meta name="description" content="ឡេទឹកអប់ស្នេហ៍ Rosy Violet និង Black Vanilla — ១ ប្រអប់ $15, ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃទូទាំងប្រទេសកម្ពុជា។" />
+  <title>ឡេទឹកអប់ស្នេហ៍ — SNEH PERFUME LOTION</title>
   <meta name="theme-color" content="#1b0d22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,10 +11,10 @@
   <style>
     :root {
       --bg-dark: #130b16;
-      --header-bg: rgba(27, 13, 34, 0.94);
+      --header-bg: rgba(27, 13, 34, 0.95);
       --card-bg: #221329;
       --card-border: rgba(244, 114, 182, 0.24);
-      --card-border-soft: rgba(255, 255, 255, 0.1);
+      --card-border-soft: rgba(255, 255, 255, 0.12);
       --text-main: #f9f4fc;
       --text-muted: #cbb8d6;
       --text-dim: #9a85a8;
@@ -30,12 +29,9 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.38);
-      --shadow-glow: 0 0 24px rgba(225, 29, 116, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
       background:
@@ -44,7 +40,7 @@
         var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 112px;
+      padding-bottom: 110px;
       line-height: 1.62;
       overflow-x: hidden;
     }
@@ -52,23 +48,23 @@
     a { color: inherit; text-decoration: none; }
     button, input, textarea, select { font-family: inherit; }
 
-    /* Winter snow overlay */
+    /* Winter snow */
     .sneh-winter-layer {
-      position: fixed; inset: 0; pointer-events: none; z-index: 25; overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.09), transparent 52%);
+      position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.08), transparent 52%);
     }
     .sneh-flake {
       position: absolute; top: -14px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.7);
       animation: snehSnowFall linear infinite;
     }
     .sneh-flake.is-sparkle { background: rgba(245, 208, 138, 0.85); }
     @keyframes snehSnowFall {
       0% { transform: translate3d(0, -12px, 0); opacity: 0; }
-      15% { opacity: 0.72; }
-      50% { transform: translate3d(16px, 52vh, 0); }
+      15% { opacity: 0.7; }
+      50% { transform: translate3d(14px, 52vh, 0); }
       85% { opacity: 0.45; }
-      100% { transform: translate3d(-12px, 106vh, 0); opacity: 0; }
+      100% { transform: translate3d(-10px, 106vh, 0); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .sneh-winter-layer { display: none !important; } }
 
@@ -94,26 +90,24 @@
 
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 20px; position: relative; z-index: 10; }
 
-    .winter-banner {
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(225, 29, 116, 0.22)), var(--card-bg);
-      border: 1px solid rgba(245, 208, 138, 0.34); border-radius: var(--radius-lg);
-      padding: 12px 14px; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    /* Welcome Banner */
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.25), rgba(225, 29, 116, 0.22)), var(--card-bg);
+      border: 1px solid rgba(245, 208, 138, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
     }
-    .winter-banner-text { font-size: 13px; }
-    .winter-banner-text strong { color: var(--gold); }
-    .winter-pill {
-      font-size: 11px; font-weight: 700; color: #16101f;
-      background: linear-gradient(90deg, var(--gold), #fde68a);
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
-    }
+    .welcome-title { font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+    .welcome-text { font-size: 13.5px; color: var(--text-main); }
 
+    /* Product Cards */
     .product-card {
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 18px;
       box-shadow: var(--shadow-card);
     }
-    .product-card.is-selected { border-color: rgba(244, 114, 182, 0.65); box-shadow: var(--shadow-card), var(--shadow-glow); }
     .img-wrap { position: relative; background: #170d1d; }
     .img-wrap img { width: 100%; display: block; object-fit: cover; aspect-ratio: 1 / 1; }
     .badge-tag {
@@ -161,14 +155,7 @@
       padding: 3px 10px; border-radius: 999px; white-space: nowrap;
     }
 
-    .quick-bundles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .bundle-btn {
-      border: 1px solid var(--card-border-soft); background: rgba(15, 8, 20, 0.6); color: var(--text-main);
-      padding: 9px 6px; border-radius: 12px; font-size: 12px; font-weight: 600; text-align: center; cursor: pointer;
-    }
-    .bundle-btn span { display: block; font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 2px; }
-
-    .field { margin-bottom: 13px; }
+    .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
     .field input, .field textarea, .field select {
       width: 100%; padding: 12px 13px; border-radius: var(--radius-md);
@@ -177,51 +164,30 @@
     }
     .field textarea { min-height: 76px; resize: vertical; }
 
-    /* Cambodia courier selector chips */
-    .courier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+    /* Delivery service options */
+    .courier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .courier-chip {
       border: 1px solid var(--card-border-soft); background: rgba(14, 7, 19, 0.68);
-      color: var(--text-muted); border-radius: 12px; padding: 10px 11px;
-      font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer;
+      color: var(--text-muted); border-radius: 12px; padding: 11px 12px;
+      font-size: 13px; font-weight: 600; text-align: left; cursor: pointer;
       display: flex; flex-direction: column; gap: 2px;
     }
     .courier-chip small { font-size: 11px; color: var(--text-dim); font-weight: 400; }
     .courier-chip.active {
-      border-color: var(--pink-soft); background: rgba(225, 29, 116, 0.2); color: #fff;
+      border-color: var(--pink-soft); background: rgba(225, 29, 116, 0.22); color: #fff;
     }
 
-    /* Phnom Penh map quick-pin helpers */
+    /* Map button row */
     .map-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
     .btn-map {
-      border: 1px solid rgba(244, 114, 182, 0.45); background: rgba(244, 114, 182, 0.16);
-      color: #fff; padding: 9px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.35), rgba(225, 29, 116, 0.35));
+      color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .loc-status { font-size: 12px; color: var(--text-muted); }
     .loc-status.ok { color: var(--green); }
 
-    .pp-zone-box {
-      margin-top: 10px; padding: 11px; border-radius: 12px;
-      background: rgba(147, 51, 234, 0.12); border: 1px solid rgba(192, 132, 252, 0.28);
-    }
-    .pp-zone-title { font-size: 12px; font-weight: 700; color: var(--gold); margin-bottom: 7px; }
-    .pp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pp-chip {
-      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(14, 7, 19, 0.72);
-      color: var(--text-main); font-size: 11.5px; padding: 5px 9px; border-radius: 999px; cursor: pointer;
-    }
-    .pp-chip.active { border-color: var(--green); color: var(--green); background: rgba(52, 211, 153, 0.12); }
-
-    /* Trust box */
-    .trust-box {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      margin-top: 12px; margin-bottom: 4px;
-    }
-    .trust-item {
-      background: rgba(14, 7, 19, 0.62); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px; padding: 9px 10px; font-size: 12px; color: var(--text-muted);
-    }
-    .trust-item strong { color: #fff; display: block; font-size: 12.5px; }
-
+    /* QR */
     .qr-wrapper {
       margin-top: 12px; background: rgba(14, 7, 19, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 14px; text-align: center;
@@ -234,6 +200,7 @@
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
 
+    /* Summary */
     .sum-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 7px; }
     .sum-row.discount { color: var(--green); font-weight: 600; }
     .sum-total {
@@ -248,13 +215,13 @@
       box-shadow: 0 8px 22px rgba(225, 29, 116, 0.35); cursor: pointer;
     }
     .btn-order:disabled { opacity: 0.55; cursor: not-allowed; }
-
     .btn-ghost {
       width: 100%; margin-top: 8px; border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent; color: var(--text-muted); border-radius: 12px; padding: 11px;
       font-size: 14px; font-weight: 600; cursor: pointer;
     }
 
+    /* SFX */
     .sneh-sound-btn {
       position: fixed; right: 14px; bottom: 14px; z-index: 45;
       border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(27, 13, 34, 0.9);
@@ -263,13 +230,15 @@
     }
     .sneh-sound-btn.is-on { border-color: rgba(245, 208, 138, 0.55); color: var(--gold); }
 
+    /* Toast */
     .toast {
       position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%) translateY(20px);
       background: rgba(20, 12, 26, 0.95); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; z-index: 90; transition: all 0.22s ease;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; z-index: 95; transition: all 0.22s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Modals */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80;
@@ -311,15 +280,15 @@
   </header>
 
   <main class="wrap">
-    <div class="winter-banner">
-      <div class="winter-banner-text">
-        ❄️ <strong>Winter &amp; Year-End Promo</strong><br />
-        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 (ដឹកឥតគិតថ្លៃទូទាំងប្រទេស)
+    <!-- Welcome message when entering website -->
+    <div class="welcome-banner" id="welcomeBanner">
+      <div class="welcome-title">❄️ សូមស្វាគមន៍មកកាន់ ឡេទឹកអប់ស្នេហ៍!</div>
+      <div class="welcome-text">
+        រីករាយរដូវកាលខែត្រជាក់ និងបញ្ចប់ឆ្នាំ 🌸 ១ ប្រអប់ $15 • ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃ។
       </div>
-      <span class="winter-pill">Save $5</span>
     </div>
 
-    <article class="product-card is-selected" id="card-rosy">
+    <article class="product-card" id="card-rosy">
       <div class="img-wrap">
         <img src="rosy-violet.jpg.JPEG" alt="ឡេទឹកអប់ស្នេហ៍ — Rosy Violet" />
         <span class="badge-price">$15 / ប្រអប់</span>
@@ -373,13 +342,25 @@
     <section class="section-box" id="orderSection">
       <div class="section-title">
         <span>ព័ត៌មានកម្ម៉ង់ និងដឹកជញ្ជូន</span>
-        <span class="promo-chip">Free Delivery 🇰🇭</span>
+        <span class="promo-chip">Free Delivery</span>
       </div>
 
-      <div class="quick-bundles">
-        <button class="bundle-btn" type="button" onclick="applyBundle(1, 0)">Rosy ×1<span>$15</span></button>
-        <button class="bundle-btn" type="button" onclick="applyBundle(1, 1)">1 Rosy + 1 Vanilla<span>$25 (Save $5)</span></button>
-        <button class="bundle-btn" type="button" onclick="applyBundle(0, 2)">Vanilla ×2<span>$25 (Save $5)</span></button>
+      <div class="field">
+        <label>ជម្រើសសេវាកម្មដឹកជញ្ជូន 🚚</label>
+        <div class="courier-grid" id="courierGrid">
+          <button class="courier-chip active" type="button" data-courier="J&T Express" onclick="selectCourier(this)">
+            📦 J&amp;T Express <small>ដឹកទូទាំងប្រទេស</small>
+          </button>
+          <button class="courier-chip" type="button" data-courier="Virak Buntham (VET)" onclick="selectCourier(this)">
+            🚌 Virak Buntham <small>ផ្ញើតាមសាខា/ឡាន</small>
+          </button>
+          <button class="courier-chip" type="button" data-courier="Phnom Penh Delivery" onclick="selectCourier(this)">
+            🛵 ដឹកនៅភ្នំពេញ <small>ងាយស្រួលដឹកផ្ទាល់</small>
+          </button>
+          <button class="courier-chip" type="button" data-courier="Capitol / GrabExpress" onclick="selectCourier(this)">
+            ⚡ Capitol / Grab <small>រហ័សទាន់ចិត្ត</small>
+          </button>
+        </div>
       </div>
 
       <div class="field">
@@ -393,82 +374,28 @@
       </div>
 
       <div class="field">
-        <label for="custProvince">រាជធានី / ខេត្ត (កម្ពុជា)</label>
-        <select id="custProvince" onchange="onProvinceChange()">
-          <option value="ភ្នំពេញ">🏙️ រាជធានីភ្នំពេញ (ដឹកលឿនក្នុងថ្ងៃ)</option>
-          <option value="សៀមរាប">🏛️ សៀមរាប</option>
-          <option value="បាត់ដំបង">🌾 បាត់ដំបង</option>
-          <option value="ព្រះសីហនុ">🌊 ព្រះសីហនុ</option>
-          <option value="កណ្ដាល">📍 កណ្ដាល</option>
-          <option value="កំពង់ចាម">📍 កំពង់ចាម</option>
-          <option value="កំពង់ស្ពឺ">📍 កំពង់ស្ពឺ</option>
-          <option value="តាកែវ">📍 តាកែវ</option>
-          <option value="កំពត">📍 កំពត</option>
-          <option value="ខេត្តផ្សេងៗ">📦 ខេត្តផ្សេងៗទូទាំងប្រទេស</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>សេវាកម្មដឹកជញ្ជូនក្នុងប្រទេសកម្ពុជា 🚚</label>
-        <div class="courier-grid" id="courierGrid">
-          <button class="courier-chip active" type="button" data-courier="J&T Express Cambodia" onclick="selectCourier(this)">
-            📦 J&amp;T Express <small>ដឹកទូទាំង ២៥ ខេត្ត/ក្រុង</small>
-          </button>
-          <button class="courier-chip" type="button" data-courier="Virak Buntham (VET)" onclick="selectCourier(this)">
-            🚌 Virak Buntham (VET) <small>ផ្ញើតាមឡាន/សាខា</small>
-          </button>
-          <button class="courier-chip" type="button" data-courier="Phnom Penh Express" onclick="selectCourier(this)">
-            🛵 Phnom Penh Express <small>អ្នកនៅភ្នំពេញដឹកផ្ទាល់</small>
-          </button>
-          <button class="courier-chip" type="button" data-courier="Capitol / GrabExpress" onclick="selectCourier(this)">
-            ⚡ Capitol / GrabExpress <small>រហ័ស ងាយស្រួល</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="field">
         <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
         <textarea id="custAddress" placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់/ខណ្ឌ, ចំណាំក្បែរផ្ទះ..."></textarea>
         <div class="map-actions">
-          <button class="btn-map" type="button" onclick="shareLocation()">Choose Map 🗺️</button>
-          <button class="btn-copy" type="button" onclick="openGoogleMapsPicker()">បើក Google Maps ↗</button>
-          <span class="loc-status" id="locStatus">ភ្ជាប់ GPS ឬជ្រើសតំបន់ភ្នំពេញ</span>
-        </div>
-
-        <div class="pp-zone-box" id="ppZoneBox">
-          <div class="pp-zone-title">📍 អ្នកនៅភ្នំពេញ — ចុចជ្រើសរើសតំបន់រហ័ស (ជួយឱ្យអ្នកដឹកងាយស្គាល់)</div>
-          <div class="pp-chips" id="ppChips">
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'ទួលគោក (Toul Kork)')">ទួលគោក</button>
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'ចំការមន (Chamkar Mon)')">ចំការមន</button>
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'បឹងកេងកង (BKK)')">បឹងកេងកង</button>
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'សែនសុខ (Sen Sok)')">សែនសុខ</button>
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'ជ្រោយចង្វារ (Chroy Changvar)')">ជ្រោយចង្វារ</button>
-            <button class="pp-chip" type="button" onclick="setPPZone(this, 'ដូនពេញ (Daun Penh)')">ដូនពេញ</button>
-          </div>
+          <button class="btn-map" type="button" onclick="openMapModal()">Choose Map 🗺️</button>
+          <span class="loc-status" id="locStatus">មិនទាន់ភ្ជាប់ Link ផែនទី</span>
         </div>
       </div>
 
       <div class="field">
         <label for="payMethod">វិធីទូទាត់ប្រាក់</label>
         <select id="payMethod" onchange="toggleQR()">
-          <option value="ABA KHQR">ABA KHQR (បង់ប្រាក់តាម QR)</option>
-          <option value="COD">Cash on Delivery (បង់ពេលទទួលទំនិញ)</option>
+          <option value="ABA KHQR">ABA KHQR</option>
+          <option value="COD">Cash on Delivery</option>
         </select>
       </div>
 
       <div class="qr-wrapper" id="qrBox">
         <div class="qr-card"><img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" /></div>
-        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចចុចប៊ូតុងខាងក្រោមដើម្បីបញ្ជាក់ការកម្ម៉ង់</div>
-        <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លងលេខ 060 684 864')">
+        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចចុចបញ្ជាក់ការកម្ម៉ង់</div>
+        <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លង 060 684 864')">
           Copy លេខទាក់ទង 060 684 864
         </button>
-      </div>
-
-      <div class="trust-box">
-        <div class="trust-item"><strong>✅ ធានាគុណភាពសុទ្ធ</strong>ផលិតផលត្រឹមត្រូវ មិនខុសរូប</div>
-        <div class="trust-item"><strong>🚚 ដឹកជញ្ជូនឥតគិតថ្លៃ</strong>គ្រប់ ២៥ ខេត្ត/ក្រុង កម្ពុជា</div>
-        <div class="trust-item"><strong>🛡️ រក្សាការសម្ងាត់</strong>ព័ត៌មានផ្ញើចូលក្រុមផ្ទាល់</div>
-        <div class="trust-item"><strong>📞 សេវាគាំទ្រផ្ទាល់</strong>ទាក់ទង 060 684 864 ភ្លាមៗ</div>
       </div>
     </section>
 
@@ -476,7 +403,7 @@
       <div class="section-title"><span>សង្ខេបការបញ្ជាទិញ</span></div>
       <div class="sum-row"><span>Rosy Violet</span><span id="sumRosy">1 ប្រអប់</span></div>
       <div class="sum-row"><span>Black Vanilla</span><span id="sumVanilla">0 ប្រអប់</span></div>
-      <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express Cambodia</span></div>
+      <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express</span></div>
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
@@ -491,33 +418,68 @@
   <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">🔇 SFX: Off</button>
   <div class="toast" id="toast"></div>
 
-  <!-- Step 1: Confirmation UI Modal before sending -->
+  <!-- Welcome Modal on first entry -->
+  <div class="modal-bg open" id="welcomeModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon">❄️✨</div>
+      <h3 style="color:var(--gold);">សូមស្វាគមន៍មកកាន់ ឡេទឹកអប់ស្នេហ៍</h3>
+      <p>
+        អរគុណដែលបានចូលទស្សនា <strong>SNEH PERFUME LOTION</strong> 🌸<br />
+        រដូវកាលខែត្រជាក់ និងបញ្ចប់ឆ្នាំ៖ <strong>១ ប្រអប់ $15</strong> • <strong>២ ប្រអប់ $25</strong> ដឹកជញ្ជូនឥតគិតថ្លៃ។
+      </p>
+      <div class="trust-note">
+        ✅ ធានាគុណភាពសុទ្ធ • 🚚 ដឹកជញ្ជូនទូទាំងប្រទេស • 📞 ទាក់ទង <strong>060 684 864</strong>
+      </div>
+      <button class="btn-order" type="button" onclick="closeModal('welcomeModal')">ចូលមើលផលិតផល ✨</button>
+    </div>
+  </div>
+
+  <!-- Choose Map Modal (works smoothly for Phnom Penh & GPS) -->
+  <div class="modal-bg" id="mapModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon">🗺️</div>
+      <h3 style="color:var(--gold);">ជ្រើសរើសទីតាំងដឹកជញ្ជូន</h3>
+      <p>ងាយស្រួលសម្រាប់អ្នកនៅភ្នំពេញ និងអ្នកដឹកជញ្ជូន៖</p>
+      <button class="btn-order" style="margin-top:0;" type="button" onclick="detectGPS()">📍 យកទីតាំង GPS បច្ចុប្បន្ន</button>
+      <button class="btn-ghost" style="border-color:rgba(244,114,182,0.45);color:#fff;" type="button" onclick="openMapsSearch()">
+        🌐 បើក Google Maps ភ្នំពេញ ដើម្បីរើស Pin
+      </button>
+      <div class="field" style="margin-top:12px;text-align:left;">
+        <label for="mapInput">បិទភ្ជាប់ Link ផែនទី (Google Maps URL)</label>
+        <input id="mapInput" type="url" placeholder="https://maps.google.com/?q=..." />
+      </div>
+      <button class="btn-order" type="button" onclick="saveMapLink()">រក្សាទុកទីតាំង ✓</button>
+      <button class="btn-ghost" type="button" onclick="closeModal('mapModal')">បិទ</button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
   <div class="modal-bg" id="confirmModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-icon">🧾</div>
       <h3 style="color:var(--gold);">ពិនិត្យ និងបញ្ជាក់ការកម្ម៉ង់</h3>
-      <p>សូមផ្ទៀងផ្ទាត់ព័ត៌មានខាងក្រោមមុនពេលផ្ញើទៅក្រុមដឹកជញ្ជូន៖</p>
+      <p>សូមអានព័ត៌មានខាងក្រោមមុនពេលផ្ញើកម្ម៉ង់៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
       <div class="trust-note">
-        ❄️ <strong>ការធានាពី ឡេទឹកអប់ស្នេហ៍៖</strong> ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) មានក្រុមការងារទាក់ទងបញ្ជាក់តាមលេខទូរសព្ទមុនដឹក។
+        🛡️ ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) • ក្រុមការងារនឹងទាក់ទងបញ្ជាក់មុនដឹក។
       </div>
       <button class="btn-order" id="finalSendBtn" type="button" onclick="submitOrderFinal()">
-        យល់ព្រម &amp; ផ្ញើកម្ម៉ង់ឥឡូវនេះ 🚀
+        យល់ព្រម &amp; ផ្ញើកម្ម៉ង់ 🚀
       </button>
       <button class="btn-ghost" type="button" onclick="closeModal('confirmModal')">ត្រឡប់ទៅកែប្រែ</button>
     </div>
   </div>
 
-  <!-- Step 2: Thank You & Trust Modal after sending -->
+  <!-- Thank You Modal -->
   <div class="modal-bg" id="thankModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-icon">💖</div>
-      <h3>សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ!</h3>
-      <p>ការកម្ម៉ង់របស់លោកអ្នកត្រូវបានបញ្ជូនទៅក្រុមការងារ <strong>ឡេទឹកអប់ស្នេហ៍</strong> រួចរាល់ហើយ។ យើងខ្ញុំសូមវាយតម្លៃខ្ពស់ចំពោះទំនុកចិត្តរបស់លោកអ្នក។</p>
+      <h3>សូមថ្លែងអំណរគុណ!</h3>
+      <p>យើងខ្ញុំសូមអរគុណយ៉ាងជ្រាលជ្រៅចំពោះទំនុកចិត្តរបស់លោកអ្នកលើ <strong>ឡេទឹកអប់ស្នេហ៍</strong>។</p>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
       <div class="modal-summary" id="modalSummary"></div>
       <div class="trust-note">
-        ✅ វិក្កយបត្រត្រូវបានកត់ត្រា • 🚚 ត្រៀមរៀបចំដឹកជញ្ជូន • 📞 ត្រូវការជំនួយបន្ទាន់៖ <strong>060 684 864</strong>
+        ✅ វិក្កយបត្របានផ្ញើរួចរាល់ • 🚚 រៀបចំដឹកជញ្ជូន • 📞 <strong>060 684 864</strong>
       </div>
       <a class="btn-order" style="display:block;text-align:center;" href="tel:060684864">📞 ហៅទៅ 060 684 864</a>
       <button class="btn-ghost" type="button" onclick="closeModal('thankModal')">បិទផ្ទាំង</button>
@@ -531,15 +493,14 @@
     const state = {
       rosy: 1,
       vanilla: 0,
-      courier: "J&T Express Cambodia",
-      ppZone: "",
+      courier: "J&T Express",
       mapLink: ""
     };
 
-    // Soft SFX via Web Audio API
+    // Soft SFX
     let audioCtx = null, sfxEnabled = false;
     const soundBtn = document.getElementById("snehSoundBtn");
-    function playTone(freq, dur = 0.12, peak = 0.026, type = "sine") {
+    function playTone(freq, dur = 0.12, peak = 0.025, type = "sine") {
       if (!sfxEnabled) return;
       const AudioClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioClass) return;
@@ -560,7 +521,7 @@
       if (sfxEnabled) { playTone(660, 0.15, 0.024, "triangle"); setTimeout(() => playTone(880, 0.2, 0.02, "sine"), 90); }
     });
 
-    // Winter snowflakes
+    // Winter snow
     (function initSnow() {
       const layer = document.getElementById("snehWinterLayer");
       if (!layer) return;
@@ -582,12 +543,12 @@
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     async function copyText(text, msg) {
-      try { await navigator.clipboard.writeText(text); showToast(msg); playTone(640, 0.08, 0.02, "sine"); }
-      catch { showToast("សូមចម្លងដោយដៃ៖ " + text); }
+      try { await navigator.clipboard.writeText(text); showToast(msg); }
+      catch { showToast("លេខទាក់ទង៖ " + text); }
     }
 
     function calcPricing(totalQty) {
@@ -606,21 +567,12 @@
       document.getElementById("sumTotal").textContent = "$" + total;
       document.getElementById("discountRow").style.display = discount > 0 ? "flex" : "none";
       if (discount > 0) document.getElementById("sumDiscount").textContent = "-$" + discount;
-      document.getElementById("card-rosy").classList.toggle("is-selected", state.rosy > 0);
-      document.getElementById("card-vanilla").classList.toggle("is-selected", state.vanilla > 0);
     }
 
     function changeQty(key, delta) {
       state[key] = Math.max(0, state[key] + delta);
       updateSummary();
       playTone(delta > 0 ? 580 : 420, 0.07, 0.018, "sine");
-    }
-
-    function applyBundle(rosy, vanilla) {
-      state.rosy = rosy; state.vanilla = vanilla;
-      updateSummary();
-      showToast("បានជ្រើសរើសកញ្ចប់ប្រូម៉ូសិន ✓");
-      playTone(660, 0.1, 0.022, "triangle");
     }
 
     function selectCourier(btn) {
@@ -631,48 +583,47 @@
       playTone(540, 0.07, 0.018, "sine");
     }
 
-    function onProvinceChange() {
-      const prov = document.getElementById("custProvince").value;
-      document.getElementById("ppZoneBox").style.display = prov === "ភ្នំពេញ" ? "block" : "none";
+    function openMapModal() {
+      document.getElementById("mapInput").value = state.mapLink || "";
+      document.getElementById("mapModal").classList.add("open");
+      playTone(600, 0.07, 0.018, "sine");
     }
 
-    function setPPZone(btn, zoneName) {
-      document.querySelectorAll(".pp-chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      state.ppZone = zoneName;
-      const addr = document.getElementById("custAddress");
-      if (!addr.value.includes(zoneName)) {
-        addr.value = (zoneName + (addr.value ? ", " + addr.value : "")).trim();
-      }
-      document.getElementById("locStatus").textContent = "តំបន់ភ្នំពេញ៖ " + zoneName + " ✓";
-      document.getElementById("locStatus").classList.add("ok");
-      playTone(620, 0.08, 0.02, "sine");
-    }
-
-    function openGoogleMapsPicker() {
+    function openMapsSearch() {
       window.open("https://www.google.com/maps/search/?api=1&query=Phnom+Penh+Cambodia", "_blank", "noopener");
     }
 
-    function shareLocation() {
-      const status = document.getElementById("locStatus");
-      if (!navigator.geolocation) { status.textContent = "Browser មិនគាំទ្រ GPS"; return; }
-      status.classList.remove("ok"); status.textContent = "កំពុងទាញយក GPS...";
+    function detectGPS() {
+      if (!navigator.geolocation) return showToast("Browser មិនគាំទ្រ GPS");
+      showToast("កំពុងទាញយក GPS...");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          state.mapLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-          status.textContent = "ភ្ជាប់ទីតាំង GPS រួចរាល់ ✓";
-          status.classList.add("ok");
-          playTone(720, 0.12, 0.022, "triangle");
+          const url = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          document.getElementById("mapInput").value = url;
+          showToast("បានទាញ GPS រួចរាល់ ✓");
+          playTone(720, 0.1, 0.02, "triangle");
         },
-        () => { status.textContent = "មិនអាចយក GPS បាន សូមជ្រើសតំបន់ភ្នំពេញ"; },
-        { enableHighAccuracy: true, timeout: 10000 }
+        () => showToast("សូមបើក GPS ឬបិទភ្ជាប់ Link ផែនទី")
       );
+    }
+
+    function saveMapLink() {
+      const val = document.getElementById("mapInput").value.trim();
+      state.mapLink = val;
+      const status = document.getElementById("locStatus");
+      if (val) {
+        status.textContent = "ភ្ជាប់ផែនទីរួចរាល់ ✓";
+        status.classList.add("ok");
+      } else {
+        status.textContent = "មិនទាន់ភ្ជាប់ Link ផែនទី";
+        status.classList.remove("ok");
+      }
+      closeModal("mapModal");
     }
 
     function toggleQR() {
       const pay = document.getElementById("payMethod").value;
       document.getElementById("qrBox").style.display = pay === "ABA KHQR" ? "block" : "none";
-      playTone(520, 0.06, 0.015, "sine");
     }
 
     function openConfirmModal() {
@@ -680,7 +631,6 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
-      const province = document.getElementById("custProvince").value;
       const pay = document.getElementById("payMethod").value;
 
       if (totalQty === 0) return showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
@@ -690,15 +640,14 @@
       document.getElementById("confirmSummary").textContent =
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 លេខទូរសព្ទ: ${phone}\n` +
-        `🏙️ ទីតាំង: ${province}\n` +
-        `📍 អាសយដ្ឋាន: ${address}\n` +
         `🚚 ដឹកជញ្ជូន: ${state.courier}\n` +
+        `📍 អាសយដ្ឋាន: ${address}\n` +
+        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
         `🧴 Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
         `💳 ទូទាត់: ${pay}\n` +
         `💰 សរុប: $${total} (ដឹកឥតគិតថ្លៃ)`;
 
       document.getElementById("confirmModal").classList.add("open");
-      playTone(600, 0.08, 0.02, "sine");
     }
 
     function closeModal(id) {
@@ -710,13 +659,12 @@
       const totalQty = state.rosy + state.vanilla;
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
-      const province = document.getElementById("custProvince").value;
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
 
       const sendBtn = document.getElementById("finalSendBtn");
       sendBtn.disabled = true;
-      sendBtn.textContent = "កំពុងផ្ញើទៅ Telegram...";
+      sendBtn.textContent = "កំពុងផ្ញើ...";
 
       const code = "#SN-" + Math.floor(100 + Math.random() * 900);
       const { total, discount } = calcPricing(totalQty);
@@ -724,10 +672,9 @@
         `🛍️ *ការកម្ម៉ង់ថ្មី ${code}*\n` +
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 លេខទូរសព្ទ: ${phone}\n` +
-        `🏙️ ខេត្ត/ក្រុង: ${province}\n` +
         `🚚 ដឹកជញ្ជូន: ${state.courier}\n` +
         `📍 អាសយដ្ឋាន: ${address}\n` +
-        (state.mapLink ? `🗺️ ផែនទី GPS: ${state.mapLink}\n` : "") +
+        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
         `━━━━━━━━━━━━━━\n` +
         `• Rosy Violet: ${state.rosy} ប្រអប់\n` +
         `• Black Vanilla: ${state.vanilla} ប្រអប់\n` +
@@ -758,7 +705,7 @@
         alert("មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមសាកល្បងម្ដងទៀត ឬហៅ 060 684 864។");
       } finally {
         sendBtn.disabled = false;
-        sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ឥឡូវនេះ 🚀";
+        sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
       }
     }
 
