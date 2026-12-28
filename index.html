@@ -328,7 +328,7 @@
 
       <div class="hero-visual">
         <div class="hero-card-3d" id="heroCard3d">
-          <img src="rosy-violet.jpg" alt="ស្នេហ៍ Perfume Lotion - Rosy Violet" />
+          <img src="rosy-violet.jpg.JPEG" alt="ស្នេហ៍ Perfume Lotion - Rosy Violet" />
         </div>
       </div>
     </section>
@@ -343,7 +343,7 @@
         <div class="product-card tilt-card">
           <div class="product-img-wrap">
             <span class="scent-tag">ក្លិនផ្កាក្រអូប ស៊ីវីល័យ</span>
-            <img src="rosy-violet.jpg" alt="Rosy Violet Perfume Lotion" />
+            <img src="rosy-violet.jpg.JPEG" alt="Rosy Violet Perfume Lotion" />
           </div>
           <div class="product-body">
             <h3>ឡេទឹកអប់ស្នេហ៍ — Rosy Violet</h3>
@@ -368,7 +368,7 @@
         <div class="product-card tilt-card">
           <div class="product-img-wrap">
             <span class="scent-tag">ក្លិនប្រណីត ទាក់ទាញ</span>
-            <img src="black-vanilla.jpg" alt="Black Vanilla Perfume Lotion" />
+            <img src="black-vanilla.jpg.JPEG" alt="Black Vanilla Perfume Lotion" />
           </div>
           <div class="product-body">
             <h3>ឡេទឹកអប់ស្នេហ៍ — Black Vanilla</h3>
@@ -453,7 +453,7 @@
         <div class="glass-panel qr-card">
           <h3>💳 ទូទាត់តាម ABA KHQR</h3>
           <div class="qr-img-frame">
-            <img src="aba-qr.png" alt="ABA KHQR - BROS NOP" />
+            <img src="aba-qr.png.JPEG" alt="ABA KHQR - BROS NOP" />
           </div>
 
           <div class="aba-info">
@@ -519,10 +519,52 @@
       const promoNote = document.getElementById('promoNote');
       if (saved > 0) {
         promoRow.style.display = 'flex';
-        promoNote.textContent = `ចំណេញបាន $${saved} (ប្រូម៉ូសិន 2 ប្រអប់ $25)`; } else { promoRow.style.display = 'none'; } }  function copyText(text, btn) { navigator.clipboard.writeText(text).then(() => { const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = old, 1500); }); }  function previewReceipt(event) { const file = event.target.files[0]; const img = document.getElementById('receiptPreview'); if (file) { img.src = URL.createObjectURL(file); img.style.display = 'block'; } else { img.style.display = 'none'; } }  function submitOrder(e) { e.preventDefault(); const totalBoxes = cart.rosy + cart.vanilla; if (totalBoxes === 0) { alert('សូមជ្រើសរើសយ៉ាងតិច ១ ប្រអប់សិន!'); return; }  const name = document.getElementById('custName').value.trim(); const phone = document.getElementById('custPhone').value.trim(); const address = document.getElementById('custAddress').value.trim(); const total = document.getElementById('sum-total').textContent;  const orderText = `📦 ការកម្ម៉ង់ឡេទឹកអប់ស្នេហ៍\n` + `👤 ឈ្មោះ: ${name}\n` +
-        `📞 លេខទូរសព្ទ: ${phone}\n` + `📍 អាសយដ្ឋាន: ${address}\n` +
+        promoNote.textContent = `ចំណេញបាន $${saved} (ប្រូម៉ូសិន 2 ប្រអប់ $25)`;
+      } else {
+        promoRow.style.display = 'none';
+      }
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById('receiptPreview');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const totalBoxes = cart.rosy + cart.vanilla;
+      if (totalBoxes === 0) {
+        alert('សូមជ្រើសរើសយ៉ាងតិច ១ ប្រអប់សិន!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const total = document.getElementById('sum-total').textContent;
+
+      const orderText =
+        `📦 ការកម្ម៉ង់ឡេទឹកអប់ស្នេហ៍\n` +
+        `👤 ឈ្មោះ: ${name}\n` +
+        `📞 លេខទូរសព្ទ: ${phone}\n` +
+        `📍 អាសយដ្ឋាន: ${address}\n` +
         `🌸 Rosy Violet: ${cart.rosy} ប្រអប់\n` +
-        `🖤 Black Vanilla: ${cart.vanilla} ប្រអប់\n` + `💰 សរុប: ${total} (ហ្វ្រីដឹកជញ្ជូន)`;
+        `🖤 Black Vanilla: ${cart.vanilla} ប្រអប់\n` +
+        `💰 សរុប: ${total} (ហ្វ្រីដឹកជញ្ជូន)`;
 
       navigator.clipboard?.writeText(orderText);
 
@@ -530,4 +572,93 @@
       status.className = 'status-msg success';
       status.innerHTML =
         `✅ <strong>ទទួលបានការកម្ម៉ង់ហើយ!</strong> ព័ត៌មានកម្ម៉ង់ត្រូវបានចម្លង (Copied) រួចរាល់។<br>` +
-        `សូមទាក់ទង ឬផ្ញើវិក្កយបត្រ ABA មកលេខម្ចាស់ហាង <strong>
+        `សូមទាក់ទង ឬផ្ញើវិក្កយបត្រ ABA មកលេខម្ចាស់ហាង <strong>ចន្រ្ទា (060 684 864)</strong> ដើម្បីរៀបចំដឹកជញ្ជូនជូនភ្លាមៗ!`;
+    }
+
+    updateSummary();
+
+    function addTilt(el) {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+    addTilt(document.getElementById('heroCard3d'));
+    document.querySelectorAll('.tilt-card').forEach(addTilt);
+
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 16;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const light1 = new THREE.PointLight(0xf48fb1, 2.2, 50);
+    light1.position.set(8, 8, 12);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0xe6c27a, 2, 50);
+    light2.position.set(-10, -6, 10);
+    scene.add(light2);
+
+    const geo = new THREE.IcosahedronGeometry(0.45, 1);
+    const spheres = [];
+
+    for (let i = 0; i < 36; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: i % 2 === 0 ? 0xe6c27a : 0xf48fb1,
+        metalness: 0.7,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.65
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        (Math.random() - 0.5) * 28,
+        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 14
+      );
+      const scale = Math.random() * 0.8 + 0.3;
+      mesh.scale.set(scale, scale, scale);
+      mesh.userData = { rotSpeed: Math.random() * 0.015 + 0.005 };
+      group.add(mesh);
+      spheres.push(mesh);
+    }
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      spheres.forEach((s) => {
+        s.rotation.x += s.userData.rotSpeed;
+        s.rotation.y += s.userData.rotSpeed;
+        s.position.y += Math.sin(Date.now() * 0.001 + s.position.x) * 0.003;
+      });
+      group.rotation.y += (mouseX * 0.25 - group.rotation.y) * 0.03;
+      group.rotation.x += (mouseY * 0.15 - group.rotation.x) * 0.03;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
