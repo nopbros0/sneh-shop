@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ឡេទឹកអប់ស្នេហ៍ — SNEH PERFUME LOTION</title>
   <meta name="theme-color" content="#1b0d22" />
+  <link rel="icon" type="image/jpeg" href="sneh-logo.jpg.JPG" />
+  <link rel="apple-touch-icon" href="sneh-logo.jpg.JPG" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -77,6 +79,11 @@
     .topbar-inner {
       max-width: 560px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(245, 208, 138, 0.55); flex-shrink: 0;
     }
     .brand-title { font-size: 19px; font-weight: 700; color: var(--pink-soft); line-height: 1.2; }
     .brand-sub { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
@@ -391,9 +398,12 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div>
-        <div class="brand-title">ឡេទឹកអប់ស្នេហ៍</div>
-        <div class="brand-sub">SNEH PERFUME LOTION</div>
+      <div class="brand-lockup">
+        <img class="brand-logo" src="sneh-logo.jpg.JPG" alt="SNEH PERFUME LOTION" />
+        <div>
+          <div class="brand-title">ឡេទឹកអប់ស្នេហ៍</div>
+          <div class="brand-sub">SNEH PERFUME LOTION</div>
+        </div>
       </div>
       <div class="top-actions">
         <button class="my-order-pill" type="button" onclick="openMyOrdersModal()">📦 My Order</button>
@@ -550,7 +560,7 @@
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
-      <button class="btn-order" id="submitBtn" type="button" onclick="unlockAndOpenConfirm()" disabled>
+      <button class="btn-order" id="submitBtn" type="button" onclick="openConfirmModal()" disabled>
         📸 ភ្ជាប់រូប Screenshot ជាមុនសិន
       </button>
     </section>
@@ -774,10 +784,6 @@
     let audioCtx = null, sfxEnabled = false;
     let voiceTimerId = null;
     let voiceCancelled = false;
-
-    function unlockAndOpenConfirm() {
-      openConfirmModal();
-    }
 
     function stopSreymomVoice() {
       voiceCancelled = true;
@@ -1271,7 +1277,7 @@
         document.getElementById("thankModal").classList.add("open");
         playSreymomVoiceSynced(voiceLines);
       } catch (err) {
-        alert(err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
+        alert(err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 865។");
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
