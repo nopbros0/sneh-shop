@@ -320,32 +320,27 @@
       color: #fff; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
 
+    .paid-stamp-card {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.14), rgba(20, 12, 28, 0.92));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; text-align: left;
+      font-size: 12px; color: #d1fae5;
+    }
+    .paid-stamp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .paid-hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold); font-size: 11px; word-break: break-all; }
+
     .live-sub-box {
       background: linear-gradient(135deg, rgba(147, 51, 234, 0.22), rgba(225, 29, 116, 0.18));
       border: 1px solid rgba(245, 208, 138, 0.45);
-      border-radius: 14px;
-      padding: 14px 12px;
-      margin-bottom: 12px;
-      min-height: 82px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border-radius: 14px; padding: 14px 12px; margin-bottom: 12px; min-height: 82px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     }
     .live-sub-line {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.55;
+      font-size: 15px; font-weight: 700; color: #fff; line-height: 1.55;
       text-shadow: 0 2px 12px rgba(244, 114, 182, 0.45);
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
-    .live-sub-meter {
-      font-size: 11px;
-      color: var(--gold);
-      opacity: 0.92;
-    }
+    .live-sub-meter { font-size: 11px; color: var(--gold); opacity: 0.92; }
 
     .sneh-sound-btn {
       position: fixed; right: 14px; bottom: 14px; z-index: 45;
@@ -416,7 +411,7 @@
     <div class="welcome-banner">
       <div class="welcome-title">❄️ សូមស្វាគមន៍មកកាន់ ឡេទឹកអប់ស្នេហ៍!</div>
       <div class="welcome-text">
-        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃ។ រាល់ Invoice ដែលបានបញ្ជាក់ការទិញហើយ មិនអាចប្រើម្ដងទៀតបានទេ។
+        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃ។ រាល់ Invoice ដែលបានទូទាត់រួច ត្រូវបានចាក់សោឆ្លាតវ័យ និងមិនអាចប្រើម្ដងទៀតបានទេ។
       </div>
     </div>
 
@@ -573,7 +568,7 @@
       <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និង Screenshot មុនផ្ញើវិក្កយបត្រ៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
       <div class="lock-note">
-        🔒 សំខាន់៖ រាល់ Invoice ដែលបានបញ្ជាក់ការទិញហើយ ត្រូវបានចាក់សោជាស្ថាពរ និងមិនអាចមានលើកទី២ ឬប្រើម្ដងទៀតបានទេ។
+        🔒 សំខាន់៖ រាល់ Invoice ដែលបានទូទាត់រួច នឹងត្រូវចាក់សោជាស្ថាពរ និងពិនិត្យ Fingerprint ការពារការប្រើជាន់គ្នា។
       </div>
       <button class="btn-order" id="finalSendBtn" type="button" onclick="submitOrderFinal()">
         យល់ព្រម &amp; ផ្ញើកម្ម៉ង់ 🚀
@@ -587,13 +582,20 @@
       <div class="modal-icon">💖</div>
       <h3>សូមថ្លែងអំណរគុណ!</h3>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
-      <div class="lock-note" id="invoiceLockNotice">
-        🔒 Invoice នេះបានបញ្ជាក់ការទិញរួចរាល់ហើយ — មិនអាចមានលើកទី២ បានទេ។
+
+      <div class="paid-stamp-card" id="paidStampCard">
+        <div class="paid-stamp-row">
+          <strong>✅ PAID &amp; LOCKED</strong>
+          <button class="btn-mini" type="button" onclick="copyPaidReceipt()">📋 ចម្លងវិក្កយបត្រ</button>
+        </div>
+        <div id="paidMetaText">បានផ្ទៀងផ្ទាត់ និងចាក់សោរួចរាល់</div>
+        <div class="paid-hash" id="paidHashText">SHA-256: —</div>
       </div>
 
+      <audio id="sreymomAudio" src="sreymom-thank-you.mp3" preload="auto" playsinline></audio>
       <div class="live-sub-box" id="liveSubBox" aria-live="polite">
         <div class="live-sub-line" id="liveSubLine">🎙️ កំពុងរៀបចំសំឡេង...</div>
-        <div class="live-sub-meter" id="liveSubMeter">Sreymom Voice • Live</div>
+        <div class="live-sub-meter" id="liveSubMeter">សំឡេងស្រីមុំ • Live</div>
       </div>
 
       <button class="btn-mini" style="width:100%;margin-bottom:10px;" type="button" onclick="replaySreymomVoice()">
@@ -613,7 +615,7 @@
     <div class="modal-box">
       <div class="modal-icon">📦</div>
       <h3 style="color:var(--gold);">My Order &amp; History</h3>
-      <p>តាមដានស្ថានភាពដឹកជញ្ជូនឥវ៉ាន់របស់អ្នក (3D Animation UI)</p>
+      <p>តាមដានស្ថានភាពដឹកជញ្ជូន និង Invoice ដែលបានទូទាត់រួច</p>
       <div class="my-order-3d-wrap" id="myOrdersList"></div>
       <button class="btn-ghost" type="button" onclick="closeModal('myOrdersModal')">បិទផ្ទាំង</button>
     </div>
@@ -625,8 +627,8 @@
     const BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
     const GROUP_ID = "-5370509492";
     const OWNER_ID = "1170429001";
-    const ORDERS_STORAGE_KEY = "sneh_my_orders_v1";
-    const USED_INVOICES_KEY = "sneh_used_invoices_v1";
+    const ORDERS_STORAGE_KEY = "sneh_my_orders_v2";
+    const USED_INVOICES_KEY = "sneh_used_invoices_v2";
     const VISITOR_STORAGE_KEY = "sneh_visitor_count_v1";
 
     const state = {
@@ -635,7 +637,8 @@
       courier: "J&T Express",
       mapLink: "",
       slipFile: null,
-      lastVoiceLines: []
+      lastVoiceLines: [],
+      lastReceiptText: ""
     };
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -647,26 +650,42 @@
       initQr3dTilt();
       trackVisitorCount();
       renderOrdersBadge();
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.getVoices(); } catch (_) {}
-      }
     });
 
     function getUsedInvoices() {
-      try { return JSON.parse(localStorage.getItem(USED_INVOICES_KEY) || "[]"); }
-      catch (_) { return []; }
+      try { return JSON.parse(localStorage.getItem(USED_INVOICES_KEY) || "{}"); }
+      catch (_) { return {}; }
     }
     function isInvoiceUsed(code) {
-      return getUsedInvoices().includes(String(code || "").trim().toUpperCase());
+      const map = getUsedInvoices();
+      return Boolean(map[String(code || "").trim().toUpperCase()]);
     }
-    function markInvoiceUsed(code) {
+    function lockInvoiceSmart(code, fingerprint, amount) {
       const norm = String(code || "").trim().toUpperCase();
       if (!norm) return;
-      const list = getUsedInvoices();
-      if (!list.includes(norm)) {
-        list.unshift(norm);
-        localStorage.setItem(USED_INVOICES_KEY, JSON.stringify(list.slice(0, 200)));
+      const map = getUsedInvoices();
+      map[norm] = {
+        fingerprint,
+        amount,
+        lockedAt: Date.now()
+      };
+      localStorage.setItem(USED_INVOICES_KEY, JSON.stringify(map));
+    }
+    function hasDuplicateFingerprint(fingerprint) {
+      const map = getUsedInvoices();
+      const dayMs = 24 * 60 * 60 * 1000;
+      return Object.values(map).some(
+        (entry) => entry && entry.fingerprint === fingerprint && (Date.now() - (entry.lockedAt || 0)) < dayMs
+      );
+    }
+    async function computeOrderFingerprint(phone, amount, file) {
+      const raw = `${phone.replace(/\D/g, "")}|${amount}|${file.name}|${file.size}|${file.lastModified || 0}`;
+      if (crypto?.subtle) {
+        const buf = new TextEncoder().encode(raw);
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24);
       }
+      return raw.slice(0, 24);
     }
     function generateUniqueInvoiceCode() {
       for (let i = 0; i < 20; i++) {
@@ -726,11 +745,12 @@
             <div class="order-3d-card">
               <div class="order-top">
                 <span class="order-code">${o.code}</span>
-                <span class="order-status-pill">🔒 ប្រើរួច (មិនអាចមានលើកទី២)</span>
+                <span class="order-status-pill">🔒 PAID • ប្រើបានតែម្ដង</span>
               </div>
               <div style="font-size:12.5px;color:var(--text-muted);text-align:left;">
                 🧴 Rosy: ${o.rosy} | Vanilla: ${o.vanilla} • 💰 $${o.amount}<br/>
-                🚚 ${o.courier} • 🕒 ${o.time || ""}
+                🚚 ${o.courier} • 🕒 ${o.time || ""}<br/>
+                <span class="paid-hash">FP: ${o.fingerprint || "—"}</span>
               </div>
               <div class="track-steps">
                 ${stages.map((label, idx) => `<div class="track-step ${idx <= step ? "done" : ""}">${label}</div>`).join("")}
@@ -748,10 +768,10 @@
 
     function buildVoiceLines(order) {
       return [
-        `សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅដល់ ${order.name} ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។`,
-        `Invoice ${order.code} ត្រូវបានបញ្ជាក់ការទិញសរុប $${order.amount} រួចរាល់ ហើយមិនអាចប្រើម្ដងទៀតបានទេ។`,
-        `ក្រុមការងារកំពុងរៀបចំផ្ញើតាម ${order.courier} ដោយឥតគិតថ្លៃ។`,
-        `សូមទំនាក់ទំនង 060 684 864 បើត្រូវការជំនួយបន្ថែម។`
+        `អូយ... អរគុណខ្លាំងមែនទែនណា៎ ${order.name} ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍!`,
+        `វិក្កយបត្រ ${order.code} ត្រូវបានបញ្ជាក់រួចរាល់ហើយណា៎ ក្រអូបជាប់ក្លិនពេញមួយថ្ងៃតែម្ដង!`,
+        `ជូនពរបងសំណាងល្អ សុខភាពល្អ សម្រស់ស្រស់ស្អាត និងស្រឡាញ់គ្នាកាន់តែផ្អែមល្ហែមជារៀងរហូតណា៎!`,
+        `បើត្រូវការជំនួយបន្ថែម ទាក់ទង ០៦០ ៦៨៤ ៨៦៤ បានជានិច្ចណា៎!`
       ];
     }
 
@@ -764,64 +784,38 @@
         clearTimeout(voiceTimerId);
         voiceTimerId = null;
       }
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (_) {}
+      const audio = document.getElementById("sreymomAudio");
+      if (audio) {
+        try { audio.pause(); audio.currentTime = 0; } catch (_) {}
       }
-    }
-
-    function playSoftChime(stepIndex) {
-      const AudioClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioClass) return;
-      try {
-        audioCtx = audioCtx || new AudioClass();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        const notes = [523.25, 659.25, 783.99, 880];
-        const freq = notes[stepIndex % notes.length];
-        const t = audioCtx.currentTime;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = "sine";
-        o.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.018, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-        o.connect(g);
-        g.connect(audioCtx.destination);
-        o.start(t);
-        o.stop(t + 0.24);
-      } catch (_) {}
     }
 
     function playSreymomVoiceSynced(lines) {
       stopSreymomVoice();
       const list = Array.isArray(lines) && lines.length
         ? lines
-        : ["សូមថ្លែងអំណរគុណដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។"];
+        : ["អូយ... អរគុណខ្លាំងមែនទែនណា៎ ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍!"];
       state.lastVoiceLines = list;
       voiceCancelled = false;
 
       const lineEl = document.getElementById("liveSubLine");
       const meterEl = document.getElementById("liveSubMeter");
-      const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
-      const voices = canSpeak ? (window.speechSynthesis.getVoices() || []) : [];
-      const preferredVoice =
-        voices.find((v) => /km/i.test(v.lang)) ||
-        voices.find((v) => /female|woman|samantha|zira|google/i.test(v.name)) ||
-        null;
+      const audio = document.getElementById("sreymomAudio");
 
-      let idx = 0;
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play().catch(() => {
+          if (meterEl) meterEl.textContent = "ចុចប៊ូតុងខាងក្រោមដើម្បីស្ដាប់សំឡេងស្រីមុំ";
+        });
+      }
 
-      const step = () => {
-        if (voiceCancelled) return;
-        if (idx >= list.length) {
-          if (meterEl) meterEl.textContent = "✓ ចប់ការនិយាយ";
+      const timings = [0, 4000, 8000, 12800];
+      const showLine = (i) => {
+        if (voiceCancelled || i >= list.length) {
+          if (meterEl && !voiceCancelled) meterEl.textContent = "✓ ចប់សារជូនពរ";
           return;
         }
-
-        const text = list[idx];
-        const currentIdx = idx;
-        playSoftChime(currentIdx);
-
+        const text = list[i];
         if (lineEl) {
           lineEl.style.opacity = "0";
           lineEl.style.transform = "translateY(4px)";
@@ -831,39 +825,31 @@
             lineEl.style.transform = "translateY(0)";
           });
         }
-        if (meterEl) meterEl.textContent = `🎙️ ស្រីមុំកំពុងនិយាយ (${currentIdx + 1}/${list.length})`;
-
-        const fallbackMs = Math.max(2600, Math.min(5400, text.length * 85));
-        let movedNext = false;
-        const goNext = () => {
-          if (movedNext || voiceCancelled) return;
-          movedNext = true;
-          if (voiceTimerId) { clearTimeout(voiceTimerId); voiceTimerId = null; }
-          idx += 1;
-          voiceTimerId = setTimeout(step, 260);
-        };
-
-        voiceTimerId = setTimeout(goNext, fallbackMs);
-
-        if (canSpeak) {
-          try {
-            const u = new SpeechSynthesisUtterance(text);
-            if (preferredVoice) u.voice = preferredVoice;
-            u.lang = "km-KH";
-            u.pitch = 1.22;
-            u.rate = 0.96;
-            u.onend = goNext;
-            u.onerror = goNext;
-            window.speechSynthesis.speak(u);
-          } catch (_) {}
-        }
+        if (meterEl) meterEl.textContent = `🎙️ សំឡេងស្រីមុំ (${i + 1}/${list.length})`;
       };
 
-      step();
+      showLine(0);
+      let idx = 1;
+      const scheduleNext = () => {
+        if (voiceCancelled || idx >= list.length) return;
+        const delay = Math.max(400, (timings[idx] || idx * 3800) - (timings[idx - 1] || 0));
+        voiceTimerId = setTimeout(() => {
+          showLine(idx);
+          idx += 1;
+          scheduleNext();
+        }, delay);
+      };
+      scheduleNext();
     }
 
     function replaySreymomVoice() {
       playSreymomVoiceSynced(state.lastVoiceLines);
+    }
+
+    async function copyPaidReceipt() {
+      if (!state.lastReceiptText) return;
+      try { await navigator.clipboard.writeText(state.lastReceiptText); showToast("បានចម្លងវិក្កយបត្រ PAID"); }
+      catch (_) { showToast("មិនអាចចម្លងបាន"); }
     }
 
     function initQr3dTilt() {
@@ -1104,8 +1090,7 @@
             const w = Math.max(1, Math.round(img.width * scale));
             const h = Math.max(1, Math.round(img.height * scale));
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
             canvas.toBlob(
@@ -1117,15 +1102,9 @@
               "image/jpeg",
               quality
             );
-          } catch (_) {
-            URL.revokeObjectURL(url);
-            resolve(file);
-          }
+          } catch (_) { URL.revokeObjectURL(url); resolve(file); }
         };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          resolve(file);
-        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
         img.src = url;
       });
     }
@@ -1145,7 +1124,6 @@
         const dataUrl = await fileToDataUrl(file);
         if (dataUrl && dataUrl.includes("base64,")) return dataUrl;
       } catch (_) {}
-
       if (typeof file.arrayBuffer === "function") {
         const buf = await file.arrayBuffer();
         const bytes = new Uint8Array(buf);
@@ -1154,8 +1132,7 @@
         for (let i = 0; i < bytes.length; i += chunkSize) {
           binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
         }
-        const mime = file.type || "image/jpeg";
-        return `data:${mime};base64,${btoa(binary)}`;
+        return `data:${file.type || "image/jpeg"};base64,${btoa(binary)}`;
       }
       return "";
     }
@@ -1170,16 +1147,12 @@
       const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-          method: "POST",
-          body: fd,
-          signal: controller.signal
+          method: "POST", body: fd, signal: controller.signal
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.description || "Telegram sendPhoto បរាជ័យ");
         return true;
-      } finally {
-        clearTimeout(timer);
-      }
+      } finally { clearTimeout(timer); }
     }
 
     async function submitOrderFinal() {
@@ -1188,21 +1161,20 @@
       const address = document.getElementById("custAddress").value.trim();
       const expected = getExpectedTotal();
       const invoiceCode = generateUniqueInvoiceCode();
+      const fingerprint = await computeOrderFingerprint(phone, expected, state.slipFile);
 
       if (isInvoiceUsed(invoiceCode)) {
         return alert(`Invoice ${invoiceCode} ត្រូវបានប្រើរួចហើយ — មិនអាចមានលើកទី២ បានទេ។`);
       }
+      if (hasDuplicateFingerprint(fingerprint)) {
+        return alert("រូប Screenshot និងព័ត៌មាននេះត្រូវបានប្រើក្នុងរយៈពេល 24 ម៉ោងរួចហើយ — សូមប្រើ Screenshot ថ្មី។");
+      }
 
       const payload = {
-        invoiceCode,
-        name, phone, address,
-        courier: state.courier,
-        mapLink: state.mapLink,
-        rosy: state.rosy,
-        vanilla: state.vanilla,
-        payMethod: "MY_QR_ABA",
-        groupId: GROUP_ID,
-        ownerId: OWNER_ID
+        invoiceCode, fingerprint, name, phone, address,
+        courier: state.courier, mapLink: state.mapLink,
+        rosy: state.rosy, vanilla: state.vanilla,
+        payMethod: "MY_QR_ABA", groupId: GROUP_ID, ownerId: OWNER_ID
       };
 
       const sendBtn = document.getElementById("finalSendBtn");
@@ -1210,7 +1182,7 @@
       sendBtn.textContent = "កំពុងផ្ញើវិក្កយបត្រ...";
 
       const caption =
-        `🛍️ ការកម្ម៉ង់ថ្មី ${invoiceCode} (MY QR ABA)\n` +
+        `🛍️ ការកម្ម៉ង់ថ្មី ${invoiceCode} (PAID • MY QR ABA)\n` +
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 ទូរសព្ទ: ${phone}\n` +
         `🚚 ដឹកជញ្ជូន: ${state.courier}\n` +
@@ -1218,7 +1190,7 @@
         (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
         `🧴 Rosy: ${state.rosy} | Vanilla: ${state.vanilla}\n` +
         `💰 សរុប: $${expected} (ដឹកឥតគិតថ្លៃ)\n` +
-        `🔒 Invoice Lock: ប្រើបានតែម្ដង`;
+        `🔐 Fingerprint: ${fingerprint}`;
 
       try {
         const compressedSlip = await compressImageFile(state.slipFile, 800, 0.72);
@@ -1252,33 +1224,33 @@
         }
 
         const code = String(invoiceCode).trim();
-        markInvoiceUsed(code);
+        lockInvoiceSmart(code, fingerprint, expected);
 
+        const timeLabel = new Date().toLocaleString("km-KH");
         const orderRecord = {
-          code, name, phone, address,
-          courier: state.courier,
-          mapLink: state.mapLink,
-          rosy: state.rosy,
-          vanilla: state.vanilla,
-          amount: expected,
-          step: 0,
-          time: new Date().toLocaleString("km-KH")
+          code, fingerprint, name, phone, address,
+          courier: state.courier, mapLink: state.mapLink,
+          rosy: state.rosy, vanilla: state.vanilla,
+          amount: expected, step: 0, time: timeLabel
         };
         saveOrderToHistory(orderRecord);
         const voiceLines = buildVoiceLines(orderRecord);
+
+        state.lastReceiptText =
+          `SNEH PERFUME LOTION • PAID RECEIPT\nInvoice: ${code}\nAmount: $${expected}\nCourier: ${state.courier}\nTime: ${timeLabel}\nFingerprint: ${fingerprint}`;
 
         state.slipFile = null;
         document.getElementById("slipFile").value = "";
         document.getElementById("slipPreview").classList.remove("show");
         document.getElementById("slipBox").classList.remove("is-ready");
-        document.getElementById("slipStatus").textContent = `Invoice ${code} បានចាក់សោរួច — ត្រូវការ Screenshot ថ្មីបើកម្ម៉ង់បន្ត`;
+        document.getElementById("slipStatus").textContent = `Invoice ${code} ត្រូវបានចាក់សោឆ្លាតវ័យរួច`;
         document.getElementById("slipStatus").classList.remove("ok");
         syncOrderButtonState();
 
         closeModal("confirmModal");
         document.getElementById("modalInvoice").textContent = code;
-        document.getElementById("invoiceLockNotice").textContent =
-          `🔒 Invoice ${code} បានបញ្ជាក់ការទិញរួចរាល់ហើយ — មិនអាចមានលើកទី២ បានទេ។`;
+        document.getElementById("paidMetaText").textContent = `បញ្ជាក់ការទូទាត់ $${expected} • ${timeLabel}`;
+        document.getElementById("paidHashText").textContent = `SHA-256: ${fingerprint}`;
         document.getElementById("modalSummary").textContent =
           `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
           (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
