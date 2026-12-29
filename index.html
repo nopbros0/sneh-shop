@@ -26,6 +26,7 @@
       --gold-soft: rgba(245, 208, 138, 0.16);
       --green: #34d399;
       --green-soft: rgba(52, 211, 153, 0.14);
+      --danger: #fb7185;
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -291,12 +292,10 @@
     .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .order-code { font-weight: 700; color: var(--gold); font-size: 14.5px; }
     .order-status-pill {
-      font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
       background: var(--green-soft); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4);
     }
-    .track-steps {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 8px;
-    }
+    .track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 8px; }
     .track-step {
       text-align: center; font-size: 10.5px; padding: 6px 4px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid transparent;
@@ -363,6 +362,11 @@
       text-align: left; background: rgba(14, 7, 19, 0.7); border-radius: 12px;
       padding: 12px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; white-space: pre-line;
     }
+    .lock-note {
+      background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fecdd3; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; text-align: left; margin-bottom: 10px;
+      font-weight: 600;
+    }
     .srt-box {
       text-align: left; background: #0f0714; border: 1px solid rgba(245, 208, 138, 0.35);
       border-radius: 12px; padding: 10px; font-size: 11.5px; color: #fde68a;
@@ -401,7 +405,7 @@
     <div class="welcome-banner">
       <div class="welcome-title">❄️ សូមស្វាគមន៍មកកាន់ ឡេទឹកអប់ស្នេហ៍!</div>
       <div class="welcome-text">
-        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃ។ ស្កេន My QR ABA រួចភ្ជាប់ Screenshot ដើម្បីបញ្ជាក់កម្ម៉ង់។
+        ១ ប្រអប់ $15 • ២ ប្រអប់ $25 ដឹកជញ្ជូនឥតគិតថ្លៃ។ រាល់ Invoice ដែលបានបញ្ជាក់ការទិញហើយ មិនអាចប្រើម្ដងទៀតបានទេ។
       </div>
     </div>
 
@@ -557,8 +561,8 @@
       <h3 style="color:var(--gold);">ពិនិត្យ និងបញ្ជាក់ការកម្ម៉ង់</h3>
       <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និង Screenshot មុនផ្ញើវិក្កយបត្រ៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
-      <div class="trust-note">
-        🛡️ ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) • ក្រុមការងារផ្ទៀងផ្ទាត់ Screenshot ជាមួយ ABA។
+      <div class="lock-note">
+        🔒 សំខាន់៖ រាល់ Invoice ដែលបានបញ្ជាក់ការទិញហើយ ត្រូវបានចាក់សោជាស្ថាពរ និងមិនអាចមានលើកទី២ ឬប្រើម្ដងទៀតបានទេ។
       </div>
       <button class="btn-order" id="finalSendBtn" type="button" onclick="submitOrderFinal()">
         យល់ព្រម &amp; ផ្ញើកម្ម៉ង់ 🚀
@@ -573,6 +577,9 @@
       <h3>សូមថ្លែងអំណរគុណ!</h3>
       <p id="khmerThankText"></p>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
+      <div class="lock-note" id="invoiceLockNotice">
+        🔒 Invoice នេះបានបញ្ជាក់ការទិញរួចរាល់ហើយ — មិនអាចមានលើកទី២ បានទេ។
+      </div>
       <div class="modal-summary" id="modalSummary"></div>
 
       <div class="srt-actions">
@@ -604,6 +611,7 @@
     const WORKER_URL = "https://sneh-pay-verify.nopbros009.workers.dev";
     const GROUP_ID = "-5370509492";
     const ORDERS_STORAGE_KEY = "sneh_my_orders_v1";
+    const USED_INVOICES_KEY = "sneh_used_invoices_v1";
     const VISITOR_STORAGE_KEY = "sneh_visitor_count_v1";
 
     const state = {
@@ -626,6 +634,31 @@
       trackVisitorCount();
       renderOrdersBadge();
     });
+
+    // Invoice Lock (one-time use only)
+    function getUsedInvoices() {
+      try { return JSON.parse(localStorage.getItem(USED_INVOICES_KEY) || "[]"); }
+      catch (_) { return []; }
+    }
+    function isInvoiceUsed(code) {
+      return getUsedInvoices().includes(String(code || "").trim().toUpperCase());
+    }
+    function markInvoiceUsed(code) {
+      const norm = String(code || "").trim().toUpperCase();
+      if (!norm) return;
+      const list = getUsedInvoices();
+      if (!list.includes(norm)) {
+        list.unshift(norm);
+        localStorage.setItem(USED_INVOICES_KEY, JSON.stringify(list.slice(0, 200)));
+      }
+    }
+    function generateUniqueInvoiceCode() {
+      for (let i = 0; i < 20; i++) {
+        const candidate = "#SN-" + Math.floor(100 + Math.random() * 900);
+        if (!isInvoiceUsed(candidate)) return candidate;
+      }
+      return "#SN-" + Date.now().toString().slice(-5);
+    }
 
     // Visitor counter (Worker if supported, fallback localStorage)
     async function trackVisitorCount() {
@@ -691,7 +724,7 @@
             <div class="order-3d-card">
               <div class="order-top">
                 <span class="order-code">${o.code}</span>
-                <span class="order-status-pill">${stages[step] || "បានទទួល"}</span>
+                <span class="order-status-pill">🔒 ប្រើរួច (មិនអាចមានលើកទី២)</span>
               </div>
               <div style="font-size:12.5px;color:var(--text-muted);text-align:left;">
                 🧴 Rosy: ${o.rosy} | Vanilla: ${o.vanilla} • 💰 $${o.amount}<br/>
@@ -724,7 +757,7 @@
     function buildKhmerThankYouAndSrt(order) {
       const lines = [
         `សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅដល់ ${order.name} ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។`,
-        `វិក្កយបត្រលេខ ${order.code} សរុប $${order.amount} ត្រូវបានទទួលរួចរាល់។`,
+        `Invoice ${order.code} ត្រូវបានបញ្ជាក់ការទិញសរុប $${order.amount} រួចរាល់ ហើយមិនអាចប្រើម្ដងទៀតបានទេ។`,
         `ក្រុមការងារកំពុងរៀបចំផ្ញើតាម ${order.courier} ដោយឥតគិតថ្លៃ។`,
         `សូមទំនាក់ទំនង 060 684 864 បើត្រូវការជំនួយបន្ថែម។`
       ];
@@ -1004,13 +1037,52 @@
       playTone(460, 0.07, 0.015, "sine");
     }
 
+    async function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
+      if (!file || !file.type.startsWith("image/")) return file;
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(
+              (blob) => {
+                URL.revokeObjectURL(url);
+                if (!blob) return resolve(file);
+                resolve(new File([blob], "slip.jpg", { type: "image/jpeg" }));
+              },
+              "image/jpeg",
+              quality
+            );
+          } catch (_) {
+            URL.revokeObjectURL(url);
+            resolve(file);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
     async function submitOrderFinal() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const expected = getExpectedTotal();
+      const invoiceCode = generateUniqueInvoiceCode();
 
       const payload = {
+        invoiceCode,
         name, phone, address,
         courier: state.courier,
         mapLink: state.mapLink,
@@ -1025,19 +1097,28 @@
       sendBtn.textContent = "កំពុងផ្ញើវិក្កយបត្រ...";
 
       try {
+        const compressedSlip = await compressImageFile(state.slipFile);
         const fd = new FormData();
         fd.append("action", "manual_confirm");
         fd.append("groupId", GROUP_ID);
         fd.append("payload", JSON.stringify(payload));
-        fd.append("slip", state.slipFile);
+        fd.append("slip", compressedSlip, "slip.jpg");
 
         const res = await fetch(WORKER_URL, { method: "POST", body: fd });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) {
+          throw new Error(`Worker ឆ្លើយមិនមែន JSON (${res.status})`);
+        }
         if (!res.ok || !data.ok) throw new Error(data.error || "បញ្ជូនបរាជ័យ");
 
-        const code = data.code || ("#SN-" + Math.floor(100 + Math.random() * 900));
-        const amount = data.amount || expected;
+        const code = String(data.code || invoiceCode).trim();
+        if (isInvoiceUsed(code)) {
+          throw new Error(`Invoice ${code} ត្រូវបានប្រើរួចហើយ — មិនអាចមានលើកទី២ បានទេ។`);
+        }
+        markInvoiceUsed(code);
 
+        const amount = data.amount || expected;
         const orderRecord = {
           code, name, phone, address,
           courier: state.courier,
@@ -1051,8 +1132,19 @@
         saveOrderToHistory(orderRecord);
         buildKhmerThankYouAndSrt(orderRecord);
 
+        // Reset slip so the same screenshot/order cannot be resubmitted immediately
+        state.slipFile = null;
+        document.getElementById("slipFile").value = "";
+        document.getElementById("slipPreview").classList.remove("show");
+        document.getElementById("slipBox").classList.remove("is-ready");
+        document.getElementById("slipStatus").textContent = `Invoice ${code} បានចាក់សោរួច — ត្រូវការ Screenshot ថ្មីបើកម្ម៉ង់បន្ត`;
+        document.getElementById("slipStatus").classList.remove("ok");
+        syncOrderButtonState();
+
         closeModal("confirmModal");
         document.getElementById("modalInvoice").textContent = code;
+        document.getElementById("invoiceLockNotice").textContent =
+          `🔒 Invoice ${code} បានបញ្ជាក់ការទិញរួចរាល់ហើយ — មិនអាចមានលើកទី២ បានទេ។`;
         document.getElementById("modalSummary").textContent =
           `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
           (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
