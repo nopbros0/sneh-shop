@@ -1066,6 +1066,27 @@
       });
     }
 
+    async function readFileAsBase64Safe(file) {
+      if (!file) return "";
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        if (dataUrl && dataUrl.includes("base64,")) return dataUrl;
+      } catch (_) {}
+
+      if (typeof file.arrayBuffer === "function") {
+        const buf = await file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = "";
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        const mime = file.type || "image/jpeg";
+        return `data:${mime};base64,${btoa(binary)}`;
+      }
+      return "";
+    }
+
     async function submitOrderFinal() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -1098,7 +1119,13 @@
 
       try {
         const compressedSlip = await compressImageFile(state.slipFile, 800, 0.72);
-        const slipBase64 = await fileToDataUrl(compressedSlip);
+        let slipBase64 = await readFileAsBase64Safe(compressedSlip);
+        if (!slipBase64) {
+          slipBase64 = await readFileAsBase64Safe(state.slipFile);
+        }
+        if (!slipBase64 || !slipBase64.includes("base64,")) {
+          throw new Error("រូប Screenshot មិនអាចអានបាន — សូមជ្រើសរូប JPG/PNG ថ្មី");
+        }
 
         const res = await fetch(WORKER_URL, {
           method: "POST",
