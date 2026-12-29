@@ -26,6 +26,7 @@
       --gold-soft: rgba(245, 208, 138, 0.16);
       --green: #34d399;
       --green-soft: rgba(52, 211, 153, 0.14);
+      --danger: #fb7185;
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -196,6 +197,11 @@
       margin-top: 12px; background: rgba(14, 7, 19, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 14px; text-align: center;
     }
+    .qr-amount-banner {
+      background: var(--gold-soft); border: 1px solid rgba(245, 208, 138, 0.48);
+      color: var(--gold); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      font-size: 14px; font-weight: 700;
+    }
     .qr-card { background: #fff; border-radius: 14px; padding: 10px; max-width: 260px; margin: 0 auto 10px; }
     .qr-card img { width: 100%; display: block; border-radius: 8px; }
     .qr-hint { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
@@ -204,15 +210,26 @@
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
 
-    /* Required Screenshot Upload Box */
+    .paid-check-box {
+      margin-top: 12px; text-align: left;
+      background: rgba(14, 7, 19, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px; padding: 12px;
+    }
+    .paid-check-box label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .paid-check-box input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: #130b16; color: #fff; font-size: 14px;
+    }
+    .pay-warn { font-size: 12px; color: var(--danger); margin-top: 6px; font-weight: 600; display: none; }
+    .pay-warn.show { display: block; }
+    .pay-ok { font-size: 12px; color: var(--green); margin-top: 6px; font-weight: 600; display: none; }
+    .pay-ok.show { display: block; }
+
     .slip-box {
       margin-top: 12px; border: 1.5px dashed rgba(245, 208, 138, 0.65);
       background: rgba(14, 7, 19, 0.78); border-radius: 14px; padding: 14px; text-align: center;
     }
-    .slip-box.is-ready {
-      border-style: solid; border-color: rgba(52, 211, 153, 0.65);
-      background: rgba(52, 211, 153, 0.08);
-    }
+    .slip-box.is-ready { border-style: solid; border-color: rgba(52, 211, 153, 0.65); background: rgba(52, 211, 153, 0.08); }
     .slip-label {
       display: inline-flex; align-items: center; gap: 6px;
       background: linear-gradient(90deg, var(--purple), var(--pink));
@@ -414,17 +431,25 @@
       <div class="field">
         <label for="payMethod">វិធីទូទាត់ប្រាក់</label>
         <select id="payMethod" onchange="toggleQR()">
-          <option value="ABA KHQR">ABA KHQR (បញ្ជាក់ Screenshot)</option>
+          <option value="ABA KHQR">ABA KHQR (បញ្ជាក់ចំនួនប្រាក់ &amp; Screenshot)</option>
           <option value="COD">Cash on Delivery</option>
         </select>
       </div>
 
       <div class="qr-wrapper" id="qrBox">
+        <div class="qr-amount-banner" id="qrAmountBanner">💳 សូមបាញ់ប្រាក់ឱ្យត្រូវ៖ $15</div>
         <div class="qr-card"><img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" /></div>
-        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន</div>
-        <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លង 060 684 864')">
-          Copy លេខទាក់ទង 060 684 864
+        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចបញ្ជាក់ទឹកប្រាក់ដែលបានបាញ់ និងភ្ជាប់ Screenshot</div>
+        <button class="btn-copy" type="button" id="copyAmountBtn" onclick="copyExpectedAmount()">
+          Copy តម្លៃត្រូវបាញ់ ($15)
         </button>
+
+        <div class="paid-check-box">
+          <label for="paidAmount">បញ្ជាក់ទឹកប្រាក់ដែលបានបាញ់ (USD) *</label>
+          <input id="paidAmount" type="number" min="0" step="0.01" placeholder="ឧ. 25" oninput="syncOrderButtonState()" />
+          <div class="pay-warn" id="payWarn">⚠️ ទឹកប្រាក់មិនគ្រប់! កុំឱ្យទិញ ២ ប្រអប់ ($25) តែបាញ់ $15</div>
+          <div class="pay-ok" id="payOk">✓ ទឹកប្រាក់ត្រូវតាមការកម្ម៉ង់</div>
+        </div>
 
         <div class="slip-box" id="slipBox">
           <label class="slip-label" for="slipFile">📸 ភ្ជាប់រូប Screenshot ទូទាត់ *</label>
@@ -440,7 +465,7 @@
       <div class="sum-row"><span>Rosy Violet</span><span id="sumRosy">1 ប្រអប់</span></div>
       <div class="sum-row"><span>Black Vanilla</span><span id="sumVanilla">0 ប្រអប់</span></div>
       <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express</span></div>
-      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip" style="color:var(--gold);">មិនទាន់ភ្ជាប់</span></div>
+      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip" style="color:var(--gold);">ត្រូវការភ្ជាប់</span></div>
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
@@ -459,7 +484,7 @@
     <div class="modal-box">
       <div class="modal-icon">🧾</div>
       <h3 style="color:var(--gold);">ពិនិត្យ និងបញ្ជាក់ការកម្ម៉ង់</h3>
-      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និង Screenshot មុនផ្ញើ៖</p>
+      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ ទឹកប្រាក់ និង Screenshot មុនផ្ញើ៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
       <div class="trust-note">
         🛡️ ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) • ក្រុមការងារនឹងទាក់ទងបញ្ជាក់មុនដឹក។
@@ -602,30 +627,87 @@
       );
     }
 
+    function calcPricing(totalQty) {
+      const total = Math.floor(totalQty / 2) * 25 + (totalQty % 2) * 15;
+      return { total, discount: totalQty * 15 - total };
+    }
+
+    function getExpectedTotal() {
+      return calcPricing(state.rosy + state.vanilla).total;
+    }
+
+    function isAmountValid() {
+      const pay = document.getElementById("payMethod").value;
+      if (pay !== "ABA KHQR") return true;
+      const expected = getExpectedTotal();
+      if (expected === 0) return false;
+      const paidVal = parseFloat(document.getElementById("paidAmount").value);
+      return !Number.isNaN(paidVal) && paidVal >= expected;
+    }
+
     function syncOrderButtonState() {
       const pay = document.getElementById("payMethod").value;
+      const expected = getExpectedTotal();
+      const paidRaw = document.getElementById("paidAmount").value.trim();
+      const paidVal = parseFloat(paidRaw);
+
+      document.getElementById("qrAmountBanner").textContent = `💳 សូមបាញ់ប្រាក់ឱ្យត្រូវ៖ $${expected}`;
+      document.getElementById("copyAmountBtn").textContent = `Copy តម្លៃត្រូវបាញ់ ($${expected})`;
+
+      const warnEl = document.getElementById("payWarn");
+      const okEl = document.getElementById("payOk");
+      const amountOk = isAmountValid();
+
+      if (pay === "ABA KHQR" && paidRaw !== "" && !amountOk) {
+        warnEl.textContent = `⚠️ ទឹកប្រាក់មិនគ្រប់! កម្ម៉ង់នេះត្រូវបាញ់ $${expected} (មិនអាចបាញ់តិចជាងនេះទេ)`;
+        warnEl.classList.add("show");
+        okEl.classList.remove("show");
+      } else if (pay === "ABA KHQR" && amountOk) {
+        warnEl.classList.remove("show");
+        okEl.textContent = `✓ បានបញ្ជាក់ទឹកប្រាក់ $${paidVal}`;
+        okEl.classList.add("show");
+      } else {
+        warnEl.classList.remove("show");
+        okEl.classList.remove("show");
+      }
+
       const btn = document.getElementById("submitBtn");
       const slipBox = document.getElementById("slipBox");
       const sumSlip = document.getElementById("sumSlip");
 
-      if (pay === "ABA KHQR" && !state.slipFile) {
-        btn.disabled = true;
-        btn.textContent = "📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន";
-        slipBox?.classList.remove("is-ready");
-        sumSlip.textContent = "ត្រូវការភ្ជាប់";
-        sumSlip.style.color = "var(--gold)";
-      } else {
-        btn.disabled = false;
-        btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+      if (pay === "ABA KHQR") {
+        if (!amountOk) {
+          btn.disabled = true;
+          btn.textContent = `💳 បញ្ជាក់ទឹកប្រាក់ឱ្យគ្រប់ $${expected}`;
+        } else if (!state.slipFile) {
+          btn.disabled = true;
+          btn.textContent = "📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+        }
+
         if (state.slipFile) {
           slipBox?.classList.add("is-ready");
           sumSlip.textContent = "ភ្ជាប់រួច ✓";
           sumSlip.style.color = "var(--green)";
         } else {
-          sumSlip.textContent = "COD (មិនទាមទារ)";
-          sumSlip.style.color = "var(--text-muted)";
+          slipBox?.classList.remove("is-ready");
+          sumSlip.textContent = "ត្រូវការភ្ជាប់";
+          sumSlip.style.color = "var(--gold)";
         }
+      } else {
+        btn.disabled = expected === 0;
+        btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+        sumSlip.textContent = "COD (មិនទាមទារ)";
+        sumSlip.style.color = "var(--text-muted)";
       }
+    }
+
+    async function copyExpectedAmount() {
+      const expected = String(getExpectedTotal());
+      try { await navigator.clipboard.writeText(expected); showToast(`បានចម្លង $${expected}`); }
+      catch { showToast(`តម្លៃត្រូវបាញ់៖ $${expected}`); }
     }
 
     function handleSlipChange(input) {
@@ -657,17 +739,7 @@
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    async function copyText(text, msg) {
-      try { await navigator.clipboard.writeText(text); showToast(msg); }
-      catch { showToast("លេខទាក់ទង៖ " + text); }
-    }
-
-    function calcPricing(totalQty) {
-      const total = Math.floor(totalQty / 2) * 25 + (totalQty % 2) * 15;
-      return { total, discount: totalQty * 15 - total };
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     function updateSummary() {
@@ -710,14 +782,18 @@
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
+      const expected = getExpectedTotal();
+      const paidVal = parseFloat(document.getElementById("paidAmount").value);
 
       if (totalQty === 0) return showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
       if (!name || !phone || !address) return showToast("សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន");
+      if (pay === "ABA KHQR" && !isAmountValid()) {
+        return showToast(`⚠️ ទឹកប្រាក់មិនគ្រប់! ត្រូវបាញ់ $${expected}`);
+      }
       if (pay === "ABA KHQR" && !state.slipFile) {
         return showToast("📸 ភ្ជាប់រូប Screenshot ទូទាត់ ហើយទើបអាចបញ្ជាការទិញបាន");
       }
 
-      const { total } = calcPricing(totalQty);
       document.getElementById("confirmSummary").textContent =
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 លេខទូរសព្ទ: ${phone}\n` +
@@ -726,8 +802,9 @@
         (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "🗺️ ផែនទី: មិនទាន់បញ្ជាក់\n") +
         `🧴 Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
         `💳 ទូទាត់: ${pay}\n` +
+        (pay === "ABA KHQR" ? `💵 ត្រូវបាញ់: $${expected} | បានបញ្ជាក់: $${paidVal}\n` : "") +
         `📸 Screenshot: ${state.slipFile ? state.slipFile.name : "គ្មាន (COD)"}\n` +
-        `💰 សរុប: $${total} (ដឹកឥតគិតថ្លៃ)`;
+        `💰 សរុប: $${expected} (ដឹកឥតគិតថ្លៃ)`;
 
       document.getElementById("confirmModal").classList.add("open");
     }
@@ -743,11 +820,13 @@
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
+      const expected = getExpectedTotal();
+      const paidVal = parseFloat(document.getElementById("paidAmount").value);
 
-      if (pay === "ABA KHQR" && !state.slipFile) {
+      if (pay === "ABA KHQR" && (!isAmountValid() || !state.slipFile)) {
         closeModal("confirmModal");
         syncOrderButtonState();
-        return showToast("📸 ភ្ជាប់រូប Screenshot ទូទាត់ ហើយទើបអាចបញ្ជាការទិញបាន");
+        return showToast(`⚠️ ត្រូវបាញ់ $${expected} និងភ្ជាប់ Screenshot`);
       }
 
       const sendBtn = document.getElementById("finalSendBtn");
@@ -768,6 +847,7 @@
         `• Black Vanilla: ${state.vanilla} ប្រអប់\n` +
         (discount > 0 ? `🎁 បញ្ចុះតម្លៃ: -$${discount}\n` : "") +
         `💳 ទូទាត់: ${pay}\n` +
+        (pay === "ABA KHQR" ? `💵 ត្រូវបាញ់: $${total} | បានបញ្ជាក់: $${paidVal}\n` : "") +
         `💰 *សរុប: $${total}* (ដឹកឥតគិតថ្លៃ)`;
 
       try {
