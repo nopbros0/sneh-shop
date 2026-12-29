@@ -550,7 +550,7 @@
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
-      <button class="btn-order" id="submitBtn" type="button" onclick="openConfirmModal()" disabled>
+      <button class="btn-order" id="submitBtn" type="button" onclick="unlockAndOpenConfirm()" disabled>
         📸 ភ្ជាប់រូប Screenshot ជាមុនសិន
       </button>
     </section>
@@ -664,11 +664,7 @@
       const norm = String(code || "").trim().toUpperCase();
       if (!norm) return;
       const map = getUsedInvoices();
-      map[norm] = {
-        fingerprint,
-        amount,
-        lockedAt: Date.now()
-      };
+      map[norm] = { fingerprint, amount, lockedAt: Date.now() };
       localStorage.setItem(USED_INVOICES_KEY, JSON.stringify(map));
     }
     function hasDuplicateFingerprint(fingerprint) {
@@ -775,8 +771,37 @@
       ];
     }
 
+    let audioCtx = null, sfxEnabled = false;
     let voiceTimerId = null;
     let voiceCancelled = false;
+    let cuteChimeInterval = null;
+
+    function unlockSreymomAudioNow() {
+      const audio = document.getElementById("sreymomAudio");
+      if (!audio) return;
+      try {
+        audio.muted = true;
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.muted = false;
+          }).catch(() => {
+            audio.muted = false;
+          });
+        } else {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = false;
+        }
+      } catch (_) {}
+    }
+
+    function unlockAndOpenConfirm() {
+      unlockSreymomAudioNow();
+      openConfirmModal();
+    }
 
     function stopSreymomVoice() {
       voiceCancelled = true;
@@ -784,10 +809,43 @@
         clearTimeout(voiceTimerId);
         voiceTimerId = null;
       }
+      if (cuteChimeInterval) {
+        clearInterval(cuteChimeInterval);
+        cuteChimeInterval = null;
+      }
       const audio = document.getElementById("sreymomAudio");
       if (audio) {
         try { audio.pause(); audio.currentTime = 0; } catch (_) {}
       }
+    }
+
+    function startCuteFallbackMelody() {
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return;
+      try {
+        audioCtx = audioCtx || new AudioClass();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const notes = [659.25, 783.99, 987.77, 783.99, 880.0];
+        let n = 0;
+        const playNote = () => {
+          if (voiceCancelled) return;
+          const t = audioCtx.currentTime;
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(notes[n % notes.length], t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.022, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(t);
+          o.stop(t + 0.3);
+          n += 1;
+        };
+        playNote();
+        cuteChimeInterval = setInterval(playNote, 620);
+      } catch (_) {}
     }
 
     function playSreymomVoiceSynced(lines) {
@@ -802,19 +860,34 @@
       const meterEl = document.getElementById("liveSubMeter");
       const audio = document.getElementById("sreymomAudio");
 
+      let mp3Playing = false;
       if (audio) {
+        audio.muted = false;
+        audio.volume = 1;
         audio.currentTime = 0;
-        audio.play().catch(() => {
-          if (meterEl) meterEl.textContent = "ចុចប៊ូតុងខាងក្រោមដើម្បីស្ដាប់សំឡេងស្រីមុំ";
+        audio.onended = () => {
+          if (cuteChimeInterval) {
+            clearInterval(cuteChimeInterval);
+            cuteChimeInterval = null;
+          }
+          if (meterEl && !voiceCancelled) meterEl.textContent = "✓ ចប់សារជូនពរ";
+        };
+        audio.play().then(() => {
+          mp3Playing = true;
+          if (meterEl) meterEl.textContent = "🎙️ សំឡេងស្រីមុំកំពុងនិយាយ...";
+        }).catch(() => {
+          if (!mp3Playing) {
+            startCuteFallbackMelody();
+            if (meterEl) meterEl.textContent = "♪ សំឡេង Cute (ដាក់ sreymom-thank-you.mp3 ដើម្បីឮសំឡេងផ្ទាល់)";
+          }
         });
+      } else {
+        startCuteFallbackMelody();
       }
 
       const timings = [0, 4000, 8000, 12800];
       const showLine = (i) => {
-        if (voiceCancelled || i >= list.length) {
-          if (meterEl && !voiceCancelled) meterEl.textContent = "✓ ចប់សារជូនពរ";
-          return;
-        }
+        if (voiceCancelled || i >= list.length) return;
         const text = list[i];
         if (lineEl) {
           lineEl.style.opacity = "0";
@@ -825,7 +898,9 @@
             lineEl.style.transform = "translateY(0)";
           });
         }
-        if (meterEl) meterEl.textContent = `🎙️ សំឡេងស្រីមុំ (${i + 1}/${list.length})`;
+        if (meterEl && !mp3Playing) {
+          meterEl.textContent = `🎙️ អក្សរលោតស្រីមុំ (${i + 1}/${list.length})`;
+        }
       };
 
       showLine(0);
@@ -843,6 +918,7 @@
     }
 
     function replaySreymomVoice() {
+      unlockSreymomAudioNow();
       playSreymomVoiceSynced(state.lastVoiceLines);
     }
 
@@ -868,7 +944,6 @@
       });
     }
 
-    let audioCtx = null, sfxEnabled = false;
     const soundBtn = document.getElementById("snehSoundBtn");
     function playTone(freq, dur = 0.12, peak = 0.025, type = "sine") {
       if (!sfxEnabled) return;
@@ -1156,6 +1231,8 @@
     }
 
     async function submitOrderFinal() {
+      unlockSreymomAudioNow();
+
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
@@ -1258,7 +1335,6 @@
           `My QR ABA • សរុប: $${expected}`;
         document.getElementById("thankModal").classList.add("open");
         playSreymomVoiceSynced(voiceLines);
-        playTone(587.33, 0.14, 0.028, "triangle");
       } catch (err) {
         alert(err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
       } finally {
