@@ -317,7 +317,34 @@
     }
     .btn-mini {
       border: 1px solid rgba(244, 114, 182, 0.4); background: rgba(225, 29, 116, 0.16);
-      color: #fff; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #fff; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .live-sub-box {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.22), rgba(225, 29, 116, 0.18));
+      border: 1px solid rgba(245, 208, 138, 0.45);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-bottom: 12px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .live-sub-line {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.55;
+      text-shadow: 0 2px 12px rgba(244, 114, 182, 0.45);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .live-sub-meter {
+      font-size: 11px;
+      color: var(--gold);
+      opacity: 0.92;
     }
 
     .sneh-sound-btn {
@@ -361,12 +388,6 @@
       color: #fecdd3; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; text-align: left; margin-bottom: 10px;
       font-weight: 600;
     }
-    .srt-box {
-      text-align: left; background: #0f0714; border: 1px solid rgba(245, 208, 138, 0.35);
-      border-radius: 12px; padding: 10px; font-size: 11.5px; color: #fde68a;
-      white-space: pre-wrap; margin-bottom: 10px; max-height: 150px; overflow-y: auto;
-    }
-    .srt-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     footer { text-align: center; font-size: 12px; color: var(--text-dim); padding: 14px 10px 24px; }
   </style>
 </head>
@@ -565,19 +586,21 @@
     <div class="modal-box">
       <div class="modal-icon">💖</div>
       <h3>សូមថ្លែងអំណរគុណ!</h3>
-      <p id="khmerThankText"></p>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
       <div class="lock-note" id="invoiceLockNotice">
         🔒 Invoice នេះបានបញ្ជាក់ការទិញរួចរាល់ហើយ — មិនអាចមានលើកទី២ បានទេ។
       </div>
-      <div class="modal-summary" id="modalSummary"></div>
 
-      <div class="srt-actions">
-        <button class="btn-mini" type="button" onclick="speakSreymomVoice()">🎙️ Sreymom Voice</button>
-        <button class="btn-mini" type="button" onclick="copySrtText()">📋 Copy SRT</button>
-        <button class="btn-mini" type="button" onclick="downloadSrtFile()">⬇️ .SRT</button>
+      <div class="live-sub-box" id="liveSubBox" aria-live="polite">
+        <div class="live-sub-line" id="liveSubLine">🎙️ កំពុងរៀបចំសំឡេង...</div>
+        <div class="live-sub-meter" id="liveSubMeter">Sreymom Voice • Live</div>
       </div>
-      <div class="srt-box" id="srtOutput"></div>
+
+      <button class="btn-mini" style="width:100%;margin-bottom:10px;" type="button" onclick="replaySreymomVoice()">
+        🔊 ស្ដាប់សំឡេង និងអក្សរលោតម្ដងទៀត
+      </button>
+
+      <div class="modal-summary" id="modalSummary"></div>
 
       <button class="btn-order" type="button" onclick="closeModal('thankModal'); openMyOrdersModal();">
         🚚 តាមដានការដឹកជញ្ជូន (My Order)
@@ -612,8 +635,7 @@
       courier: "J&T Express",
       mapLink: "",
       slipFile: null,
-      lastSrtText: "",
-      lastThankSpeech: ""
+      lastVoiceLines: []
     };
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -625,6 +647,9 @@
       initQr3dTilt();
       trackVisitorCount();
       renderOrdersBadge();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.getVoices(); } catch (_) {}
+      }
     });
 
     function getUsedInvoices() {
@@ -721,66 +746,124 @@
       document.getElementById("myOrdersModal").classList.add("open");
     }
 
-    function formatSrtTime(sec) {
-      const ms = Math.floor((sec % 1) * 1000);
-      const total = Math.floor(sec);
-      const h = String(Math.floor(total / 3600)).padStart(2, "0");
-      const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
-      const s = String(total % 60).padStart(2, "0");
-      return `${h}:${m}:${s},${String(ms).padStart(3, "0")}`;
-    }
-
-    function buildKhmerThankYouAndSrt(order) {
-      const lines = [
+    function buildVoiceLines(order) {
+      return [
         `សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅដល់ ${order.name} ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។`,
         `Invoice ${order.code} ត្រូវបានបញ្ជាក់ការទិញសរុប $${order.amount} រួចរាល់ ហើយមិនអាចប្រើម្ដងទៀតបានទេ។`,
         `ក្រុមការងារកំពុងរៀបចំផ្ញើតាម ${order.courier} ដោយឥតគិតថ្លៃ។`,
         `សូមទំនាក់ទំនង 060 684 864 បើត្រូវការជំនួយបន្ថែម។`
       ];
-      state.lastThankSpeech = lines.join(" ");
-
-      let cursor = 0;
-      const srt = lines.map((line, idx) => {
-        const dur = Math.max(2.6, Math.min(5.2, line.length * 0.08));
-        const start = formatSrtTime(cursor);
-        cursor += dur;
-        const end = formatSrtTime(cursor);
-        return `${idx + 1}\n${start} --> ${end}\n[Sreymom Voice] ${line}\n`;
-      }).join("\n");
-
-      state.lastSrtText = srt;
-      document.getElementById("khmerThankText").textContent = state.lastThankSpeech;
-      document.getElementById("srtOutput").textContent = srt;
     }
 
-    function speakSreymomVoice() {
-      if (!("speechSynthesis" in window)) return showToast("Browser មិនគាំទ្រ Voice");
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(state.lastThankSpeech || "សូមអរគុណដែលបានគាំទ្រឡេទឹកអប់ស្នេហ៍។");
-      const voices = window.speechSynthesis.getVoices();
-      const kmVoice = voices.find((v) => /km/i.test(v.lang)) || voices.find((v) => /female|woman|zira|samantha/i.test(v.name));
-      if (kmVoice) u.voice = kmVoice;
-      u.lang = "km-KH";
-      u.pitch = 1.18;
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
-      showToast("🎙️ កំពុងអានសារអរគុណ (Sreymom Voice)");
+    let voiceTimerId = null;
+    let voiceCancelled = false;
+
+    function stopSreymomVoice() {
+      voiceCancelled = true;
+      if (voiceTimerId) {
+        clearTimeout(voiceTimerId);
+        voiceTimerId = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
     }
 
-    async function copySrtText() {
-      try { await navigator.clipboard.writeText(state.lastSrtText); showToast("បានចម្លង SRT"); }
-      catch (_) { showToast("មិនអាចចម្លង SRT"); }
+    function playSoftChime(stepIndex) {
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return;
+      try {
+        audioCtx = audioCtx || new AudioClass();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const notes = [523.25, 659.25, 783.99, 880];
+        const freq = notes[stepIndex % notes.length];
+        const t = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.018, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(t);
+        o.stop(t + 0.24);
+      } catch (_) {}
     }
 
-    function downloadSrtFile() {
-      const blob = new Blob([state.lastSrtText], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "sneh-thank-you-sreymom.srt";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("បានទាញយក .SRT");
+    function playSreymomVoiceSynced(lines) {
+      stopSreymomVoice();
+      const list = Array.isArray(lines) && lines.length
+        ? lines
+        : ["សូមថ្លែងអំណរគុណដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។"];
+      state.lastVoiceLines = list;
+      voiceCancelled = false;
+
+      const lineEl = document.getElementById("liveSubLine");
+      const meterEl = document.getElementById("liveSubMeter");
+      const canSpeak = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+      const voices = canSpeak ? (window.speechSynthesis.getVoices() || []) : [];
+      const preferredVoice =
+        voices.find((v) => /km/i.test(v.lang)) ||
+        voices.find((v) => /female|woman|samantha|zira|google/i.test(v.name)) ||
+        null;
+
+      let idx = 0;
+
+      const step = () => {
+        if (voiceCancelled) return;
+        if (idx >= list.length) {
+          if (meterEl) meterEl.textContent = "✓ ចប់ការនិយាយ";
+          return;
+        }
+
+        const text = list[idx];
+        const currentIdx = idx;
+        playSoftChime(currentIdx);
+
+        if (lineEl) {
+          lineEl.style.opacity = "0";
+          lineEl.style.transform = "translateY(4px)";
+          requestAnimationFrame(() => {
+            lineEl.textContent = text;
+            lineEl.style.opacity = "1";
+            lineEl.style.transform = "translateY(0)";
+          });
+        }
+        if (meterEl) meterEl.textContent = `🎙️ ស្រីមុំកំពុងនិយាយ (${currentIdx + 1}/${list.length})`;
+
+        const fallbackMs = Math.max(2600, Math.min(5400, text.length * 85));
+        let movedNext = false;
+        const goNext = () => {
+          if (movedNext || voiceCancelled) return;
+          movedNext = true;
+          if (voiceTimerId) { clearTimeout(voiceTimerId); voiceTimerId = null; }
+          idx += 1;
+          voiceTimerId = setTimeout(step, 260);
+        };
+
+        voiceTimerId = setTimeout(goNext, fallbackMs);
+
+        if (canSpeak) {
+          try {
+            const u = new SpeechSynthesisUtterance(text);
+            if (preferredVoice) u.voice = preferredVoice;
+            u.lang = "km-KH";
+            u.pitch = 1.22;
+            u.rate = 0.96;
+            u.onend = goNext;
+            u.onerror = goNext;
+            window.speechSynthesis.speak(u);
+          } catch (_) {}
+        }
+      };
+
+      step();
+    }
+
+    function replaySreymomVoice() {
+      playSreymomVoiceSynced(state.lastVoiceLines);
     }
 
     function initQr3dTilt() {
@@ -1006,6 +1089,7 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+      if (id === "thankModal") stopSreymomVoice();
       playTone(460, 0.07, 0.015, "sine");
     }
 
@@ -1140,7 +1224,6 @@
         const compressedSlip = await compressImageFile(state.slipFile, 800, 0.72);
         let sent = false;
 
-        // 1) Try Cloudflare Worker with 12s timeout
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 12000);
         try {
@@ -1161,13 +1244,9 @@
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok) sent = true;
-        } catch (_) {
-          // Worker timed out or unreachable -> fallback to Telegram sendPhoto
-        } finally {
-          clearTimeout(timer);
-        }
+        } catch (_) {}
+        finally { clearTimeout(timer); }
 
-        // 2) Direct Telegram fallback so orders never stall
         if (!sent) {
           await sendDirectTelegramPhoto(compressedSlip, caption);
         }
@@ -1186,7 +1265,7 @@
           time: new Date().toLocaleString("km-KH")
         };
         saveOrderToHistory(orderRecord);
-        buildKhmerThankYouAndSrt(orderRecord);
+        const voiceLines = buildVoiceLines(orderRecord);
 
         state.slipFile = null;
         document.getElementById("slipFile").value = "";
@@ -1206,7 +1285,7 @@
           `Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
           `My QR ABA • សរុប: $${expected}`;
         document.getElementById("thankModal").classList.add("open");
-        speakSreymomVoice();
+        playSreymomVoiceSynced(voiceLines);
         playTone(587.33, 0.14, 0.028, "triangle");
       } catch (err) {
         alert(err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
