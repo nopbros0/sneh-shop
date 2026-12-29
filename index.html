@@ -210,20 +210,19 @@
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
 
-    .paid-check-box {
+    .autopay-box {
       margin-top: 12px; text-align: left;
-      background: rgba(14, 7, 19, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 7, 19, 0.8); border: 1px solid rgba(244, 114, 182, 0.32);
       border-radius: 14px; padding: 12px;
     }
-    .paid-check-box label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-    .paid-check-box input {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16); background: #130b16; color: #fff; font-size: 14px;
+    .autopay-box label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .autopay-box input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: #130b16; color: #fff; font-size: 13.5px;
     }
-    .pay-warn { font-size: 12px; color: var(--danger); margin-top: 6px; font-weight: 600; display: none; }
-    .pay-warn.show { display: block; }
-    .pay-ok { font-size: 12px; color: var(--green); margin-top: 6px; font-weight: 600; display: none; }
-    .pay-ok.show { display: block; }
+    .autopay-status { margin-top: 8px; font-size: 12.5px; color: var(--gold); font-weight: 600; }
+    .autopay-status.ok { color: var(--green); }
+    .autopay-status.err { color: var(--danger); }
 
     .slip-box {
       margin-top: 12px; border: 1.5px dashed rgba(245, 208, 138, 0.65);
@@ -431,27 +430,27 @@
       <div class="field">
         <label for="payMethod">វិធីទូទាត់ប្រាក់</label>
         <select id="payMethod" onchange="toggleQR()">
-          <option value="ABA KHQR">ABA KHQR (បញ្ជាក់ចំនួនប្រាក់ &amp; Screenshot)</option>
+          <option value="BAKONG_AUTO">Bakong KHQR Auto Pay (MD5)</option>
+          <option value="ABA_MANUAL">ABA KHQR (Screenshot Backup)</option>
           <option value="COD">Cash on Delivery</option>
         </select>
       </div>
 
       <div class="qr-wrapper" id="qrBox">
         <div class="qr-amount-banner" id="qrAmountBanner">💳 សូមបាញ់ប្រាក់ឱ្យត្រូវ៖ $15</div>
-        <div class="qr-card"><img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" /></div>
-        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចបញ្ជាក់ទឹកប្រាក់ដែលបានបាញ់ និងភ្ជាប់ Screenshot</div>
+        <div class="qr-card"><img src="aba-qr.png.JPEG" alt="KHQR BROS NOP" /></div>
+        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចបញ្ជាក់ MD5 ឬភ្ជាប់ Screenshot តាមជម្រើស</div>
         <button class="btn-copy" type="button" id="copyAmountBtn" onclick="copyExpectedAmount()">
           Copy តម្លៃត្រូវបាញ់ ($15)
         </button>
 
-        <div class="paid-check-box">
-          <label for="paidAmount">បញ្ជាក់ទឹកប្រាក់ដែលបានបាញ់ (USD) *</label>
-          <input id="paidAmount" type="number" min="0" step="0.01" placeholder="ឧ. 25" oninput="syncOrderButtonState()" />
-          <div class="pay-warn" id="payWarn">⚠️ ទឹកប្រាក់មិនគ្រប់! កុំឱ្យទិញ ២ ប្រអប់ ($25) តែបាញ់ $15</div>
-          <div class="pay-ok" id="payOk">✓ ទឹកប្រាក់ត្រូវតាមការកម្ម៉ង់</div>
+        <div class="autopay-box" id="autoPayBox">
+          <label for="bakongMd5">Bakong Transaction MD5 (សម្រាប់ Auto Pay)</label>
+          <input id="bakongMd5" type="text" placeholder="បញ្ចូល MD5 ពី Dynamic KHQR" oninput="syncOrderButtonState()" />
+          <div class="autopay-status" id="autoPayStatus">រង់ចាំបញ្ចូល MD5 ដើម្បីឆែក Auto Pay</div>
         </div>
 
-        <div class="slip-box" id="slipBox">
+        <div class="slip-box" id="slipBox" style="display:none;">
           <label class="slip-label" for="slipFile">📸 ភ្ជាប់រូប Screenshot ទូទាត់ *</label>
           <input id="slipFile" type="file" accept="image/*" style="display:none;" onchange="handleSlipChange(this)" />
           <div class="slip-status" id="slipStatus">ចាំបាច់ត្រូវភ្ជាប់រូប Screenshot ទើបអាចបញ្ជាទិញបាន</div>
@@ -465,12 +464,12 @@
       <div class="sum-row"><span>Rosy Violet</span><span id="sumRosy">1 ប្រអប់</span></div>
       <div class="sum-row"><span>Black Vanilla</span><span id="sumVanilla">0 ប្រអប់</span></div>
       <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express</span></div>
-      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip" style="color:var(--gold);">ត្រូវការភ្ជាប់</span></div>
+      <div class="sum-row"><span>ស្ថានភាពទូទាត់</span><span id="sumPayState" style="color:var(--gold);">រង់ចាំ</span></div>
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
       <button class="btn-order" id="submitBtn" type="button" onclick="openConfirmModal()">
-        📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន
+        បញ្ជាក់ការកម្ម៉ង់ទិញ ✅
       </button>
     </section>
 
@@ -484,7 +483,7 @@
     <div class="modal-box">
       <div class="modal-icon">🧾</div>
       <h3 style="color:var(--gold);">ពិនិត្យ និងបញ្ជាក់ការកម្ម៉ង់</h3>
-      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ ទឹកប្រាក់ និង Screenshot មុនផ្ញើ៖</p>
+      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និងវិធីទូទាត់មុនផ្ញើ៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
       <div class="trust-note">
         🛡️ ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) • ក្រុមការងារនឹងទាក់ទងបញ្ជាក់មុនដឹក។
@@ -492,7 +491,7 @@
       <button class="btn-order" id="finalSendBtn" type="button" onclick="submitOrderFinal()">
         យល់ព្រម &amp; ផ្ញើកម្ម៉ង់ 🚀
       </button>
-      <button class="btn-ghost" type="button" onclick="closeModal('confirmModal')">ត្រឡប់ទៅកែប្រែ</button>
+      <button class="btn-ghost" type="button" onclick="closeConfirmAndStopPoll()">ត្រឡប់ទៅកែប្រែ</button>
     </div>
   </div>
 
@@ -504,7 +503,7 @@
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
       <div class="modal-summary" id="modalSummary"></div>
       <div class="trust-note">
-        ✅ វិក្កយបត្រ និង Screenshot បានផ្ញើរួចរាល់ • 📞 <strong>060 684 864</strong>
+        ✅ វិក្កយបត្របានផ្ញើទៅក្រុមការងារ • 📞 <strong>060 684 864</strong>
       </div>
       <a class="btn-order" style="display:block;text-align:center;" href="tel:060684864">📞 ហៅទៅ 060 684 864</a>
       <button class="btn-ghost" type="button" onclick="closeModal('thankModal')">បិទផ្ទាំង</button>
@@ -513,7 +512,8 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
+    // ដាក់ URL Cloudflare Worker របស់អ្នកនៅទីនេះ (កុំដាក់ BOT_TOKEN ក្នុង HTML)
+    const WORKER_URL = "https://sneh-pay-verify.<your-subdomain>.workers.dev";
     const GROUP_ID = "-5370509492";
 
     const state = {
@@ -524,12 +524,15 @@
       slipFile: null
     };
 
+    let pollTimer = null;
+
     window.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('input[type="tel"], input[name*="phone" i], input[id*="phone" i]').forEach((el) => {
         el.removeAttribute("placeholder");
         el.placeholder = "";
       });
-      syncOrderButtonState();
+      toggleQR();
+      updateSummary();
     });
 
     // Soft SFX
@@ -636,71 +639,65 @@
       return calcPricing(state.rosy + state.vanilla).total;
     }
 
-    function isAmountValid() {
+    function toggleQR() {
+      clearInterval(pollTimer);
       const pay = document.getElementById("payMethod").value;
-      if (pay !== "ABA KHQR") return true;
-      const expected = getExpectedTotal();
-      if (expected === 0) return false;
-      const paidVal = parseFloat(document.getElementById("paidAmount").value);
-      return !Number.isNaN(paidVal) && paidVal >= expected;
+      const qrBox = document.getElementById("qrBox");
+      const autoPayBox = document.getElementById("autoPayBox");
+      const slipBox = document.getElementById("slipBox");
+
+      qrBox.style.display = pay === "COD" ? "none" : "block";
+      autoPayBox.style.display = pay === "BAKONG_AUTO" ? "block" : "none";
+      slipBox.style.display = pay === "ABA_MANUAL" ? "block" : "none";
+      syncOrderButtonState();
     }
 
     function syncOrderButtonState() {
       const pay = document.getElementById("payMethod").value;
       const expected = getExpectedTotal();
-      const paidRaw = document.getElementById("paidAmount").value.trim();
-      const paidVal = parseFloat(paidRaw);
+      const md5 = document.getElementById("bakongMd5").value.trim();
+      const btn = document.getElementById("submitBtn");
+      const sumPayState = document.getElementById("sumPayState");
 
       document.getElementById("qrAmountBanner").textContent = `💳 សូមបាញ់ប្រាក់ឱ្យត្រូវ៖ $${expected}`;
       document.getElementById("copyAmountBtn").textContent = `Copy តម្លៃត្រូវបាញ់ ($${expected})`;
 
-      const warnEl = document.getElementById("payWarn");
-      const okEl = document.getElementById("payOk");
-      const amountOk = isAmountValid();
-
-      if (pay === "ABA KHQR" && paidRaw !== "" && !amountOk) {
-        warnEl.textContent = `⚠️ ទឹកប្រាក់មិនគ្រប់! កម្ម៉ង់នេះត្រូវបាញ់ $${expected} (មិនអាចបាញ់តិចជាងនេះទេ)`;
-        warnEl.classList.add("show");
-        okEl.classList.remove("show");
-      } else if (pay === "ABA KHQR" && amountOk) {
-        warnEl.classList.remove("show");
-        okEl.textContent = `✓ បានបញ្ជាក់ទឹកប្រាក់ $${paidVal}`;
-        okEl.classList.add("show");
-      } else {
-        warnEl.classList.remove("show");
-        okEl.classList.remove("show");
+      if (expected === 0) {
+        btn.disabled = true;
+        btn.textContent = "សូមជ្រើសរើសចំនួនប្រអប់";
+        sumPayState.textContent = "មិនទាន់ជ្រើស";
+        return;
       }
 
-      const btn = document.getElementById("submitBtn");
-      const slipBox = document.getElementById("slipBox");
-      const sumSlip = document.getElementById("sumSlip");
-
-      if (pay === "ABA KHQR") {
-        if (!amountOk) {
+      if (pay === "BAKONG_AUTO") {
+        if (!md5) {
           btn.disabled = true;
-          btn.textContent = `💳 បញ្ជាក់ទឹកប្រាក់ឱ្យគ្រប់ $${expected}`;
-        } else if (!state.slipFile) {
-          btn.disabled = true;
-          btn.textContent = "📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន";
+          btn.textContent = "🔑 បញ្ចូល Bakong MD5 ជាមុនសិន";
+          sumPayState.textContent = "រង់ចាំ MD5";
+          sumPayState.style.color = "var(--gold)";
         } else {
           btn.disabled = false;
           btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+          sumPayState.textContent = "ត្រៀមឆែក MD5";
+          sumPayState.style.color = "var(--green)";
         }
-
-        if (state.slipFile) {
-          slipBox?.classList.add("is-ready");
-          sumSlip.textContent = "ភ្ជាប់រួច ✓";
-          sumSlip.style.color = "var(--green)";
+      } else if (pay === "ABA_MANUAL") {
+        if (!state.slipFile) {
+          btn.disabled = true;
+          btn.textContent = "📸 ភ្ជាប់រូប Screenshot ជាមុនសិន";
+          sumPayState.textContent = "ត្រូវការ Slip";
+          sumPayState.style.color = "var(--gold)";
         } else {
-          slipBox?.classList.remove("is-ready");
-          sumSlip.textContent = "ត្រូវការភ្ជាប់";
-          sumSlip.style.color = "var(--gold)";
+          btn.disabled = false;
+          btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+          sumPayState.textContent = "Slip រួច ✓";
+          sumPayState.style.color = "var(--green)";
         }
       } else {
-        btn.disabled = expected === 0;
+        btn.disabled = false;
         btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
-        sumSlip.textContent = "COD (មិនទាមទារ)";
-        sumSlip.style.color = "var(--text-muted)";
+        sumPayState.textContent = "COD";
+        sumPayState.style.color = "var(--text-muted)";
       }
     }
 
@@ -714,10 +711,12 @@
       const file = input.files && input.files[0];
       const status = document.getElementById("slipStatus");
       const preview = document.getElementById("slipPreview");
+      const box = document.getElementById("slipBox");
       if (!file) {
         state.slipFile = null;
         status.textContent = "ចាំបាច់ត្រូវភ្ជាប់រូប Screenshot ទើបអាចបញ្ជាទិញបាន";
         status.classList.remove("ok");
+        box.classList.remove("is-ready");
         preview.classList.remove("show");
         syncOrderButtonState();
         return;
@@ -725,14 +724,11 @@
       state.slipFile = file;
       status.textContent = "ភ្ជាប់រូបរួចរាល់ ✓ (" + file.name + ")";
       status.classList.add("ok");
+      box.classList.add("is-ready");
       const reader = new FileReader();
-      reader.onload = (e) => {
-        preview.src = e.target.result;
-        preview.classList.add("show");
-      };
+      reader.onload = (e) => { preview.src = e.target.result; preview.classList.add("show"); };
       reader.readAsDataURL(file);
       syncOrderButtonState();
-      playTone(680, 0.09, 0.02, "triangle");
     }
 
     let toastTimer = null;
@@ -757,6 +753,7 @@
     }
 
     function changeQty(key, delta) {
+      clearInterval(pollTimer);
       state[key] = Math.max(0, state[key] + delta);
       updateSummary();
       playTone(delta > 0 ? 580 : 420, 0.07, 0.018, "sine");
@@ -770,29 +767,19 @@
       playTone(540, 0.07, 0.018, "sine");
     }
 
-    function toggleQR() {
-      const pay = document.getElementById("payMethod").value;
-      document.getElementById("qrBox").style.display = pay === "ABA KHQR" ? "block" : "none";
-      syncOrderButtonState();
-    }
-
     function openConfirmModal() {
       const totalQty = state.rosy + state.vanilla;
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
+      const md5 = document.getElementById("bakongMd5").value.trim();
       const expected = getExpectedTotal();
-      const paidVal = parseFloat(document.getElementById("paidAmount").value);
 
       if (totalQty === 0) return showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
       if (!name || !phone || !address) return showToast("សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន");
-      if (pay === "ABA KHQR" && !isAmountValid()) {
-        return showToast(`⚠️ ទឹកប្រាក់មិនគ្រប់! ត្រូវបាញ់ $${expected}`);
-      }
-      if (pay === "ABA KHQR" && !state.slipFile) {
-        return showToast("📸 ភ្ជាប់រូប Screenshot ទូទាត់ ហើយទើបអាចបញ្ជាការទិញបាន");
-      }
+      if (pay === "BAKONG_AUTO" && !md5) return showToast("សូមបញ្ចូល Bakong MD5 ជាមុនសិន");
+      if (pay === "ABA_MANUAL" && !state.slipFile) return showToast("📸 ភ្ជាប់រូប Screenshot ជាមុនសិន");
 
       document.getElementById("confirmSummary").textContent =
         `👤 ឈ្មោះ: ${name}\n` +
@@ -801,10 +788,9 @@
         `📍 អាសយដ្ឋាន: ${address}\n` +
         (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "🗺️ ផែនទី: មិនទាន់បញ្ជាក់\n") +
         `🧴 Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
-        `💳 ទូទាត់: ${pay}\n` +
-        (pay === "ABA KHQR" ? `💵 ត្រូវបាញ់: $${expected} | បានបញ្ជាក់: $${paidVal}\n` : "") +
-        `📸 Screenshot: ${state.slipFile ? state.slipFile.name : "គ្មាន (COD)"}\n` +
-        `💰 សរុប: $${expected} (ដឹកឥតគិតថ្លៃ)`;
+        `💳 វិធីទូទាត់: ${pay}\n` +
+        (pay === "BAKONG_AUTO" ? `🔑 MD5: ${md5}\n` : "") +
+        `💰 សរុបត្រូវបង់: $${expected} (ដឹកឥតគិតថ្លៃ)`;
 
       document.getElementById("confirmModal").classList.add("open");
     }
@@ -814,84 +800,148 @@
       playTone(460, 0.07, 0.015, "sine");
     }
 
+    function closeConfirmAndStopPoll() {
+      clearInterval(pollTimer);
+      const sendBtn = document.getElementById("finalSendBtn");
+      sendBtn.disabled = false;
+      sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
+      closeModal("confirmModal");
+    }
+
+    async function startBakongAutoPay(orderPayload, md5, onPaid) {
+      clearInterval(pollTimer);
+      const statusEl = document.getElementById("autoPayStatus");
+      const startedAt = Date.now();
+      const maxMs = 10 * 60 * 1000;
+
+      const tick = async () => {
+        if (Date.now() - startedAt > maxMs) {
+          clearInterval(pollTimer);
+          statusEl.textContent = "QR ផុតកំណត់ — សូមបង្កើត MD5 ថ្មី";
+          statusEl.className = "autopay-status err";
+          const sendBtn = document.getElementById("finalSendBtn");
+          sendBtn.disabled = false;
+          sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
+          return;
+        }
+        try {
+          const checkRes = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "check",
+              md5,
+              rosy: orderPayload.rosy,
+              vanilla: orderPayload.vanilla
+            })
+          });
+          const checkData = await checkRes.json();
+          if (!checkData.ok || !checkData.paid) {
+            statusEl.textContent = `កំពុងរង់ចាំការទូទាត់ $${checkData.expectedAmount || getExpectedTotal()}...`;
+            statusEl.className = "autopay-status";
+            return;
+          }
+
+          clearInterval(pollTimer);
+          statusEl.textContent = "បានទូទាត់រួច ✓ កំពុងបញ្ជាក់វិក្កយបត្រ...";
+          statusEl.className = "autopay-status ok";
+
+          const confirmRes = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "confirm", md5, groupId: GROUP_ID, ...orderPayload })
+          });
+          const confirmData = await confirmRes.json();
+          if (confirmRes.ok && confirmData.ok) {
+            onPaid(confirmData);
+          } else {
+            throw new Error(confirmData.error || "មិនអាចបញ្ជាក់ការទូទាត់បានទេ");
+          }
+        } catch (err) {
+          statusEl.textContent = err.message || "កំពុងព្យាយាមឆែកម្ដងទៀត...";
+          statusEl.className = "autopay-status err";
+        }
+      };
+
+      await tick();
+      pollTimer = setInterval(tick, 5000);
+    }
+
     async function submitOrderFinal() {
-      const totalQty = state.rosy + state.vanilla;
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
-      const expected = getExpectedTotal();
-      const paidVal = parseFloat(document.getElementById("paidAmount").value);
+      const md5 = document.getElementById("bakongMd5").value.trim();
 
-      if (pay === "ABA KHQR" && (!isAmountValid() || !state.slipFile)) {
-        closeModal("confirmModal");
-        syncOrderButtonState();
-        return showToast(`⚠️ ត្រូវបាញ់ $${expected} និងភ្ជាប់ Screenshot`);
-      }
+      const orderPayload = {
+        name,
+        phone,
+        address,
+        courier: state.courier,
+        mapLink: state.mapLink,
+        rosy: state.rosy,
+        vanilla: state.vanilla,
+        payMethod: pay
+      };
 
       const sendBtn = document.getElementById("finalSendBtn");
       sendBtn.disabled = true;
-      sendBtn.textContent = "កំពុងផ្ញើ...";
 
-      const code = "#SN-" + Math.floor(100 + Math.random() * 900);
-      const { total, discount } = calcPricing(totalQty);
-      const caption =
-        `🛍️ *ការកម្ម៉ង់ថ្មី ${code}*\n` +
-        `👤 ឈ្មោះ: ${name}\n` +
-        `📞 លេខទូរសព្ទ: ${phone}\n` +
-        `🚚 ដឹកជញ្ជូន: ${state.courier}\n` +
-        `📍 អាសយដ្ឋាន: ${address}\n` +
-        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
-        `━━━━━━━━━━━━━━\n` +
-        `• Rosy Violet: ${state.rosy} ប្រអប់\n` +
-        `• Black Vanilla: ${state.vanilla} ប្រអប់\n` +
-        (discount > 0 ? `🎁 បញ្ចុះតម្លៃ: -$${discount}\n` : "") +
-        `💳 ទូទាត់: ${pay}\n` +
-        (pay === "ABA KHQR" ? `💵 ត្រូវបាញ់: $${total} | បានបញ្ជាក់: $${paidVal}\n` : "") +
-        `💰 *សរុប: $${total}* (ដឹកឥតគិតថ្លៃ)`;
+      if (pay === "BAKONG_AUTO") {
+        sendBtn.textContent = "កំពុងរង់ចាំ Bakong Auto Pay...";
+        startBakongAutoPay(orderPayload, md5, (confirmData) => {
+          closeModal("confirmModal");
+          document.getElementById("modalInvoice").textContent = confirmData.code;
+          document.getElementById("modalSummary").textContent =
+            `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
+            (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
+            `Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
+            `ទូទាត់: Bakong Auto Pay • សរុប: $${confirmData.amount}`;
+          document.getElementById("thankModal").classList.add("open");
+          sendBtn.disabled = false;
+          sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
+          playTone(587.33, 0.14, 0.028, "triangle");
+        });
+        return;
+      }
 
       try {
+        sendBtn.textContent = "កំពុងផ្ញើ...";
         let res;
-        if (state.slipFile) {
-          const formData = new FormData();
-          formData.append("chat_id", GROUP_ID);
-          formData.append("photo", state.slipFile);
-          formData.append("caption", caption);
-          formData.append("parse_mode", "Markdown");
-          res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-            method: "POST",
-            body: formData
-          });
+        if (pay === "ABA_MANUAL" && state.slipFile) {
+          const fd = new FormData();
+          fd.append("action", "manual_confirm");
+          fd.append("groupId", GROUP_ID);
+          fd.append("payload", JSON.stringify(orderPayload));
+          fd.append("slip", state.slipFile);
+          res = await fetch(WORKER_URL, { method: "POST", body: fd });
         } else {
-          res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          res = await fetch(WORKER_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: GROUP_ID, text: caption, parse_mode: "Markdown" })
+            body: JSON.stringify({ action: "cod_confirm", groupId: GROUP_ID, ...orderPayload })
           });
         }
-        if (!res.ok) throw new Error("Telegram failed");
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "បញ្ជូនបរាជ័យ");
 
         closeModal("confirmModal");
-        document.getElementById("modalInvoice").textContent = code;
+        document.getElementById("modalInvoice").textContent = data.code;
         document.getElementById("modalSummary").textContent =
           `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
           (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
           `Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
-          `ទូទាត់: ${pay} • សរុប: $${total}`;
+          `ទូទាត់: ${pay} • សរុប: $${data.amount || getExpectedTotal()}`;
         document.getElementById("thankModal").classList.add("open");
-
         playTone(587.33, 0.14, 0.028, "triangle");
-        setTimeout(() => playTone(783.99, 0.16, 0.024, "sine"), 95);
-        setTimeout(() => playTone(987.77, 0.28, 0.022, "sine"), 190);
-      } catch {
-        alert("មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមសាកល្បងម្ដងទៀត ឬហៅ 060 684 864។");
+      } catch (err) {
+        alert(err.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
       }
     }
-
-    updateSummary();
   </script>
 </body>
 </html>
