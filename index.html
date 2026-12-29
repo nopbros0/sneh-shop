@@ -598,7 +598,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Put your active Cloudflare Worker URL here (keep BOT_TOKEN in Worker Secrets, not in public HTML)
     const WORKER_URL = "https://sneh-pay-verify.nopbros009.workers.dev";
     const GROUP_ID = "-5370509492";
     const OWNER_ID = "1170429001";
@@ -1021,7 +1020,7 @@
       playTone(460, 0.07, 0.015, "sine");
     }
 
-    async function compressImageFile(file, maxWidth = 1024, quality = 0.78) {
+    async function compressImageFile(file, maxWidth = 800, quality = 0.72) {
       if (!file || !file.type.startsWith("image/")) return file;
       return new Promise((resolve) => {
         const img = new Image();
@@ -1094,13 +1093,17 @@
       sendBtn.disabled = true;
       sendBtn.textContent = "កំពុងផ្ញើវិក្កយបត្រ...";
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+
       try {
-        const compressedSlip = await compressImageFile(state.slipFile, 1024, 0.78);
+        const compressedSlip = await compressImageFile(state.slipFile, 800, 0.72);
         const slipBase64 = await fileToDataUrl(compressedSlip);
 
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             action: "manual_confirm",
             groupId: GROUP_ID,
@@ -1160,8 +1163,12 @@
         speakSreymomVoice();
         playTone(587.33, 0.14, 0.028, "triangle");
       } catch (err) {
-        alert(err.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
+        const msg = err?.name === "AbortError"
+          ? "ការផ្ញើលើស 20 វិនាទី (Timeout) — សូមពិនិត្យ Worker ឬសាកម្ដងទៀត។"
+          : (err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
+        alert(msg);
       } finally {
+        clearTimeout(timer);
         sendBtn.disabled = false;
         sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
       }
