@@ -41,7 +41,7 @@
         var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 110px;
+      padding-bottom: 118px;
       line-height: 1.62;
       overflow-x: hidden;
     }
@@ -78,18 +78,34 @@
     }
     .topbar-inner {
       max-width: 560px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand-title { font-size: 20px; font-weight: 700; color: var(--pink-soft); line-height: 1.2; }
-    .brand-sub { font-size: 10.5px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+    .brand-title { font-size: 19px; font-weight: 700; color: var(--pink-soft); line-height: 1.2; }
+    .brand-sub { font-size: 10px; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+    .top-actions { display: inline-flex; align-items: center; gap: 8px; }
     .call-pill {
-      display: inline-flex; align-items: center; gap: 6px; color: #fff; font-weight: 700; font-size: 13px;
-      padding: 8px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px; color: #fff; font-weight: 700; font-size: 12.5px;
+      padding: 7px 12px; border-radius: 999px;
       background: linear-gradient(90deg, var(--purple), var(--pink));
       white-space: nowrap;
     }
+    .my-order-pill {
+      border: 1px solid rgba(245, 208, 138, 0.55);
+      background: var(--gold-soft); color: var(--gold);
+      font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap;
+    }
 
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 20px; position: relative; z-index: 10; }
+
+    /* Visitor & Welcome bar */
+    .stats-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: rgba(34, 19, 41, 0.9); border: 1px solid rgba(244, 114, 182, 0.28);
+      border-radius: 14px; padding: 9px 13px; margin-bottom: 12px; font-size: 12.5px;
+    }
+    .stat-live { color: var(--green); font-weight: 700; }
+    .stat-orders { color: var(--gold); font-weight: 700; }
 
     .welcome-banner {
       background: linear-gradient(135deg, rgba(147, 51, 234, 0.25), rgba(225, 29, 116, 0.22)), var(--card-bg);
@@ -206,50 +222,26 @@
       color: var(--gold); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px;
       font-size: 14px; font-weight: 700;
     }
-    .qr-3d-stage {
-      perspective: 900px;
-      max-width: 270px;
-      margin: 0 auto 12px;
-    }
+    .qr-3d-stage { perspective: 900px; max-width: 260px; margin: 0 auto 12px; }
     .qr-3d-card {
       position: relative;
       background: linear-gradient(155deg, #ffffff 0%, #fff7fc 55%, #f9ecff 100%);
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 18px; padding: 12px;
       border: 1px solid rgba(245, 208, 138, 0.75);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(244, 114, 182, 0.25);
       transform-style: preserve-3d;
-      transition: transform 0.28s ease-out, box-shadow 0.28s ease-out;
+      transition: transform 0.25s ease-out;
       animation: aiQrFloat 5.5s ease-in-out infinite;
       overflow: hidden;
     }
     .qr-3d-card::after {
-      content: "";
-      position: absolute;
-      inset: -60% -40%;
-      background: linear-gradient(
-        115deg,
-        transparent 38%,
-        rgba(255, 255, 255, 0.55) 50%,
-        rgba(245, 208, 138, 0.35) 54%,
-        transparent 66%
-      );
+      content: ""; position: absolute; inset: -60% -40%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, rgba(245, 208, 138, 0.35) 54%, transparent 66%);
       transform: translateX(-65%) rotate(8deg);
-      animation: aiHoloSweep 4.8s ease-in-out infinite;
-      pointer-events: none;
+      animation: aiHoloSweep 4.8s ease-in-out infinite; pointer-events: none;
     }
-    .qr-3d-card img {
-      width: 100%; display: block; border-radius: 11px;
-      transform: translateZ(18px);
-    }
-    .qr-3d-tag {
-      margin-top: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: #4a154b;
-      transform: translateZ(24px);
-    }
+    .qr-3d-card img { width: 100%; display: block; border-radius: 11px; transform: translateZ(18px); }
+    .qr-3d-tag { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #4a154b; transform: translateZ(24px); }
     @keyframes aiQrFloat {
       0%, 100% { transform: rotateX(4deg) rotateY(-6deg) translateY(0px); }
       50% { transform: rotateX(-3deg) rotateY(7deg) translateY(-5px); }
@@ -259,9 +251,7 @@
       45% { opacity: 0.85; }
       85% { transform: translateX(68%) rotate(8deg); opacity: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .qr-3d-card, .qr-3d-card::after { animation: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { .qr-3d-card, .qr-3d-card::after { animation: none !important; } }
 
     .qr-hint { font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
     .btn-copy {
@@ -287,6 +277,32 @@
     }
     .slip-preview.show { display: block; }
 
+    /* My Order 3D UI Section */
+    .my-order-3d-wrap { perspective: 1000px; }
+    .order-3d-card {
+      background: linear-gradient(145deg, rgba(46, 22, 58, 0.96), rgba(22, 12, 30, 0.96));
+      border: 1px solid rgba(245, 208, 138, 0.35);
+      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease;
+    }
+    .order-3d-card:hover { transform: translateY(-3px) rotateX(2deg); }
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .order-code { font-weight: 700; color: var(--gold); font-size: 14.5px; }
+    .order-status-pill {
+      font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .track-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 8px;
+    }
+    .track-step {
+      text-align: center; font-size: 10.5px; padding: 6px 4px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid transparent;
+    }
+    .track-step.done { color: var(--green); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); font-weight: 700; }
+
     .sum-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 7px; }
     .sum-row.discount { color: var(--green); font-weight: 600; }
     .sum-total {
@@ -305,6 +321,10 @@
       width: 100%; margin-top: 8px; border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent; color: var(--text-muted); border-radius: 12px; padding: 11px;
       font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-mini {
+      border: 1px solid rgba(244, 114, 182, 0.4); background: rgba(225, 29, 116, 0.16);
+      color: #fff; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .sneh-sound-btn {
@@ -329,7 +349,8 @@
     .modal-bg.open { display: flex; }
     .modal-box {
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
-      max-width: 430px; width: 100%; padding: 24px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-width: 460px; width: 100%; max-height: 88vh; overflow-y: auto;
+      padding: 22px 18px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .modal-icon { font-size: 38px; margin-bottom: 6px; }
     .modal-box h3 { color: var(--green); font-size: 20px; margin-bottom: 8px; }
@@ -342,6 +363,12 @@
       text-align: left; background: rgba(14, 7, 19, 0.7); border-radius: 12px;
       padding: 12px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; white-space: pre-line;
     }
+    .srt-box {
+      text-align: left; background: #0f0714; border: 1px solid rgba(245, 208, 138, 0.35);
+      border-radius: 12px; padding: 10px; font-size: 11.5px; color: #fde68a;
+      white-space: pre-wrap; margin-bottom: 10px; max-height: 150px; overflow-y: auto;
+    }
+    .srt-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .trust-note {
       background: var(--green-soft); border: 1px solid rgba(52, 211, 153, 0.35);
       color: #d1fae5; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; text-align: left; margin-bottom: 10px;
@@ -358,11 +385,19 @@
         <div class="brand-title">ឡេទឹកអប់ស្នេហ៍</div>
         <div class="brand-sub">SNEH PERFUME LOTION</div>
       </div>
-      <a class="call-pill" href="tel:060684864">📞 060 684 864</a>
+      <div class="top-actions">
+        <button class="my-order-pill" type="button" onclick="openMyOrdersModal()">📦 My Order</button>
+        <a class="call-pill" href="tel:060684864">📞 060 684 864</a>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
+    <div class="stats-strip">
+      <span class="stat-live" id="visitorCountText">👁️ អ្នកចូលមើល: កំពុងរាប់...</span>
+      <span class="stat-orders" id="savedOrdersCountText">🧾 កម្ម៉ង់របស់ខ្ញុំ: 0</span>
+    </div>
+
     <div class="welcome-banner">
       <div class="welcome-title">❄️ សូមស្វាគមន៍មកកាន់ ឡេទឹកអប់ស្នេហ៍!</div>
       <div class="welcome-text">
@@ -536,14 +571,31 @@
     <div class="modal-box">
       <div class="modal-icon">💖</div>
       <h3>សូមថ្លែងអំណរគុណ!</h3>
-      <p>វិក្កយបត្ររបស់លោកអ្នកត្រូវបានផ្ញើទៅក្រុមការងាររួចហើយ។</p>
+      <p id="khmerThankText"></p>
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
       <div class="modal-summary" id="modalSummary"></div>
-      <div class="trust-note">
-        ✅ ផ្ញើចូល Telegram Group រួច • 📞 <strong>060 684 864</strong>
+
+      <div class="srt-actions">
+        <button class="btn-mini" type="button" onclick="speakSreymomVoice()">🎙️ Sreymom Voice</button>
+        <button class="btn-mini" type="button" onclick="copySrtText()">📋 Copy SRT</button>
+        <button class="btn-mini" type="button" onclick="downloadSrtFile()">⬇️ .SRT</button>
       </div>
-      <a class="btn-order" style="display:block;text-align:center;" href="tel:060684864">📞 ហៅទៅ 060 684 864</a>
+      <div class="srt-box" id="srtOutput"></div>
+
+      <button class="btn-order" type="button" onclick="closeModal('thankModal'); openMyOrdersModal();">
+        🚚 តាមដានការដឹកជញ្ជូន (My Order)
+      </button>
       <button class="btn-ghost" type="button" onclick="closeModal('thankModal')">បិទផ្ទាំង</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="myOrdersModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-icon">📦</div>
+      <h3 style="color:var(--gold);">My Order &amp; History</h3>
+      <p>តាមដានស្ថានភាពដឹកជញ្ជូនឥវ៉ាន់របស់អ្នក (3D Animation UI)</p>
+      <div class="my-order-3d-wrap" id="myOrdersList"></div>
+      <button class="btn-ghost" type="button" onclick="closeModal('myOrdersModal')">បិទផ្ទាំង</button>
     </div>
   </div>
 
@@ -551,13 +603,17 @@
   <script>
     const WORKER_URL = "https://sneh-pay-verify.nopbros009.workers.dev";
     const GROUP_ID = "-5370509492";
+    const ORDERS_STORAGE_KEY = "sneh_my_orders_v1";
+    const VISITOR_STORAGE_KEY = "sneh_visitor_count_v1";
 
     const state = {
       rosy: 1,
       vanilla: 0,
       courier: "J&T Express",
       mapLink: "",
-      slipFile: null
+      slipFile: null,
+      lastSrtText: "",
+      lastThankSpeech: ""
     };
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -567,13 +623,161 @@
       });
       updateSummary();
       initQr3dTilt();
+      trackVisitorCount();
+      renderOrdersBadge();
     });
+
+    // Visitor counter (Worker if supported, fallback localStorage)
+    async function trackVisitorCount() {
+      const el = document.getElementById("visitorCountText");
+      let count = Number(localStorage.getItem(VISITOR_STORAGE_KEY) || "128");
+      if (!sessionStorage.getItem("sneh_counted_session")) {
+        count += 1;
+        localStorage.setItem(VISITOR_STORAGE_KEY, String(count));
+        sessionStorage.setItem("sneh_counted_session", "1");
+      }
+      el.textContent = `👁️ អ្នកចូលមើល: ${count.toLocaleString()}`;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "visit" })
+        });
+        const data = await res.json();
+        if (res.ok && data && typeof data.visits === "number") {
+          el.textContent = `👁️ អ្នកចូលមើល: ${data.visits.toLocaleString()}`;
+        }
+      } catch (_) {}
+    }
+
+    // Order History + Tracking
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || "[]"); }
+      catch (_) { return []; }
+    }
+    function saveOrderToHistory(order) {
+      const list = getOrders();
+      list.unshift(order);
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+      renderOrdersBadge();
+    }
+    function advanceOrderStep(code) {
+      const stages = ["បានទទួល", "វេចខ្ចប់", "កំពុងដឹក", "ដឹកដល់"];
+      const list = getOrders().map((o) => {
+        if (o.code !== code) return o;
+        const nextStep = Math.min(stages.length - 1, (o.step || 0) + 1);
+        return { ...o, step: nextStep, statusLabel: stages[nextStep] };
+      });
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+      openMyOrdersModal();
+    }
+    function renderOrdersBadge() {
+      const count = getOrders().length;
+      document.getElementById("savedOrdersCountText").textContent = `🧾 កម្ម៉ង់របស់ខ្ញុំ: ${count}`;
+    }
+
+    function openMyOrdersModal() {
+      const list = getOrders();
+      const wrap = document.getElementById("myOrdersList");
+      const stages = ["បានទទួល", "វេចខ្ចប់", "កំពុងដឹក", "ដឹកដល់"];
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="modal-summary">មិនទាន់មានប្រវត្តិកម្ម៉ង់នៅឡើយទេ។</div>`;
+      } else {
+        wrap.innerHTML = list.map((o) => {
+          const step = Number(o.step || 0);
+          return `
+            <div class="order-3d-card">
+              <div class="order-top">
+                <span class="order-code">${o.code}</span>
+                <span class="order-status-pill">${stages[step] || "បានទទួល"}</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);text-align:left;">
+                🧴 Rosy: ${o.rosy} | Vanilla: ${o.vanilla} • 💰 $${o.amount}<br/>
+                🚚 ${o.courier} • 🕒 ${o.time || ""}
+              </div>
+              <div class="track-steps">
+                ${stages.map((label, idx) => `<div class="track-step ${idx <= step ? "done" : ""}">${label}</div>`).join("")}
+              </div>
+              <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;">
+                ${o.mapLink ? `<a class="btn-mini" href="${o.mapLink}" target="_blank" rel="noopener">🗺️ ផែនទី</a>` : `<span></span>`}
+                <button class="btn-mini" type="button" onclick="advanceOrderStep('${o.code}')">↻ អាប់ដេតស្ថានភាព</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("myOrdersModal").classList.add("open");
+    }
+
+    // Khmer Thank-You + SRT Generator (Sreymom voice style)
+    function formatSrtTime(sec) {
+      const ms = Math.floor((sec % 1) * 1000);
+      const total = Math.floor(sec);
+      const h = String(Math.floor(total / 3600)).padStart(2, "0");
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      return `${h}:${m}:${s},${String(ms).padStart(3, "0")}`;
+    }
+
+    function buildKhmerThankYouAndSrt(order) {
+      const lines = [
+        `សូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅដល់ ${order.name} ដែលបានគាំទ្រ ឡេទឹកអប់ស្នេហ៍។`,
+        `វិក្កយបត្រលេខ ${order.code} សរុប $${order.amount} ត្រូវបានទទួលរួចរាល់។`,
+        `ក្រុមការងារកំពុងរៀបចំផ្ញើតាម ${order.courier} ដោយឥតគិតថ្លៃ។`,
+        `សូមទំនាក់ទំនង 060 684 864 បើត្រូវការជំនួយបន្ថែម។`
+      ];
+      state.lastThankSpeech = lines.join(" ");
+
+      let cursor = 0;
+      const srt = lines.map((line, idx) => {
+        const dur = Math.max(2.6, Math.min(5.2, line.length * 0.08));
+        const start = formatSrtTime(cursor);
+        cursor += dur;
+        const end = formatSrtTime(cursor);
+        return `${idx + 1}\n${start} --> ${end}\n[Sreymom Voice] ${line}\n`;
+      }).join("\n");
+
+      state.lastSrtText = srt;
+      document.getElementById("khmerThankText").textContent = state.lastThankSpeech;
+      document.getElementById("srtOutput").textContent = srt;
+    }
+
+    function speakSreymomVoice() {
+      if (!("speechSynthesis" in window)) return showToast("Browser មិនគាំទ្រ Voice");
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(state.lastThankSpeech || "សូមអរគុណដែលបានគាំទ្រឡេទឹកអប់ស្នេហ៍។");
+      const voices = window.speechSynthesis.getVoices();
+      const kmVoice = voices.find((v) => /km/i.test(v.lang)) || voices.find((v) => /female|woman|zira|samantha/i.test(v.name));
+      if (kmVoice) u.voice = kmVoice;
+      u.lang = "km-KH";
+      u.pitch = 1.18;
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+      showToast("🎙️ កំពុងអានសារអរគុណ (Sreymom Voice)");
+    }
+
+    async function copySrtText() {
+      try { await navigator.clipboard.writeText(state.lastSrtText); showToast("បានចម្លង SRT"); }
+      catch (_) { showToast("មិនអាចចម្លង SRT"); }
+    }
+
+    function downloadSrtFile() {
+      const blob = new Blob([state.lastSrtText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sneh-thank-you-sreymom.srt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("បានទាញយក .SRT");
+    }
 
     // Interactive 3D tilt for My QR ABA
     function initQr3dTilt() {
       const card = document.getElementById("qr3dCard");
       if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const reset = () => { card.style.transform = ""; };
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
@@ -582,7 +786,7 @@
         card.style.transform = `rotateX(${(-y * 18).toFixed(2)}deg) rotateY(${(x * 20).toFixed(2)}deg) scale(1.02)`;
       });
       card.addEventListener("pointerleave", () => {
-        reset();
+        card.style.transform = "";
         card.style.animation = "";
       });
     }
@@ -804,11 +1008,10 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
+      const expected = getExpectedTotal();
 
       const payload = {
-        name,
-        phone,
-        address,
+        name, phone, address,
         courier: state.courier,
         mapLink: state.mapLink,
         rosy: state.rosy,
@@ -832,14 +1035,31 @@
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.error || "បញ្ជូនបរាជ័យ");
 
+        const code = data.code || ("#SN-" + Math.floor(100 + Math.random() * 900));
+        const amount = data.amount || expected;
+
+        const orderRecord = {
+          code, name, phone, address,
+          courier: state.courier,
+          mapLink: state.mapLink,
+          rosy: state.rosy,
+          vanilla: state.vanilla,
+          amount,
+          step: 0,
+          time: new Date().toLocaleString("km-KH")
+        };
+        saveOrderToHistory(orderRecord);
+        buildKhmerThankYouAndSrt(orderRecord);
+
         closeModal("confirmModal");
-        document.getElementById("modalInvoice").textContent = data.code || "#SN-OK";
+        document.getElementById("modalInvoice").textContent = code;
         document.getElementById("modalSummary").textContent =
           `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
           (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
           `Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
-          `My QR ABA • សរុប: $${data.amount || getExpectedTotal()}`;
+          `My QR ABA • សរុប: $${amount}`;
         document.getElementById("thankModal").classList.add("open");
+        speakSreymomVoice();
         playTone(587.33, 0.14, 0.028, "triangle");
       } catch (err) {
         alert(err.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
