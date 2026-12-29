@@ -204,14 +204,9 @@
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
 
-    /* Screenshot Upload Box */
     .slip-box {
-      margin-top: 12px;
-      border: 1px dashed rgba(245, 208, 138, 0.5);
-      background: rgba(14, 7, 19, 0.72);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
+      margin-top: 12px; border: 1px dashed rgba(245, 208, 138, 0.5);
+      background: rgba(14, 7, 19, 0.72); border-radius: 14px; padding: 12px; text-align: center;
     }
     .slip-label {
       display: inline-flex; align-items: center; gap: 6px;
@@ -384,12 +379,14 @@
         </div>
       </div>
 
-<input id="custName" type="text" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក" />
-      <input id="custPhone" type="tel" placeholder="បញ្ចូលលេខទូរសព្ទរបស់អ្នក" />
+      <div class="field">
+        <label for="custName">ឈ្មោះអ្នកទិញ *</label>
+        <input id="custName" type="text" placeholder="" autocomplete="name" />
+      </div>
 
       <div class="field">
         <label for="custPhone">លេខទូរសព្ទ *</label>
-        <input id="custPhone" type="tel" placeholder="ឧ. 060 684 864" />
+        <input id="custPhone" type="tel" placeholder="" autocomplete="tel" />
       </div>
 
       <div class="field">
@@ -496,6 +493,14 @@
       mapLink: "",
       slipFile: null
     };
+
+    // Ensure no sample phone placeholder ever appears
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('input[type="tel"], input[name*="phone" i], input[id*="phone" i]').forEach((el) => {
+        el.removeAttribute("placeholder");
+        el.placeholder = "";
+      });
+    });
 
     // Soft SFX
     let audioCtx = null, sfxEnabled = false;
