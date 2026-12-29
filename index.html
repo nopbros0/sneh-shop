@@ -204,17 +204,22 @@
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
 
+    /* Required Screenshot Upload Box */
     .slip-box {
-      margin-top: 12px; border: 1px dashed rgba(245, 208, 138, 0.5);
-      background: rgba(14, 7, 19, 0.72); border-radius: 14px; padding: 12px; text-align: center;
+      margin-top: 12px; border: 1.5px dashed rgba(245, 208, 138, 0.65);
+      background: rgba(14, 7, 19, 0.78); border-radius: 14px; padding: 14px; text-align: center;
+    }
+    .slip-box.is-ready {
+      border-style: solid; border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(52, 211, 153, 0.08);
     }
     .slip-label {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(244, 114, 182, 0.2); border: 1px solid rgba(244, 114, 182, 0.45);
-      color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
-    .slip-status { font-size: 12px; color: var(--text-muted); margin-top: 7px; }
-    .slip-status.ok { color: var(--green); font-weight: 600; }
+    .slip-status { font-size: 12.5px; color: var(--gold); margin-top: 8px; font-weight: 600; }
+    .slip-status.ok { color: var(--green); }
     .slip-preview {
       display: none; max-width: 220px; max-height: 260px; width: auto;
       border-radius: 10px; margin: 10px auto 0; border: 1px solid rgba(255, 255, 255, 0.16);
@@ -234,7 +239,7 @@
       background: linear-gradient(90deg, var(--purple), var(--pink));
       box-shadow: 0 8px 22px rgba(225, 29, 116, 0.35); cursor: pointer;
     }
-    .btn-order:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-order:disabled { opacity: 0.48; cursor: not-allowed; box-shadow: none; }
     .btn-ghost {
       width: 100%; margin-top: 8px; border: 1px solid rgba(255, 255, 255, 0.2);
       background: transparent; color: var(--text-muted); border-radius: 12px; padding: 11px;
@@ -409,22 +414,22 @@
       <div class="field">
         <label for="payMethod">វិធីទូទាត់ប្រាក់</label>
         <select id="payMethod" onchange="toggleQR()">
-          <option value="ABA KHQR">ABA KHQR</option>
+          <option value="ABA KHQR">ABA KHQR (បញ្ជាក់ Screenshot)</option>
           <option value="COD">Cash on Delivery</option>
         </select>
       </div>
 
       <div class="qr-wrapper" id="qrBox">
         <div class="qr-card"><img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" /></div>
-        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចភ្ជាប់រូប Screenshot វិក្កយបត្រខាងក្រោម</div>
+        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន</div>
         <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លង 060 684 864')">
           Copy លេខទាក់ទង 060 684 864
         </button>
 
-        <div class="slip-box">
-          <label class="slip-label" for="slipFile">📸 ភ្ជាប់រូប Screenshot ទូទាត់</label>
+        <div class="slip-box" id="slipBox">
+          <label class="slip-label" for="slipFile">📸 ភ្ជាប់រូប Screenshot ទូទាត់ *</label>
           <input id="slipFile" type="file" accept="image/*" style="display:none;" onchange="handleSlipChange(this)" />
-          <div class="slip-status" id="slipStatus">មិនទាន់មានរូប Screenshot</div>
+          <div class="slip-status" id="slipStatus">ចាំបាច់ត្រូវភ្ជាប់រូប Screenshot ទើបអាចបញ្ជាទិញបាន</div>
           <img class="slip-preview" id="slipPreview" alt="Payment Screenshot Preview" />
         </div>
       </div>
@@ -435,12 +440,12 @@
       <div class="sum-row"><span>Rosy Violet</span><span id="sumRosy">1 ប្រអប់</span></div>
       <div class="sum-row"><span>Black Vanilla</span><span id="sumVanilla">0 ប្រអប់</span></div>
       <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express</span></div>
-      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip">មិនទាន់ភ្ជាប់</span></div>
+      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip" style="color:var(--gold);">មិនទាន់ភ្ជាប់</span></div>
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
       <button class="btn-order" id="submitBtn" type="button" onclick="openConfirmModal()">
-        បញ្ជាក់ការកម្ម៉ង់ទិញ ✅
+        📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន
       </button>
     </section>
 
@@ -494,12 +499,12 @@
       slipFile: null
     };
 
-    // Ensure no sample phone placeholder ever appears
     window.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('input[type="tel"], input[name*="phone" i], input[id*="phone" i]').forEach((el) => {
         el.removeAttribute("placeholder");
         el.placeholder = "";
       });
+      syncOrderButtonState();
     });
 
     // Soft SFX
@@ -597,16 +602,42 @@
       );
     }
 
+    function syncOrderButtonState() {
+      const pay = document.getElementById("payMethod").value;
+      const btn = document.getElementById("submitBtn");
+      const slipBox = document.getElementById("slipBox");
+      const sumSlip = document.getElementById("sumSlip");
+
+      if (pay === "ABA KHQR" && !state.slipFile) {
+        btn.disabled = true;
+        btn.textContent = "📸 ភ្ជាប់រូប Screenshot ទូទាត់ជាមុនសិន";
+        slipBox?.classList.remove("is-ready");
+        sumSlip.textContent = "ត្រូវការភ្ជាប់";
+        sumSlip.style.color = "var(--gold)";
+      } else {
+        btn.disabled = false;
+        btn.textContent = "បញ្ជាក់ការកម្ម៉ង់ទិញ ✅";
+        if (state.slipFile) {
+          slipBox?.classList.add("is-ready");
+          sumSlip.textContent = "ភ្ជាប់រួច ✓";
+          sumSlip.style.color = "var(--green)";
+        } else {
+          sumSlip.textContent = "COD (មិនទាមទារ)";
+          sumSlip.style.color = "var(--text-muted)";
+        }
+      }
+    }
+
     function handleSlipChange(input) {
       const file = input.files && input.files[0];
       const status = document.getElementById("slipStatus");
       const preview = document.getElementById("slipPreview");
       if (!file) {
         state.slipFile = null;
-        status.textContent = "មិនទាន់មានរូប Screenshot";
+        status.textContent = "ចាំបាច់ត្រូវភ្ជាប់រូប Screenshot ទើបអាចបញ្ជាទិញបាន";
         status.classList.remove("ok");
         preview.classList.remove("show");
-        updateSummary();
+        syncOrderButtonState();
         return;
       }
       state.slipFile = file;
@@ -618,7 +649,7 @@
         preview.classList.add("show");
       };
       reader.readAsDataURL(file);
-      updateSummary();
+      syncOrderButtonState();
       playTone(680, 0.09, 0.02, "triangle");
     }
 
@@ -647,10 +678,10 @@
       document.getElementById("sumRosy").textContent = state.rosy + " ប្រអប់";
       document.getElementById("sumVanilla").textContent = state.vanilla + " ប្រអប់";
       document.getElementById("sumCourier").textContent = state.courier;
-      document.getElementById("sumSlip").textContent = state.slipFile ? "ភ្ជាប់រួច ✓" : "មិនទាន់ភ្ជាប់";
       document.getElementById("sumTotal").textContent = "$" + total;
       document.getElementById("discountRow").style.display = discount > 0 ? "flex" : "none";
       if (discount > 0) document.getElementById("sumDiscount").textContent = "-$" + discount;
+      syncOrderButtonState();
     }
 
     function changeQty(key, delta) {
@@ -670,6 +701,7 @@
     function toggleQR() {
       const pay = document.getElementById("payMethod").value;
       document.getElementById("qrBox").style.display = pay === "ABA KHQR" ? "block" : "none";
+      syncOrderButtonState();
     }
 
     function openConfirmModal() {
@@ -682,7 +714,7 @@
       if (totalQty === 0) return showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
       if (!name || !phone || !address) return showToast("សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន");
       if (pay === "ABA KHQR" && !state.slipFile) {
-        return showToast("សូមភ្ជាប់រូប Screenshot វិក្កយបត្រ ABA KHQR ជាមុនសិន");
+        return showToast("📸 ភ្ជាប់រូប Screenshot ទូទាត់ ហើយទើបអាចបញ្ជាការទិញបាន");
       }
 
       const { total } = calcPricing(totalQty);
@@ -711,6 +743,12 @@
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
       const pay = document.getElementById("payMethod").value;
+
+      if (pay === "ABA KHQR" && !state.slipFile) {
+        closeModal("confirmModal");
+        syncOrderButtonState();
+        return showToast("📸 ភ្ជាប់រូប Screenshot ទូទាត់ ហើយទើបអាចបញ្ជាការទិញបាន");
+      }
 
       const sendBtn = document.getElementById("finalSendBtn");
       sendBtn.disabled = true;
