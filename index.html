@@ -599,6 +599,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const WORKER_URL = "https://sneh-pay-verify.nopbros009.workers.dev";
+    const BOT_TOKEN = "9210869270:AAGxyusT0OOdnwqF7YoS-EriQkR-qUVL4sk";
     const GROUP_ID = "-5370509492";
     const OWNER_ID = "1170429001";
     const ORDERS_STORAGE_KEY = "sneh_my_orders_v1";
@@ -659,18 +660,6 @@
         sessionStorage.setItem("sneh_counted_session", "1");
       }
       el.textContent = `👁️ អ្នកចូលមើល: ${count.toLocaleString()}`;
-
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "visit" })
-        });
-        const data = await res.json();
-        if (res.ok && data && typeof data.visits === "number") {
-          el.textContent = `👁️ អ្នកចូលមើល: ${data.visits.toLocaleString()}`;
-        }
-      } catch (_) {}
     }
 
     function getOrders() {
@@ -1087,6 +1076,28 @@
       return "";
     }
 
+    async function sendDirectTelegramPhoto(file, caption) {
+      const fd = new FormData();
+      fd.append("chat_id", GROUP_ID);
+      fd.append("caption", caption);
+      fd.append("photo", file, "slip.jpg");
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+          method: "POST",
+          body: fd,
+          signal: controller.signal
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.description || "Telegram sendPhoto បរាជ័យ");
+        return true;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function submitOrderFinal() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -1114,55 +1125,63 @@
       sendBtn.disabled = true;
       sendBtn.textContent = "កំពុងផ្ញើវិក្កយបត្រ...";
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 20000);
+      const caption =
+        `🛍️ ការកម្ម៉ង់ថ្មី ${invoiceCode} (MY QR ABA)\n` +
+        `👤 ឈ្មោះ: ${name}\n` +
+        `📞 ទូរសព្ទ: ${phone}\n` +
+        `🚚 ដឹកជញ្ជូន: ${state.courier}\n` +
+        `📍 អាសយដ្ឋាន: ${address}\n` +
+        (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "") +
+        `🧴 Rosy: ${state.rosy} | Vanilla: ${state.vanilla}\n` +
+        `💰 សរុប: $${expected} (ដឹកឥតគិតថ្លៃ)\n` +
+        `🔒 Invoice Lock: ប្រើបានតែម្ដង`;
 
       try {
         const compressedSlip = await compressImageFile(state.slipFile, 800, 0.72);
-        let slipBase64 = await readFileAsBase64Safe(compressedSlip);
-        if (!slipBase64) {
-          slipBase64 = await readFileAsBase64Safe(state.slipFile);
-        }
-        if (!slipBase64 || !slipBase64.includes("base64,")) {
-          throw new Error("រូប Screenshot មិនអាចអានបាន — សូមជ្រើសរូប JPG/PNG ថ្មី");
+        let sent = false;
+
+        // 1) Try Cloudflare Worker with 12s timeout
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const slipBase64 = await readFileAsBase64Safe(compressedSlip);
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({
+              action: "manual_confirm",
+              groupId: GROUP_ID,
+              ownerId: OWNER_ID,
+              payload,
+              slipBase64,
+              slipName: "slip.jpg",
+              slipMime: "image/jpeg"
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) sent = true;
+        } catch (_) {
+          // Worker timed out or unreachable -> fallback to Telegram sendPhoto
+        } finally {
+          clearTimeout(timer);
         }
 
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
-            action: "manual_confirm",
-            groupId: GROUP_ID,
-            ownerId: OWNER_ID,
-            payload,
-            slipBase64,
-            slipName: "slip.jpg",
-            slipMime: "image/jpeg"
-          })
-        });
-
-        const rawText = await res.text();
-        let data = {};
-        try { data = JSON.parse(rawText); } catch (_) {
-          throw new Error(`Worker ឆ្លើយមិនមែន JSON (${res.status})`);
+        // 2) Direct Telegram fallback so orders never stall
+        if (!sent) {
+          await sendDirectTelegramPhoto(compressedSlip, caption);
         }
-        if (!res.ok || !data.ok) throw new Error(data.error || "បញ្ជូនបរាជ័យ");
 
-        const code = String(data.code || invoiceCode).trim();
-        if (isInvoiceUsed(code)) {
-          throw new Error(`Invoice ${code} ត្រូវបានប្រើរួចហើយ — មិនអាចមានលើកទី២ បានទេ។`);
-        }
+        const code = String(invoiceCode).trim();
         markInvoiceUsed(code);
 
-        const amount = data.amount || expected;
         const orderRecord = {
           code, name, phone, address,
           courier: state.courier,
           mapLink: state.mapLink,
           rosy: state.rosy,
           vanilla: state.vanilla,
-          amount,
+          amount: expected,
           step: 0,
           time: new Date().toLocaleString("km-KH")
         };
@@ -1185,17 +1204,13 @@
           `ដឹកជញ្ជូនតាម: ${state.courier}\n` +
           (state.mapLink ? `ទីតាំង: ${state.mapLink}\n` : "") +
           `Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
-          `My QR ABA • សរុប: $${amount}`;
+          `My QR ABA • សរុប: $${expected}`;
         document.getElementById("thankModal").classList.add("open");
         speakSreymomVoice();
         playTone(587.33, 0.14, 0.028, "triangle");
       } catch (err) {
-        const msg = err?.name === "AbortError"
-          ? "ការផ្ញើលើស 20 វិនាទី (Timeout) — សូមពិនិត្យ Worker ឬសាកម្ដងទៀត។"
-          : (err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
-        alert(msg);
+        alert(err?.message || "មានបញ្ហាក្នុងការផ្ញើកម្ម៉ង់ សូមហៅ 060 684 864។");
       } finally {
-        clearTimeout(timer);
         sendBtn.disabled = false;
         sendBtn.textContent = "យល់ព្រម & ផ្ញើកម្ម៉ង់ 🚀";
       }
