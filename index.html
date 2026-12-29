@@ -367,10 +367,6 @@
       white-space: pre-wrap; margin-bottom: 10px; max-height: 150px; overflow-y: auto;
     }
     .srt-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .trust-note {
-      background: var(--green-soft); border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #d1fae5; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; text-align: left; margin-bottom: 10px;
-    }
     footer { text-align: center; font-size: 12px; color: var(--text-dim); padding: 14px 10px 24px; }
   </style>
 </head>
@@ -602,8 +598,10 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    // Put your active Cloudflare Worker URL here (keep BOT_TOKEN in Worker Secrets, not in public HTML)
     const WORKER_URL = "https://sneh-pay-verify.nopbros009.workers.dev";
     const GROUP_ID = "-5370509492";
+    const OWNER_ID = "1170429001";
     const ORDERS_STORAGE_KEY = "sneh_my_orders_v1";
     const USED_INVOICES_KEY = "sneh_used_invoices_v1";
     const VISITOR_STORAGE_KEY = "sneh_visitor_count_v1";
@@ -1088,7 +1086,8 @@
         rosy: state.rosy,
         vanilla: state.vanilla,
         payMethod: "MY_QR_ABA",
-        groupId: GROUP_ID
+        groupId: GROUP_ID,
+        ownerId: OWNER_ID
       };
 
       const sendBtn = document.getElementById("finalSendBtn");
@@ -1105,6 +1104,7 @@
           body: JSON.stringify({
             action: "manual_confirm",
             groupId: GROUP_ID,
+            ownerId: OWNER_ID,
             payload,
             slipBase64,
             slipName: "slip.jpg",
