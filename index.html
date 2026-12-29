@@ -171,50 +171,26 @@
     .courier-chip small { font-size: 11px; color: var(--text-dim); font-weight: 400; }
     .courier-chip.active { border-color: var(--pink-soft); background: rgba(225, 29, 116, 0.22); color: #fff; }
 
-    /* Embedded Phnom Penh Map Verification */
     .map-verify-box {
-      margin-top: 8px;
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(14, 7, 19, 0.78);
+      margin-top: 8px; border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 16px; overflow: hidden; background: rgba(14, 7, 19, 0.78);
     }
     .map-toolbar {
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .btn-map {
-      border: none;
-      background: linear-gradient(90deg, var(--purple), var(--pink));
-      color: #fff; padding: 8px 14px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: none; background: linear-gradient(90deg, var(--purple), var(--pink));
+      color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .loc-status { font-size: 12px; color: var(--text-muted); }
     .loc-status.ok { color: var(--green); font-weight: 600; }
-    #ppMap {
-      width: 100%;
-      height: 230px;
-      z-index: 1;
-    }
+    #ppMap { width: 100%; height: 220px; z-index: 1; }
     .map-footer {
-      padding: 9px 12px;
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 9px 12px; font-size: 12px; color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .map-link-preview {
-      color: var(--gold);
-      word-break: break-all;
-    }
+    .map-link-preview { color: var(--gold); word-break: break-all; }
 
     .qr-wrapper {
       margin-top: 12px; background: rgba(14, 7, 19, 0.65);
@@ -227,6 +203,28 @@
       border: 1px solid rgba(245, 208, 138, 0.4); background: var(--gold-soft); color: var(--gold);
       font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
+
+    /* Screenshot Upload Box */
+    .slip-box {
+      margin-top: 12px;
+      border: 1px dashed rgba(245, 208, 138, 0.5);
+      background: rgba(14, 7, 19, 0.72);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .slip-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(244, 114, 182, 0.2); border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .slip-status { font-size: 12px; color: var(--text-muted); margin-top: 7px; }
+    .slip-status.ok { color: var(--green); font-weight: 600; }
+    .slip-preview {
+      display: none; max-width: 220px; max-height: 260px; width: auto;
+      border-radius: 10px; margin: 10px auto 0; border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .slip-preview.show { display: block; }
 
     .sum-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 7px; }
     .sum-row.discount { color: var(--green); font-weight: 600; }
@@ -400,7 +398,6 @@
         <label for="custAddress">អាសយដ្ឋានដឹកជញ្ជូន *</label>
         <textarea id="custAddress" placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់/ខណ្ឌ, ចំណាំក្បែរផ្ទះ..."></textarea>
 
-        <!-- Embedded Phnom Penh Map + Single Choose Map Action -->
         <div class="map-verify-box">
           <div class="map-toolbar">
             <button class="btn-map" type="button" onclick="chooseMapOnce()">Choose Map 🗺️</button>
@@ -424,10 +421,17 @@
 
       <div class="qr-wrapper" id="qrBox">
         <div class="qr-card"><img src="aba-qr.png.JPEG" alt="ABA KHQR BROS NOP" /></div>
-        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចចុចបញ្ជាក់ការកម្ម៉ង់</div>
+        <div class="qr-hint">ស្កេន KHQR (BROS NOP) រួចភ្ជាប់រូប Screenshot វិក្កយបត្រខាងក្រោម</div>
         <button class="btn-copy" type="button" onclick="copyText('060684864', 'បានចម្លង 060 684 864')">
           Copy លេខទាក់ទង 060 684 864
         </button>
+
+        <div class="slip-box">
+          <label class="slip-label" for="slipFile">📸 ភ្ជាប់រូប Screenshot ទូទាត់</label>
+          <input id="slipFile" type="file" accept="image/*" style="display:none;" onchange="handleSlipChange(this)" />
+          <div class="slip-status" id="slipStatus">មិនទាន់មានរូប Screenshot</div>
+          <img class="slip-preview" id="slipPreview" alt="Payment Screenshot Preview" />
+        </div>
       </div>
     </section>
 
@@ -436,6 +440,7 @@
       <div class="sum-row"><span>Rosy Violet</span><span id="sumRosy">1 ប្រអប់</span></div>
       <div class="sum-row"><span>Black Vanilla</span><span id="sumVanilla">0 ប្រអប់</span></div>
       <div class="sum-row"><span>សេវាកម្មដឹកជញ្ជូន</span><span id="sumCourier">J&amp;T Express</span></div>
+      <div class="sum-row"><span>Screenshot ទូទាត់</span><span id="sumSlip">មិនទាន់ភ្ជាប់</span></div>
       <div class="sum-row discount" id="discountRow" style="display:none;"><span>ប្រូម៉ូសិនទិញ ២ ប្រអប់</span><span id="sumDiscount">-$5</span></div>
       <div class="sum-row"><span>ថ្លៃដឹកជញ្ជូន</span><span style="color:var(--green);font-weight:600;">ឥតគិតថ្លៃ ($0)</span></div>
       <div class="sum-total"><span>សរុបត្រូវបង់</span><span id="sumTotal">$15</span></div>
@@ -450,12 +455,11 @@
   <button class="sneh-sound-btn" id="snehSoundBtn" type="button" aria-pressed="false">🔇 SFX: Off</button>
   <div class="toast" id="toast"></div>
 
-  <!-- Confirmation Modal -->
   <div class="modal-bg" id="confirmModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-icon">🧾</div>
       <h3 style="color:var(--gold);">ពិនិត្យ និងបញ្ជាក់ការកម្ម៉ង់</h3>
-      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និងព័ត៌មានមុនផ្ញើ៖</p>
+      <p>សូមផ្ទៀងផ្ទាត់ទីតាំងភ្នំពេញ និង Screenshot មុនផ្ញើ៖</p>
       <div class="modal-summary" id="confirmSummary"></div>
       <div class="trust-note">
         🛡️ ដឹកជញ្ជូនឥតគិតថ្លៃ ($0) • ក្រុមការងារនឹងទាក់ទងបញ្ជាក់មុនដឹក។
@@ -467,7 +471,6 @@
     </div>
   </div>
 
-  <!-- Thank You Modal -->
   <div class="modal-bg" id="thankModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-icon">💖</div>
@@ -476,7 +479,7 @@
       <div class="inv-badge" id="modalInvoice">#SN-000</div>
       <div class="modal-summary" id="modalSummary"></div>
       <div class="trust-note">
-        ✅ វិក្កយបត្របានផ្ញើរួចរាល់ • 🚚 រៀបចំដឹកជញ្ជូន • 📞 <strong>060 684 864</strong>
+        ✅ វិក្កយបត្រ និង Screenshot បានផ្ញើរួចរាល់ • 📞 <strong>060 684 864</strong>
       </div>
       <a class="btn-order" style="display:block;text-align:center;" href="tel:060684864">📞 ហៅទៅ 060 684 864</a>
       <button class="btn-ghost" type="button" onclick="closeModal('thankModal')">បិទផ្ទាំង</button>
@@ -493,7 +496,7 @@
       vanilla: 0,
       courier: "J&T Express",
       mapLink: "",
-      coords: null
+      slipFile: null
     };
 
     // Soft SFX
@@ -538,14 +541,12 @@
       }
     })();
 
-    // Embedded Phnom Penh Map (Leaflet)
+    // Embedded Phnom Penh Map
     let ppMap = null, ppMarker = null;
     function setMapPin(lat, lng, labelText) {
       const fixedLat = Number(lat).toFixed(6);
       const fixedLng = Number(lng).toFixed(6);
-      state.coords = { lat: fixedLat, lng: fixedLng };
       state.mapLink = `https://maps.google.com/?q=${fixedLat},${fixedLng}`;
-
       if (ppMap) {
         ppMap.setView([Number(fixedLat), Number(fixedLng)], 15);
         if (!ppMarker) {
@@ -558,7 +559,6 @@
           ppMarker.setLatLng([Number(fixedLat), Number(fixedLng)]);
         }
       }
-
       const status = document.getElementById("locStatus");
       status.textContent = labelText || "បញ្ជាក់ទីតាំងភ្នំពេញរួច ✓";
       status.classList.add("ok");
@@ -572,7 +572,6 @@
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap"
       }).addTo(ppMap);
-
       ppMap.on("click", (e) => {
         setMapPin(e.latlng.lat, e.latlng.lng, "បញ្ជាក់ទីតាំងលើផែនទី ✓");
         playTone(640, 0.08, 0.02, "sine");
@@ -590,11 +589,34 @@
           setMapPin(pos.coords.latitude, pos.coords.longitude, "បញ្ជាក់ទីតាំង GPS រួច ✓");
           playTone(720, 0.11, 0.022, "triangle");
         },
-        () => {
-          setMapPin(11.5564, 104.9282, "មិនបានបើក GPS — អូស Pin លើផែនទី");
-        },
+        () => { setMapPin(11.5564, 104.9282, "មិនបានបើក GPS — អូស Pin លើផែនទី"); },
         { enableHighAccuracy: true, timeout: 9000 }
       );
+    }
+
+    function handleSlipChange(input) {
+      const file = input.files && input.files[0];
+      const status = document.getElementById("slipStatus");
+      const preview = document.getElementById("slipPreview");
+      if (!file) {
+        state.slipFile = null;
+        status.textContent = "មិនទាន់មានរូប Screenshot";
+        status.classList.remove("ok");
+        preview.classList.remove("show");
+        updateSummary();
+        return;
+      }
+      state.slipFile = file;
+      status.textContent = "ភ្ជាប់រូបរួចរាល់ ✓ (" + file.name + ")";
+      status.classList.add("ok");
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        preview.src = e.target.result;
+        preview.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+      updateSummary();
+      playTone(680, 0.09, 0.02, "triangle");
     }
 
     let toastTimer = null;
@@ -622,6 +644,7 @@
       document.getElementById("sumRosy").textContent = state.rosy + " ប្រអប់";
       document.getElementById("sumVanilla").textContent = state.vanilla + " ប្រអប់";
       document.getElementById("sumCourier").textContent = state.courier;
+      document.getElementById("sumSlip").textContent = state.slipFile ? "ភ្ជាប់រួច ✓" : "មិនទាន់ភ្ជាប់";
       document.getElementById("sumTotal").textContent = "$" + total;
       document.getElementById("discountRow").style.display = discount > 0 ? "flex" : "none";
       if (discount > 0) document.getElementById("sumDiscount").textContent = "-$" + discount;
@@ -655,6 +678,9 @@
 
       if (totalQty === 0) return showToast("សូមជ្រើសរើសចំនួនប្រអប់យ៉ាងតិច ១");
       if (!name || !phone || !address) return showToast("សូមបំពេញឈ្មោះ លេខទូរសព្ទ និងអាសយដ្ឋាន");
+      if (pay === "ABA KHQR" && !state.slipFile) {
+        return showToast("សូមភ្ជាប់រូប Screenshot វិក្កយបត្រ ABA KHQR ជាមុនសិន");
+      }
 
       const { total } = calcPricing(totalQty);
       document.getElementById("confirmSummary").textContent =
@@ -665,6 +691,7 @@
         (state.mapLink ? `🗺️ ផែនទី: ${state.mapLink}\n` : "🗺️ ផែនទី: មិនទាន់បញ្ជាក់\n") +
         `🧴 Rosy Violet: ${state.rosy} | Black Vanilla: ${state.vanilla}\n` +
         `💳 ទូទាត់: ${pay}\n` +
+        `📸 Screenshot: ${state.slipFile ? state.slipFile.name : "គ្មាន (COD)"}\n` +
         `💰 សរុប: $${total} (ដឹកឥតគិតថ្លៃ)`;
 
       document.getElementById("confirmModal").classList.add("open");
@@ -688,7 +715,7 @@
 
       const code = "#SN-" + Math.floor(100 + Math.random() * 900);
       const { total, discount } = calcPricing(totalQty);
-      const text =
+      const caption =
         `🛍️ *ការកម្ម៉ង់ថ្មី ${code}*\n` +
         `👤 ឈ្មោះ: ${name}\n` +
         `📞 លេខទូរសព្ទ: ${phone}\n` +
@@ -703,11 +730,24 @@
         `💰 *សរុប: $${total}* (ដឹកឥតគិតថ្លៃ)`;
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: GROUP_ID, text, parse_mode: "Markdown" })
-        });
+        let res;
+        if (state.slipFile) {
+          const formData = new FormData();
+          formData.append("chat_id", GROUP_ID);
+          formData.append("photo", state.slipFile);
+          formData.append("caption", caption);
+          formData.append("parse_mode", "Markdown");
+          res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+            method: "POST",
+            body: formData
+          });
+        } else {
+          res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: GROUP_ID, text: caption, parse_mode: "Markdown" })
+          });
+        }
         if (!res.ok) throw new Error("Telegram failed");
 
         closeModal("confirmModal");
