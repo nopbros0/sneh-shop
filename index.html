@@ -774,32 +774,8 @@
     let audioCtx = null, sfxEnabled = false;
     let voiceTimerId = null;
     let voiceCancelled = false;
-    let cuteChimeInterval = null;
-
-    function unlockSreymomAudioNow() {
-      const audio = document.getElementById("sreymomAudio");
-      if (!audio) return;
-      try {
-        audio.muted = true;
-        const p = audio.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            audio.pause();
-            audio.currentTime = 0;
-            audio.muted = false;
-          }).catch(() => {
-            audio.muted = false;
-          });
-        } else {
-          audio.pause();
-          audio.currentTime = 0;
-          audio.muted = false;
-        }
-      } catch (_) {}
-    }
 
     function unlockAndOpenConfirm() {
-      unlockSreymomAudioNow();
       openConfirmModal();
     }
 
@@ -809,43 +785,10 @@
         clearTimeout(voiceTimerId);
         voiceTimerId = null;
       }
-      if (cuteChimeInterval) {
-        clearInterval(cuteChimeInterval);
-        cuteChimeInterval = null;
-      }
       const audio = document.getElementById("sreymomAudio");
       if (audio) {
         try { audio.pause(); audio.currentTime = 0; } catch (_) {}
       }
-    }
-
-    function startCuteFallbackMelody() {
-      const AudioClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioClass) return;
-      try {
-        audioCtx = audioCtx || new AudioClass();
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        const notes = [659.25, 783.99, 987.77, 783.99, 880.0];
-        let n = 0;
-        const playNote = () => {
-          if (voiceCancelled) return;
-          const t = audioCtx.currentTime;
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          o.type = "triangle";
-          o.frequency.setValueAtTime(notes[n % notes.length], t);
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.022, t + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-          o.connect(g);
-          g.connect(audioCtx.destination);
-          o.start(t);
-          o.stop(t + 0.3);
-          n += 1;
-        };
-        playNote();
-        cuteChimeInterval = setInterval(playNote, 620);
-      } catch (_) {}
     }
 
     function playSreymomVoiceSynced(lines) {
@@ -860,46 +803,41 @@
       const meterEl = document.getElementById("liveSubMeter");
       const audio = document.getElementById("sreymomAudio");
 
-      let mp3Playing = false;
       if (audio) {
+        audio.loop = false;
         audio.muted = false;
         audio.volume = 1;
-        audio.currentTime = 0;
+        audio.preload = "auto";
+        if (!audio.getAttribute("src")) {
+          audio.setAttribute("src", "sreymom-thank-you.mp3");
+        }
         audio.onended = () => {
-          if (cuteChimeInterval) {
-            clearInterval(cuteChimeInterval);
-            cuteChimeInterval = null;
-          }
-          if (meterEl && !voiceCancelled) meterEl.textContent = "✓ ចប់សារជូនពរ";
+          if (!voiceCancelled && meterEl) meterEl.textContent = "✓ ចប់សារជូនពរ";
         };
-        audio.play().then(() => {
-          mp3Playing = true;
-          if (meterEl) meterEl.textContent = "🎙️ សំឡេងស្រីមុំកំពុងនិយាយ...";
-        }).catch(() => {
-          if (!mp3Playing) {
-            startCuteFallbackMelody();
-            if (meterEl) meterEl.textContent = "♪ សំឡេង Cute (ដាក់ sreymom-thank-you.mp3 ដើម្បីឮសំឡេងផ្ទាល់)";
-          }
-        });
-      } else {
-        startCuteFallbackMelody();
+        try { audio.currentTime = 0; } catch (_) {}
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (!voiceCancelled && meterEl) meterEl.textContent = "🎙️ សំឡេងស្រីមុំកំពុងនិយាយ";
+            })
+            .catch(() => {
+              if (!voiceCancelled && meterEl) meterEl.textContent = "ចុចប៊ូតុងខាងក្រោមដើម្បីស្ដាប់";
+            });
+        }
       }
 
       const timings = [0, 4000, 8000, 12800];
       const showLine = (i) => {
         if (voiceCancelled || i >= list.length) return;
-        const text = list[i];
         if (lineEl) {
           lineEl.style.opacity = "0";
           lineEl.style.transform = "translateY(4px)";
           requestAnimationFrame(() => {
-            lineEl.textContent = text;
+            lineEl.textContent = list[i];
             lineEl.style.opacity = "1";
             lineEl.style.transform = "translateY(0)";
           });
-        }
-        if (meterEl && !mp3Playing) {
-          meterEl.textContent = `🎙️ អក្សរលោតស្រីមុំ (${i + 1}/${list.length})`;
         }
       };
 
@@ -918,7 +856,6 @@
     }
 
     function replaySreymomVoice() {
-      unlockSreymomAudioNow();
       playSreymomVoiceSynced(state.lastVoiceLines);
     }
 
@@ -1231,8 +1168,6 @@
     }
 
     async function submitOrderFinal() {
-      unlockSreymomAudioNow();
-
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
